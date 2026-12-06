@@ -49,20 +49,18 @@ export function Learn({ saved, toggle }: ReadingProps) {
         <Eyebrow>Learn · The journal</Eyebrow>
         <div>
           <h1>
-            Understand more.
+            A useful place
             <br />
-            <span className="serif-italic">Live your way.</span>
+            <span className="serif-italic">to begin.</span>
           </h1>
           <p>
-            Clear explanations for everyday health questions.
-            <br className="desktop-only" /> Movement, recovery, measurements,
-            and life over time.
+            Practical guides to movement, food, recovery, and health measurements. Read for the questions you have today—and the life you want to keep living.
           </p>
         </div>
         <span className="edition">
-          A considered collection
+          Free education
           <br />
-          No. 01 / 2026
+          Sources included
         </span>
       </section>
       {!filtered && (
@@ -113,7 +111,7 @@ export function Learn({ saved, toggle }: ReadingProps) {
           <div>
             <Eyebrow>The collection</Eyebrow>
             <h2 id="archive-heading">
-              {filtered ? "Your discoveries" : "A little more to explore."}
+              {filtered ? "Articles for your search" : "Find your next question."}
             </h2>
           </div>
           <label className="search">
@@ -191,7 +189,7 @@ export function Learn({ saved, toggle }: ReadingProps) {
             </h3>
             <p>
               {onlySaved && !saved.length
-                ? "Save a story to come back to it later."
+                ? "Save an article to return to it in this browser. No account is needed."
                 : "Try another search or explore a different topic."}
             </p>
             <button
@@ -278,7 +276,7 @@ function RenderBlock({ block }: { block: Block }) {
           aria-label="Article table"
         >
           <table>
-            <caption>Lorem ipsum, in praesentia.</caption>
+            <caption>{block.text || "Measurement comparison"}</caption>
             <thead>
               <tr>
                 {block.rows?.[0].map((x) => (
@@ -378,18 +376,16 @@ export function ArticlePage({ saved, toggle }: ReadingProps) {
           <div className="article-rail">
             <span>{article.category}</span>
             <span>
-              {article.status === "educational"
-                ? "Educational article"
-                : "Placeholder article"}
+              Educational article
             </span>
           </div>
           <div>
             <h1>{article.title}</h1>
             <p className="article-deck">{article.deck}</p>
             <div className="article-byline">
-              <span>{article.author || "POC placeholder"}</span>
+              <span>{article.author}</span>
               <span>
-                {article.status === "educational" ? "Published " : "Demo date "}
+                {"Published "}
                 {dateLabel(article.date, true)}{" "}
                 <span aria-hidden="true">·</span> {article.minutes} min read
               </span>
@@ -432,7 +428,7 @@ export function ArticlePage({ saved, toggle }: ReadingProps) {
             {article.assessmentInvitation && (
               <div className="article-end">
                 <Eyebrow>From learning to understanding</Eyebrow>
-                <h3>A closer look at your health.</h3>
+                <h3>Explore the assessment guides.</h3>
                 <Action secondary to="/assessments">
                   Explore assessments
                 </Action>
@@ -443,11 +439,11 @@ export function ArticlePage({ saved, toggle }: ReadingProps) {
         <section className="related">
           <div className="section-heading">
             <div>
-              <Eyebrow>Keep your curiosity</Eyebrow>
-              <h2>A little further.</h2>
+              <Eyebrow>Related reading</Eyebrow>
+              <h2>Continue with a related question.</h2>
             </div>
             <Action secondary to="/learn">
-              All stories
+              All articles
             </Action>
           </div>
           <div className="article-grid">
@@ -471,7 +467,7 @@ export function NotFound() {
         <br />
         way back.
       </h1>
-      <p>This page isn’t here. There’s still plenty to explore.</p>
+      <p>This link does not lead to a page. Browse the journal or return to the homepage.</p>
       <Action to="/learn">Explore education</Action>
       <Action secondary to="/">
         Back home

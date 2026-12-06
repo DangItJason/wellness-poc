@@ -138,42 +138,27 @@ export function difference(m: Metric, i: number) {
 }
 export const services = [
   {
-    id: "blood-tests",
-    number: "01",
-    name: "Blood tests",
-    eyebrow: "A closer look within",
-    description:
-      "Explore individual biomarkers, with measurements and history brought together in one clear view.",
-    detail:
-      "An individual view of each measurement. The sample report brings eight biomarkers together, with dates, units, and a simple history to explore.",
-    image: "food",
-    alt: "A plate of leafy greens, avocado, and pomegranate seeds",
-    topic: "Biomarkers",
+    id: "blood-tests", number: "01", name: "Blood tests", eyebrow: "Understand a blood-test report",
+    description: "Learn what a blood-test value can tell you, why the reference range matters, and which questions to bring to follow-up.",
+    detail: "A blood test helps answer a particular health question. Understand the names, units, and context on a report before exploring eight fictional measurements.",
+    limits: "A result is one part of the picture. Your health history, symptoms, and the reason for testing matter. A value inside or outside a reference range cannot, on its own, confirm your overall health.",
+    source: { label: "MedlinePlus — Understanding lab results", href: "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/" },
+    image: "conversation", alt: "Two adults in conversation at a sunlit table", topic: "Biomarkers",
   },
   {
-    id: "vo2-max",
-    number: "02",
-    name: "VO₂ max",
-    eyebrow: "Your capacity for movement",
-    description:
-      "Get to know a measure of aerobic capacity and explore how results can change over time.",
-    detail:
-      "A view of aerobic capacity, measured in mL/kg/min. Explore three fictional results from a consistent example treadmill assessment.",
-    image: "running",
-    alt: "A runner climbing a flight of concrete stairs",
-    topic: "Fitness",
+    id: "vo2-max", number: "02", name: "VO₂ max", eyebrow: "Understand aerobic capacity",
+    description: "Understand maximum oxygen use during intense exercise, then explore how a fictional aerobic-capacity result is displayed.",
+    detail: "VO₂ max describes the greatest rate at which your body can use oxygen during intense exercise. It is one measure of aerobic capacity—not a complete assessment of your fitness or health.",
+    limits: "Exercise testing can measure oxygen use while you walk or cycle with monitoring equipment. Whether testing is suitable, how it is performed, and how results are interpreted require qualified assessment. The treadmill history here is a fictional example, not an available test or a recommendation to test.",
+    source: { label: "American Thoracic Society — Exercise testing", href: "https://site.thoracic.org/advocacy-patients/patient-resources/cardiopulmonary-exercise-testing-cpet" },
+    image: "running", alt: "A runner climbing a flight of concrete stairs", topic: "Fitness",
   },
   {
-    id: "dexa",
-    number: "03",
-    name: "DEXA scan",
-    eyebrow: "More than a number on a scale",
-    description:
-      "Explore a body-composition report, from fat mass and lean soft tissue to bone mineral content.",
-    detail:
-      "A body-composition view of fat mass, lean soft-tissue mass, and bone mineral content. See how these components add up, alongside a history of sample scans.",
-    image: "strength",
-    alt: "A person lifting a barbell in a gym",
-    topic: "Healthy living",
+    id: "dexa", number: "03", name: "DEXA scan", eyebrow: "Understand body composition",
+    description: "Learn how a body-composition report separates fat, lean soft tissue, and bone mineral content—and why that is not the same as measuring strength.",
+    detail: "A DEXA scan uses X-rays to assess body tissues. This guide focuses on body composition: estimates of fat mass, lean soft tissue, and bone mineral content. Sources may call the same technology DXA.",
+    limits: "A body-composition report is different from a clinical assessment of bone density. Lean soft tissue is not pure muscle, and bone mineral content is not bone mineral density. A fictional change in this report does not establish a health benefit or show that testing is appropriate for you.",
+    source: { label: "ISCD — Body-composition positions", href: "https://iscd.org/text-based-official-adult-positions/" },
+    image: "strength", alt: "A person lifting a barbell in a gym", topic: "Biomarkers",
   },
 ];

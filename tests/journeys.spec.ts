@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { articles } from "../src/data/articles";
 const routes = [
   "/",
   "/learn",
@@ -32,21 +33,21 @@ test("education: load more, composed discovery, empty state, and browser Back", 
   await expect(page.locator(".featured-story")).toHaveCount(0);
   await page
     .getByRole("searchbox", { name: "Search articles", exact: true })
-    .fill("quietis");
+    .fill("quiet break");
   await expect(page.locator(".archive .story")).toHaveCount(1);
   await page
     .getByRole("link", {
-      name: "Quietis spatium, vitae rhythmus.",
+      name: "What a quiet break can—and cannot—do",
       exact: true,
     })
     .click();
   await expect(page.locator("h1")).toHaveText(
-    "Quietis spatium, vitae rhythmus.",
+    "What a quiet break can—and cannot—do",
   );
   await page.goBack();
   await expect(
     page.getByRole("searchbox", { name: "Search articles", exact: true }),
-  ).toHaveValue("quietis");
+  ).toHaveValue("quiet break");
   await expect(
     page.getByRole("button", { name: "Recovery", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -127,7 +128,7 @@ test("reading: all blocks, section navigation, progress, and related links", asy
   await expect(page.locator(".related .story")).toHaveCount(3);
   await page.locator(".related .story h3 a").first().click();
   await expect(page.locator("h1")).not.toHaveText(
-    "Numeri narrant, tempus docet.",
+    "What a DEXA scan report actually measures",
   );
 });
 test("blood: date, biomarker search, history, and percentage points", async ({
@@ -193,7 +194,7 @@ test("DEXA: date, components, derived totals, and metric history", async ({
   await expect(page.locator(".metric-comparison")).toHaveText(
     "-0.4 percentage points from previous sample",
   );
-  await expect(page.locator("h1")).toHaveText("DEXA body composition");
+  await expect(page.locator("h1")).toHaveText("DEXA scan");
   await expect(page.locator(".sample-notice")).toContainText(
     "Bone mineral content is not bone mineral density",
   );
@@ -203,14 +204,14 @@ test("membership always ends at information and has no enrollment controls", asy
 }) => {
   await page.goto("/");
   const links = page.getByRole("link", {
-    name: "Become a member",
+    name: "Explore membership",
     exact: true,
   });
   expect(await links.count()).toBeGreaterThan(0);
   for (const link of await links.all())
     await expect(link).toHaveAttribute("href", "/primary-care");
   await links.first().click();
-  await expect(page.locator("h1")).toHaveText("Primary care.");
+  await expect(page.locator("h1")).toHaveText("Support for thelife you want to live.");
   await expect(page.locator("form,input,select,textarea")).toHaveCount(0);
 });
 test("mobile menu: focus trap, escape, and membership navigation", async ({
@@ -233,13 +234,13 @@ test("mobile menu: focus trap, escape, and membership navigation", async ({
   ).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await expect(
-    nav.getByRole("link", { name: "Become a member", exact: true }),
+    nav.getByRole("link", { name: "Explore membership", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(toggle).toBeFocused();
   await toggle.click();
-  await nav.getByRole("link", { name: "Become a member", exact: true }).click();
-  await expect(page.locator("h1")).toHaveText("Primary care.");
+  await nav.getByRole("link", { name: "Explore membership", exact: true }).click();
+  await expect(page.locator("h1")).toHaveText("Support for thelife you want to live.");
   await expect(page.locator(".mobile-menu")).toHaveCount(0);
 });
 for (const width of [320, 390, 768, 1440])
@@ -323,31 +324,15 @@ test("accessibility: major templates have no automated WCAG A/AA violations", as
   }
 });
 
-for (const [category, slug, title] of [
-  [
-    "Healthy living",
-    "lorem-vitae",
-    "Making room for movement in an ordinary week",
-  ],
-  ["Biomarkers", "inter-omnia", "What a flagged blood test result means"],
-  [
-    "Fitness",
-    "parva-initia",
-    "Choosing a starting point for physical activity",
-  ],
-  ["Recovery", "tempus-leniter", "What an evening routine can do for sleep"],
-  [
-    "Longevity",
-    "vita-per-annos",
-    "Healthy aging begins with what matters to you",
-  ],
-])
-  test(`published education: ${category}`, async ({ page }) => {
+for (const { category, slug, title } of articles)
+  test(`published education: ${title}`, async ({ page }) => {
     await page.goto("/learn");
     await page.getByRole("button", { name: category, exact: true }).click();
     await page.getByRole("link", { name: title, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/learn/${slug}$`));
     await expect(page.locator("h1")).toHaveText(title);
+    await expect(page).toHaveTitle(`${title} — Brand`);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", articles.find(a => a.slug === slug)!.excerpt!);
     await expect(page.locator(".editorial-status")).toContainText(
       "Not clinically reviewed",
     );
@@ -365,6 +350,8 @@ for (const [category, slug, title] of [
     await expect(page).toHaveURL(/#sources$/);
     await page.reload();
     await expect(page.locator("h1")).toHaveText(title);
+    await expect(page).toHaveTitle(`${title} — Brand`);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", articles.find(a => a.slug === slug)!.excerpt!);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() => document.fonts.ready);
     expect(

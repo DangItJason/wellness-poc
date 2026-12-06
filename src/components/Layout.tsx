@@ -7,8 +7,7 @@ import {
 } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BRAND } from "../config";
-import { articles } from "../data/articles";
-import { services } from "../data/results";
+import { metadataForPath } from "../metadata";
 export function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -54,26 +53,15 @@ export function Layout({ children }: { children: ReactNode }) {
     };
   }, [open]);
   useEffect(() => {
-    const titles: Record<string, string> = {
-      "/": "A life well lived",
-      "/learn": "Learn",
-      "/assessments": "Assessments",
-      "/my-health": "My Health",
-      "/primary-care": "Primary care",
-    };
-    const path = location.pathname.replace(/\/+$/, "") || "/";
-    const slug = path.split("/").at(-1);
-    const article = path.startsWith("/learn/")
-      ? articles.find((a) => a.slug === slug)
-      : undefined;
-    const service = services.find((s) => s.id === slug);
-    document.title = `${article?.title || titles[path] || service?.name || "Page not found"} — ${BRAND}`;
+    const meta = metadataForPath(location.pathname);
+    document.title = `${meta.title} — ${BRAND}`;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
   }, [location.pathname]);
   const nav = (
     <>
       <NavLink to="/learn">Learn</NavLink>
       <NavLink to="/assessments">Assessments</NavLink>
-      <NavLink to="/my-health">My Health</NavLink>
+      <NavLink to="/my-health">Sample results</NavLink>
     </>
   );
   return (
@@ -91,7 +79,7 @@ export function Layout({ children }: { children: ReactNode }) {
             {nav}
           </nav>
           <Link className="membership" to="/primary-care">
-            Become a member <ArrowUpRight size={17} />
+            Explore membership <ArrowUpRight size={17} />
           </Link>
           <button
             ref={toggleRef}
@@ -109,10 +97,10 @@ export function Layout({ children }: { children: ReactNode }) {
             <nav aria-label="Mobile navigation">
               {nav}
               <Link to="/primary-care">
-                Become a member <ArrowUpRight />
+                Explore membership <ArrowUpRight />
               </Link>
             </nav>
-            <p>For a life well lived.</p>
+            <p>Healthy aging, on your terms.</p>
           </div>
         )}
       </header>
@@ -124,21 +112,21 @@ export function Layout({ children }: { children: ReactNode }) {
             <span className="wordmark-dot">.</span>
           </Link>
           <p>
-            A little more understanding.
-            <br />A life full of possibility.
+            Practical education for staying
+            <br />active and independent.
           </p>
           <nav aria-label="Footer navigation">
             <Link to="/learn">Learn</Link>
             <Link to="/assessments">Assessments</Link>
-            <Link to="/my-health">My Health</Link>
-            <Link to="/primary-care">Primary care</Link>
+            <Link to="/my-health">Sample results</Link>
+            <Link to="/primary-care">Membership</Link>
           </nav>
         </div>
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} {BRAND}
           </span>
-          <span>Healthy living, thoughtfully considered.</span>
+          <span>Healthy aging, on your terms.</span>
           <span>Concept preview</span>
         </div>
       </footer>

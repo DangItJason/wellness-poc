@@ -1,0 +1,61 @@
+# Messaging audit and scope record
+
+December 6, 2026. Baseline: public site and repository commit `7b1eae9`. Diagnosis presented before source changes.
+
+## Inputs inspected
+
+Live homepage, membership destination, education and assessment journeys; all route definitions, shared layout/UI, twelve article slots, five complete articles, three assessment descriptions, fictional reports, tests, deployment workflow, and README. Read Brand-Identity-Kit.md v1.0 (2026-12-06), Reference-Brand-Design-Handoff.md, and the textual research in Vuori-Function-Health-Oura-Study.html from the earlier local task. Inspected the original “Create Wellness POC Prompt” planning conversation and the recent editorial-guide/category-post task records. No standalone Wellness-POC-Product-Brief.md or Wellness-POC-Build-Prompt.md attachment was accessible in the searched project/local files; the original conversation confirms their scope but does not expose their full contents. No separate final approval record for the identity kit was found. The kit labels its values as proposals. Retain the deployed visual identity as explicitly requested; use the kit's writing principles.
+
+Current instructions resolve earlier conflicts: initial audience around 55–65; useful real prose replaces lorem ipsum; membership remains informational; DEXA scan is the correct term. No connection to Rhythm Home Care is inferred.
+
+## Retain
+
+Calm editorial presentation, education as an independent entry point, functional search/save/read journeys, readable tables and charts, neutral result changes, meaningful image descriptions, accurate DEXA composition arithmetic, and the five recently published articles' real questions and visible citations.
+
+## Five consequential weaknesses
+
+1. Company category and audience are obscured by interchangeable lifestyle language.
+2. Current education, fictional demonstrations, and proposed care appear too similar; “Become a member” overstates its destination.
+3. Seven unfinished articles undermine the journal's value and credibility.
+4. Repeated “a little,” “clearer picture,” and “context” language takes space without advancing the explanation; even useful articles repeatedly explain that ordinary suggestions are editorial.
+5. Clinical-sounding vocabulary, generic metadata, and missing company/FAQ explanation leave visitors to infer operational facts.
+
+| Location | Actual baseline example | Diagnosis | Action |
+|---|---|---|---|
+| Hero | “More life. More you.” | Appealing rhythm, no category or purpose | “Keep doing what matters.” paired with an explicit healthy-aging introduction |
+| Introduction | “A considered approach to healthy living… the idea of continuing care” | Abstract company description | State audience, today's education, and development status |
+| Journal | “A little knowledge. A new perspective.” | Adds atmosphere, not content value | Name strength, rest, and everyday health; explain article usefulness |
+| Membership | “Become a member” | Enrollment implied, information delivered | “Explore membership”; retain destination |
+| Care page | “A proposed DPC-style model” | Internal model language without commercial terms | Explain intended relationship; visibly separate proposed service and current access |
+| Unfinished article | “Numeri narrant, tempus docet.” / Latin body | Layout specimen, not education | Complete a DEXA scan explainer with sources and appropriate limits |
+| Results navigation | “My Health” | Could suggest personal records | “Sample results”; keep existing route and mechanics |
+| Metadata | One generic description on every route | Pages cannot introduce their distinct purpose | Shared route-specific titles/descriptions in static entry files and client navigation |
+
+## Coverage and journeys
+
+| Route/component | Purpose / reader question | Next action |
+|---|---|---|
+| `/` | What is this company, and is it relevant to my life? | Read education; explore assessment guides or proposed membership |
+| Homepage company section | What is the ambition and what exists now? | Education or membership information |
+| `/learn` and five topic filters | What can I learn here? | Filter/search, read, save locally, load more |
+| Twelve `/learn/:slug` pages | One concrete question per article | Table of contents, relevant related reading; no obligatory sales CTA |
+| `/assessments` | What do these tests measure? | Choose one of three guides |
+| Three `/assessments/:type` pages | What is measured, what are its limits, what does the demo show? | Sample report or related education |
+| `/my-health` | What does a sample history look like? | Open a fictional report |
+| Three `/my-health/:type` pages | How do I inspect a value and compare dates? | Date/metric selection, table, related explainer |
+| `/primary-care` and FAQ content | What is the membership idea, and can I join? | Free education or assessment information; no enrollment |
+| Header/mobile/footer | Where can I go? | Learn, Assessments, Sample results, Explore membership |
+| Search/save/empty/error states | How do I find or return to something? | Search, clear filters, save locally, recover from 404 |
+| Titles/descriptions/alt text | What is this page/image for? | Accurate orientation without service or clinical claims |
+
+No standalone About page, FAQ page, contact form, enrollment form, or CMS exists. Company explanation and FAQs belong in the existing homepage and membership page. No new service functionality is necessary.
+
+## Fact and assumption register
+
+**Confirmed by current instructions:** healthy-aging ambition; initial audience 55–65 with wider long-term scope; education as a valuable entry point; assessment concepts; informational membership destination.
+
+**Implemented prototype:** public articles, local bookmarks, filters/search, fictional blood/VO₂ max/DEXA histories; no backend, account, clinical service, enrollment, payment, booking, messaging, or real records.
+
+**Planned only:** membership, continuing support, possible ongoing primary-care relationship, evolving services as needs change. These are not commitments to provide a particular benefit.
+
+**Unresolved:** permanent company name; clinical entity and licensed service scope; responsible providers and locations; assessment availability, ordering, interpretation, and follow-up; membership inclusions, prices, launch date, eligibility, access cadence; DPC structure, insurance and HSA/FSA treatment; actual article authorship/review beyond disclosed AI drafting; approval status of the separate visual kit. Narrow public copy avoids claiming these facts. They do not block this educational POC revision, but require business confirmation before a commercial launch.

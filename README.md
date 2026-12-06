@@ -19,11 +19,11 @@ Open http://localhost:5173. Build with `npm run build`; serve the build with `np
 
 ## What works
 
-- Five sourced educational articles, one per topic, alongside seven retained Latin POC placeholders. Featured stories, composed search/topic/saved filters, URL discovery state, Load more, persistent bookmarks, related reading, actual section anchors, and body-based reading progress.
-- Blood tests, VO₂ max, and DEXA service pages, with distinct sample report views.
+- Twelve complete sourced educational articles across five topics. Featured stories, composed search/topic/saved filters, URL discovery state, Load more, persistent bookmarks, related reading, actual section anchors, and body-based reading progress.
+- Blood tests, VO₂ max, and DEXA scan information pages, with distinct sample report views.
 - Date selection, biomarker search and selection, DEXA metric selection, neutral numerical changes, accessible charts and tabular histories. All reports use a single fixture source.
 - DEXA body-composition totals and body-fat percentages derived from component masses. Bone mineral content is correctly distinguished from bone mineral density.
-- Primary-care information reached by every “Become a member” link. This is deliberately informational: no enrollment, booking, messaging, purchasing, or real health records.
+- Primary-care information reached by every “Explore membership” link. This is deliberately informational: no enrollment, booking, messaging, purchasing, or real health records.
 - Phone navigation, focus handling, reduced motion, image fallbacks, storage error handling, and intentional not-found pages.
 
 ## Editing
@@ -55,8 +55,12 @@ The Vite build is configured with `BASE_PATH=/wellness-poc/` for GitHub Pages. `
 
 ## Deliberate limits
 
-This is a frontend POC with five AI-drafted, source-checked educational posts (not clinically reviewed), seven remaining editorial placeholders, and deterministic fictional results. Saved articles are stored on the current browser only. There is no backend, authentication, medical service, or enrollment flow. The public GitHub Pages demo and its source can be viewed by anyone with their URLs.
+This is a frontend POC with twelve AI-drafted, source-checked educational posts (not clinically reviewed) and deterministic fictional results. Saved articles are stored on the current browser only. There is no backend, authentication, medical service, or enrollment flow. The public GitHub Pages demo and its source can be viewed by anyone with their URLs.
 
 See `docs/design-notes.md` for the visual rationale and `docs/asset-sources.json` plus `docs/licenses/` for asset provenance and font notices.
 
-The five commissioned articles preserve the existing slugs and saved-article IDs. Sources are linked beside claims and annotated at the end. `docs/editorial-review.json` records learning outcomes, body word counts, claim sources, and remaining clinical-review requirements. “All topics” is a combined view, not a sixth category. Reading time includes visible headings, body, lists, and source labels; body counts in the review record exclude the sources section. Assessment invitations are optional per article.
+All twelve articles preserve the existing slugs and saved-article IDs. Sources are linked beside claims and annotated at the end. `docs/editorial-review.json` records learning outcomes, body word counts, claim sources, and remaining clinical-review requirements. “All topics” is a combined view, not a sixth category. Reading time includes visible headings, body, lists, and source labels; body counts in the review record exclude the sources section. Assessment invitations are optional per article.
+
+## Messaging and editorial maintenance
+
+Use [the adopted messaging standard](docs/messaging-standard.md) for all new copy. [The audit and scope register](docs/messaging-audit.md) records source authority, page purposes, and unresolved business facts. [The health-source record](docs/health-sources.json) connects claims to sources. Route-specific titles and descriptions are maintained in `src/metadata.ts` and emitted into each static entry page as well as applied during navigation. Stable article URLs and saved IDs are preserved.

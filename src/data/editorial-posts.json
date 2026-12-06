@@ -37,7 +37,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Choose an ordinary day and describe it without improving it on paper. Include travel, work, caring responsibilities, meals, and rest. Where is there room to move, and where would another commitment make the day harder? These are planning questions, not a prescribed exercise schedule."
+        "text": "Choose an ordinary day and describe it without improving it on paper. Include travel, work, caring responsibilities, meals, and rest. Where is there room to move, and where would another commitment make the day harder? Use the answers to choose a plan that fits."
       },
       {
         "type": "paragraph",
@@ -54,7 +54,7 @@
       },
       {
         "type": "paragraph",
-        "text": "“Be more active” leaves many decisions for later. A more specific plan names an activity, an opportunity, and a workable alternative. You might choose to move during one break and keep a home-based option for poor weather. This is an editorial suggestion for organizing a choice, not a tested formula for changing a habit."
+        "text": "“Be more active” leaves many decisions for later. A more specific plan names an activity, an opportunity, and a workable alternative. You might choose to move during one break and keep a home-based option for poor weather. Keep the plan simple enough to try and adjust."
       },
       {
         "type": "list",
@@ -75,7 +75,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This article helps with the practical question of where movement might fit. It does not determine a suitable activity or level of effort for a health condition. For the separate question of choosing an intensity, continue with the fitness article below."
+        "text": "Where activity fits and how demanding it should be are different questions. Continue with the related fitness guide to understand intensity; discuss individual health concerns with your healthcare professional."
       },
       {
         "type": "paragraph",
@@ -97,7 +97,11 @@
         ]
       }
     ],
-    "related": ["article-3", "article-1", "article-4"],
+    "related": [
+      "article-3",
+      "article-5",
+      "article-11"
+    ],
     "author": "AI-drafted educational article",
     "sourceChecked": "2026-12-06",
     "clinicalReview": "Not clinically reviewed",
@@ -229,7 +233,11 @@
         ]
       }
     ],
-    "related": ["article-4", "article-0", "article-1"],
+    "related": [
+      "article-8",
+      "article-10",
+      "article-9"
+    ],
     "author": "AI-drafted educational article",
     "sourceChecked": "2026-12-06",
     "clinicalReview": "Not clinically reviewed",
@@ -307,7 +315,7 @@
       },
       {
         "type": "paragraph",
-        "text": "You might use the first session to learn about the setup: how to adjust equipment, whom to ask for help, or which version of an activity suits you. This is a practical suggestion for making a start less complicated, not a promise about a training outcome."
+        "text": "You might use the first session to learn about the setup: how to adjust equipment, whom to ask for help, or which version of an activity suits you. The aim is to leave with a clearer idea of how to take part."
       },
       {
         "type": "h2",
@@ -344,7 +352,11 @@
         ]
       }
     ],
-    "related": ["article-0", "article-1", "article-4"],
+    "related": [
+      "article-5",
+      "article-11",
+      "article-0"
+    ],
     "author": "AI-drafted educational article",
     "sourceChecked": "2026-12-06",
     "clinicalReview": "Not clinically reviewed",
@@ -393,7 +405,7 @@
       },
       {
         "type": "paragraph",
-        "text": "These are examples for adapting an evening, not research findings about particular routines. Ask whether the change is affordable, compatible with responsibilities, and something you want to try. A routine can be brief; it does not need products, an app, or an elaborate sequence."
+        "text": "Ask whether the change is affordable, compatible with responsibilities, and something you want to try. A routine can be brief; it does not need products, an app, or an elaborate sequence."
       },
       {
         "type": "callout",
@@ -457,7 +469,11 @@
         ]
       }
     ],
-    "related": ["article-0", "article-3", "article-4"],
+    "related": [
+      "article-7",
+      "article-0",
+      "article-10"
+    ],
     "author": "AI-drafted educational article",
     "sourceChecked": "2026-12-06",
     "clinicalReview": "Not clinically reviewed",
@@ -521,7 +537,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Try describing one valued activity in detail. Where does it happen? Who is involved? Which part would you like to maintain or make easier? The exercise is an editorial suggestion for preparing a conversation, not a clinical assessment of your abilities."
+        "text": "Try describing one valued activity in detail. Where does it happen? Who is involved? Which part would you like to maintain or make easier? Use the details to explain your priorities in a conversation."
       },
       {
         "type": "list",
@@ -568,7 +584,912 @@
         ]
       }
     ],
-    "related": ["article-0", "article-3", "article-2"],
+    "related": [
+      "article-9",
+      "article-10",
+      "article-0"
+    ],
+    "author": "AI-drafted educational article",
+    "sourceChecked": "2026-12-06",
+    "clinicalReview": "Not clinically reviewed",
+    "date": "2026-12-06",
+    "status": "educational"
+  },
+  {
+    "slug": "mens-et-motus",
+    "title": "Strength for the things you do every day",
+    "category": "Fitness",
+    "deck": "Carrying a bag, getting out of a chair, and moving equipment all ask something of your muscles. Understand what strength training adds to an active life and how to make a useful start.",
+    "excerpt": "Learn what counts as strength training and how to connect it with an everyday task you value.",
+    "learningOutcome": "Distinguish muscle-strengthening activity from aerobic activity and identify a practical question for getting started.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A favorite walk may already be part of your week. But lifting a suitcase onto a shelf asks a different question of your body. Being active is not one single capacity: the things you want to do may call for endurance, strength, balance, or a combination."
+      },
+      {
+        "type": "h2",
+        "text": "What makes an activity strength training?",
+        "id": "what-strength-means"
+      },
+      {
+        "type": "paragraph",
+        "text": "Muscle-strengthening activity makes your muscles work against resistance. Weights, resistance bands, and exercises that use body weight are familiar examples. Adult activity guidance includes strengthening the major muscle groups on at least two days a week, alongside aerobic activity. That is population guidance, not an individual training plan.",
+        "links": [
+          {
+            "label": "CDC — Physical activity for adults",
+            "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The distinction is useful when looking at your current routine. A walk can have an important place without covering every kind of activity you need. Equally, buying equipment is not the same as having a suitable plan for using it."
+      },
+      {
+        "type": "h2",
+        "text": "Start with a task that matters",
+        "id": "everyday-purpose"
+      },
+      {
+        "type": "paragraph",
+        "text": "Picture a task you would like to approach with more confidence: carrying groceries, moving a planter, or lifting a bag for a trip. Be specific about what you want to do. “Carry the shopping from the car” gives a coach or clinician more to discuss than “get fitter.”"
+      },
+      {
+        "type": "paragraph",
+        "text": "This is a way to describe your priorities, not a suggestion to use a heavy everyday object as a training weight. The task helps explain the purpose; the exercise and level of resistance still need to fit your starting point."
+      },
+      {
+        "type": "h2",
+        "text": "Make the first session useful",
+        "id": "first-session"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Ask how to set up and perform the movement, including an easier version if you need one.",
+          "Understand how the resistance is chosen and what would justify changing it.",
+          "Say which injuries, health conditions, or uncertainties affect your participation."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "An introductory session can be worthwhile because you leave knowing how to use a band or adjust a machine. You do not need to prove your ability by matching another person’s weight or repetitions. Ask for an explanation you can remember and a version you can repeat with confidence."
+      },
+      {
+        "type": "h2",
+        "text": "Keep the goal larger than the workout",
+        "id": "keep-the-purpose"
+      },
+      {
+        "type": "paragraph",
+        "text": "When reviewing your routine, bring both kinds of information: what you practiced and what you notice in daily life. A training number describes a particular task under particular conditions. It should not become the only way you judge whether the activity belongs in your life."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you have a chronic condition and want to increase your activity, discuss the change with your healthcare professional. A good opening question is: “I want to build strength for this task. What should my starting point take into account?”",
+        "links": [
+          {
+            "label": "CDC — Physical activity for adults",
+            "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html"
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Sources and what they support",
+        "id": "sources"
+      },
+      {
+        "type": "paragraph",
+        "text": "Defines muscle-strengthening activities, general weekly guidance, and the importance of considering health circumstances. Everyday task examples are illustrations, not promised training results.",
+        "links": [
+          {
+            "label": "CDC — Physical activity for adults",
+            "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "article-11",
+      "article-3",
+      "article-7"
+    ],
+    "author": "AI-drafted educational article",
+    "sourceChecked": "2026-12-06",
+    "clinicalReview": "Not clinically reviewed",
+    "date": "2026-12-06",
+    "status": "educational"
+  },
+  {
+    "slug": "quotidie-bene",
+    "title": "Make everyday meals easier to repeat",
+    "category": "Healthy living",
+    "deck": "A useful eating routine has to work on an ordinary Tuesday. Start with variety, familiar foods, and the practical details that make a meal possible.",
+    "excerpt": "Build a more workable food routine by looking at variety, preparation, cost, and the meals you already enjoy.",
+    "learningOutcome": "Understand the role of food variety and identify one practical change to an everyday meal.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "An ambitious meal plan can look convincing until the week gets busy. The ingredients are still in the fridge, but the time or appetite for cooking has changed. A more useful place to begin is a meal you already make, or would happily eat again."
+      },
+      {
+        "type": "h2",
+        "text": "Look for variety across the week",
+        "id": "variety"
+      },
+      {
+        "type": "paragraph",
+        "text": "NIDDK’s guidance for older adults includes vegetables, fruit, whole grains, protein foods such as beans, eggs, fish or poultry, and appropriate dairy or fortified alternatives. These foods contribute different nutrients. Your needs and portions depend on your circumstances, including activity and health.",
+        "links": [
+          {
+            "label": "NIDDK — Health tips for older adults",
+            "href": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-older-adults"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Rather than trying to make one meal do everything, look across several ordinary days. Which foods appear regularly? Which do you enjoy but rarely have available? This is an observation exercise, not a scorecard or a reason to label a meal good or bad."
+      },
+      {
+        "type": "h2",
+        "text": "Give a familiar meal one useful addition",
+        "id": "familiar-meal"
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, imagine you often make rice because it is convenient and familiar. Depending on your preferences and dietary needs, beans and vegetables might turn it into a more varied meal. Another person might start with a sandwich and consider what would make it satisfying alongside a piece of fruit. These are illustrations, not menus prescribed for you."
+      },
+      {
+        "type": "paragraph",
+        "text": "The practical question is whether the ingredients will be there when you need them. A food you like and can afford is a better planning starting point than an impressive recipe you do not want to cook."
+      },
+      {
+        "type": "h2",
+        "text": "Plan for the evening when cooking feels like work",
+        "id": "practical-backup"
+      },
+      {
+        "type": "paragraph",
+        "text": "NIDDK suggests keeping suitable frozen or canned ingredients available and preparing food ahead when possible. Freshly cooked does not have to be the only acceptable option in your plan.",
+        "links": [
+          {
+            "label": "NIDDK — Health tips for older adults",
+            "href": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-older-adults"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "Choose one meal you would be glad to repeat.",
+          "Note the ingredients, equipment, time, and help it actually needs.",
+          "Decide on a simpler alternative for a day when the original plan will not work."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "You might keep a short list where you make shopping decisions, or share the plan with the person who buys or prepares food with you. The useful system is the one that fits your household, not the one that requires the most tracking."
+      },
+      {
+        "type": "h2",
+        "text": "Bring specific obstacles into the conversation",
+        "id": "when-to-ask"
+      },
+      {
+        "type": "paragraph",
+        "text": "If appetite, chewing, cost, or a health-related eating restriction makes meals difficult, describe that obstacle to your healthcare professional or a registered dietitian. General guidance cannot resolve an individual nutrition need. Ask for help that accounts for what is affordable, accessible, and enjoyable to you."
+      },
+      {
+        "type": "paragraph",
+        "text": "For your next shop, choose one familiar meal and one thing that would make it easier to prepare. There is room to build a routine from foods you already like."
+      },
+      {
+        "type": "h2",
+        "text": "Sources and what they support",
+        "id": "sources"
+      },
+      {
+        "type": "paragraph",
+        "text": "Supports food variety, planning ahead, practical ingredient choices, and discussion of individual nutrition needs. The meal examples are editorial illustrations, not a disease-specific diet.",
+        "links": [
+          {
+            "label": "NIDDK — Health tips for older adults",
+            "href": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-older-adults"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "article-0",
+      "article-10",
+      "article-4"
+    ],
+    "author": "AI-drafted educational article",
+    "sourceChecked": "2026-12-06",
+    "clinicalReview": "Not clinically reviewed",
+    "date": "2026-12-06",
+    "status": "educational"
+  },
+  {
+    "slug": "quietis-spatium",
+    "title": "What a quiet break can—and cannot—do",
+    "category": "Recovery",
+    "deck": "A pause may be welcome without becoming another health target. Understand the difference between ordinary rest, a relaxation practice, and a problem that needs more support.",
+    "excerpt": "Explore relaxation practices and their limits, then consider what kind of pause or support would be useful in your day.",
+    "learningOutcome": "Distinguish ordinary rest from a structured relaxation technique and recognize the limits of self-directed stress management.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Sometimes the wish is simple: a few minutes with nothing to answer. That pause does not need to earn its place by producing a better score. Before choosing a relaxation technique, consider what you are actually asking it to help with."
+      },
+      {
+        "type": "h2",
+        "text": "A break and a technique are different choices",
+        "id": "break-or-practice"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ordinary rest might mean sitting outside, listening to music, or stepping away from a task. Structured relaxation practices have specific methods. NCCIH describes examples such as guided imagery and progressive muscle relaxation, which involves tensing and releasing groups of muscles.",
+        "links": [
+          {
+            "label": "NCCIH — Relaxation techniques",
+            "href": "https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "You can want a quiet interval without wanting to learn a technique. Conversely, if you are curious about a particular practice, understanding its instructions and purpose is more useful than assuming that anything described as relaxing will have the same effect."
+      },
+      {
+        "type": "h2",
+        "text": "Match the expectation to the evidence",
+        "id": "realistic-expectations"
+      },
+      {
+        "type": "paragraph",
+        "text": "Research on relaxation varies by technique, condition, and study quality. It does not support treating every practice as a reliable answer to every form of stress or illness. NCCIH also notes that some people experience increased anxiety or other unpleasant effects.",
+        "links": [
+          {
+            "label": "NCCIH — Relaxation techniques",
+            "href": "https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "That makes preference and experience relevant. If a practice feels uncomfortable, you do not need to complete it to prove that you can relax. Stop and consider another approach; seek professional advice if you are unsure about its suitability."
+      },
+      {
+        "type": "h2",
+        "text": "Notice what the day is asking of you",
+        "id": "what-you-need"
+      },
+      {
+        "type": "paragraph",
+        "text": "Imagine finishing a long afternoon of calls. You might want a few minutes without conversation. After a day alone, you might prefer company. These examples show why the same ritual need not suit every person or every day."
+      },
+      {
+        "type": "list",
+        "items": [
+          "What would I like a pause from: noise, a task, decisions, or another demand?",
+          "Do I want quiet, movement, company, or practical help?",
+          "Is there something about the situation that a break cannot change?"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The last question matters. A crowded schedule, caring responsibility, or unresolved problem may call for a change in support or workload. Turning every difficulty into a relaxation assignment can leave the original problem untouched."
+      },
+      {
+        "type": "h2",
+        "text": "Know when a pause is not enough",
+        "id": "more-support"
+      },
+      {
+        "type": "paragraph",
+        "text": "Severe or persistent symptoms deserve professional attention. NCCIH advises seeking help for ongoing anxiety or depression rather than relying on relaxation alone. A practice can be part of a conversation about support; it should not delay needed care.",
+        "links": [
+          {
+            "label": "NCCIH — Relaxation techniques",
+            "href": "https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "For today, decide what would make a short pause worthwhile on your terms. If the answer is help with the task rather than a quieter room, that is useful information too."
+      },
+      {
+        "type": "h2",
+        "text": "Sources and what they support",
+        "id": "sources"
+      },
+      {
+        "type": "paragraph",
+        "text": "Describes relaxation methods, uneven evidence, possible adverse experiences, and the need for care for severe or persistent symptoms. The reflection questions are not a treatment protocol.",
+        "links": [
+          {
+            "label": "NCCIH — Relaxation techniques",
+            "href": "https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "article-1",
+      "article-5",
+      "article-10"
+    ],
+    "author": "AI-drafted educational article",
+    "sourceChecked": "2026-12-06",
+    "clinicalReview": "Not clinically reviewed",
+    "date": "2026-12-06",
+    "status": "educational"
+  },
+  {
+    "slug": "numeri-narrant",
+    "title": "What a DEXA scan report actually measures",
+    "category": "Biomarkers",
+    "deck": "Fat mass, lean soft tissue, and bone mineral content describe different parts of a body-composition report. Learn how to read those labels without turning them into a verdict on your strength or health.",
+    "excerpt": "Understand a DEXA scan’s body-composition measurements, their limits, and what to ask before comparing results.",
+    "learningOutcome": "Distinguish body-composition components from strength and bone density, and interpret a sample report as a display example rather than a health assessment.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "You may come to a scan with a practical question: has my body composition changed, and would knowing that affect a decision? A report can add detail to that conversation. To use the detail well, first establish what kind of scan was performed and what the labels mean."
+      },
+      {
+        "type": "h2",
+        "text": "One technology, different questions",
+        "id": "section-1"
+      },
+      {
+        "type": "paragraph",
+        "text": "DEXA stands for dual-energy X-ray absorptiometry; sources also use DXA. A bone-density examination commonly measures the hip and spine to help assess bone health. A whole-body composition examination addresses a different question. Knowing the technology’s name does not tell you which information your report contains.",
+        "links": [
+          {
+            "label": "ACR/RSNA — Bone density scan",
+            "href": "https://www.radiologyinfo.org/info/dexa"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "This article concerns the body-composition example in our preview. It is not an osteoporosis report, a diagnosis, or a recommendation to have a scan. If someone suggests testing, ask what decision the result is intended to inform."
+      },
+      {
+        "type": "quote",
+        "text": "A question to bring: “What would this scan help us decide?”"
+      },
+      {
+        "type": "h2",
+        "text": "Read the component names before the numbers",
+        "id": "section-2"
+      },
+      {
+        "type": "paragraph",
+        "text": "A body-composition report separates estimates of fat mass, lean soft tissue, and bone mineral content. The terms refer to measured components, not a direct assessment of how you move or feel. Body-composition guidance also distinguishes these measurements from clinical outcomes.",
+        "links": [
+          {
+            "label": "ISCD — Official adult positions: body composition",
+            "href": "https://iscd.org/text-based-official-adult-positions/"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Label",
+            "What to read it as",
+            "Do not substitute"
+          ],
+          [
+            "Fat mass",
+            "Estimated mass of fat",
+            "A judgment of health from one number"
+          ],
+          [
+            "Lean soft-tissue mass",
+            "Nonfat soft tissue, including more than muscle",
+            "Muscle mass or strength"
+          ],
+          [
+            "Bone mineral content",
+            "Estimated amount of mineral in bone",
+            "Bone mineral density"
+          ],
+          [
+            "Body fat percentage",
+            "Fat mass as a share of total mass",
+            "A universal goal"
+          ]
+        ],
+        "text": "Reading the labels on a DEXA scan body-composition report"
+      },
+      {
+        "type": "h3",
+        "id": "lean-is-not-muscle",
+        "text": "Lean soft tissue is not pure muscle"
+      },
+      {
+        "type": "paragraph",
+        "text": "Lean tissue includes other tissues and fluids as well as muscle. The distinction matters: a change in a lean-tissue measurement cannot be read as an identical change in muscle. It also does not measure the force you can produce.",
+        "links": [
+          {
+            "label": "OMA — Clinical practice statement on body composition",
+            "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10661987/"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If your goal is to carry a bag more comfortably, keep that goal in the conversation. You can ask how a body-composition result relates to the task, and what other information would be needed. The scan should not quietly replace the question you wanted to answer."
+      },
+      {
+        "type": "h2",
+        "text": "Work through a fictional example",
+        "id": "section-3"
+      },
+      {
+        "type": "paragraph",
+        "text": "Our sample report for December 3, 2026 shows 17.4 kg of fat mass, 54.6 kg of lean soft tissue, and 3.0 kg of bone mineral content. These invented values add to 75.0 kg. Dividing 17.4 by 75.0 and multiplying by 100 gives 23.2% body fat. The calculation explains the display; it does not establish a target for anyone."
+      },
+      {
+        "type": "paragraph",
+        "text": "The previous sample shows 23.6% body fat. The change to 23.2% is a decrease of 0.4 percentage points. That description is arithmetic. It says nothing about whether the difference would be meaningful, desirable, or even comparable in a real person’s reports."
+      },
+      {
+        "type": "callout",
+        "text": "These values belong to a fictional demonstration. They are not a reference range, a typical result, or evidence that a service improves health."
+      },
+      {
+        "type": "paragraph",
+        "text": "Try separating three questions as you look at a report: What does the label mean? What does the displayed calculation show? What would require interpretation? Keeping those questions separate makes it easier to see where a display ends and a health decision begins."
+      },
+      {
+        "type": "image",
+        "image": "conversation",
+        "alt": "Two adults talking at a table in a bright room",
+        "text": "Illustrative photograph. A useful discussion begins with the question the measurement is meant to answer."
+      },
+      {
+        "type": "h2",
+        "text": "Check comparability before calling a change progress",
+        "id": "section-4"
+      },
+      {
+        "type": "paragraph",
+        "text": "The International Society for Clinical Densitometry emphasizes consistent preparation, positioning, and equipment procedures for precise body-composition measurements. Differences between systems and measurement precision matter when comparing reports. A small numerical change should not automatically be described as a change in health.",
+        "links": [
+          {
+            "label": "ISCD — Official adult positions: body composition",
+            "href": "https://iscd.org/text-based-official-adult-positions/"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, imagine bringing two reports from different facilities to a discussion. Put the dates and original reports together rather than copying only the percentages into a note. Ask whether the measurements can be compared and whether the apparent difference exceeds expected measurement variation."
+      },
+      {
+        "type": "list",
+        "items": [
+          "What question was this scan intended to answer?",
+          "Is this body composition, bone density, or both?",
+          "Were the equipment and testing conditions comparable?",
+          "Does the difference change any decision, or do we need other information?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Decide what information is useful to you",
+        "id": "section-5"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before arranging a real scan, discuss its purpose and suitability with the responsible clinician or testing team. DEXA uses ionizing radiation, and the team needs to know about possible pregnancy and other circumstances relevant to the examination. Follow the instructions supplied for the specific test.",
+        "links": [
+          {
+            "label": "ACR/RSNA — Bone density scan",
+            "href": "https://www.radiologyinfo.org/info/dexa"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "You may decide that your immediate question is better addressed through a conversation about an activity, a symptom, or an existing care plan. You may also have a clear reason for a measurement. What matters is understanding what it contributes, who will explain it, and what happens afterward."
+      },
+      {
+        "type": "paragraph",
+        "text": "In this preview, you can explore the fictional DEXA scan report and change the selected date. The exercise is to become familiar with the labels and layout—not to compare yourself with the example."
+      },
+      {
+        "type": "h2",
+        "text": "Sources and what they support",
+        "id": "sources"
+      },
+      {
+        "type": "paragraph",
+        "text": "Professional positions on body-composition reporting, precision, and comparability. They do not establish a benefit from routine testing for everyone.",
+        "links": [
+          {
+            "label": "ISCD — Official adult positions: body composition",
+            "href": "https://iscd.org/text-based-official-adult-positions/"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Explains DEXA technology, clinical bone-density use, and preparation considerations.",
+        "links": [
+          {
+            "label": "ACR/RSNA — Bone density scan",
+            "href": "https://www.radiologyinfo.org/info/dexa"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Clinical practice statement describing body-composition compartments and the distinction between lean tissue and muscle. The numerical example above is calculated from this site’s fictional dataset.",
+        "links": [
+          {
+            "label": "OMA — Clinical practice statement on body composition",
+            "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10661987/"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "article-2",
+      "article-5",
+      "article-11"
+    ],
+    "author": "AI-drafted educational article",
+    "sourceChecked": "2026-12-06",
+    "clinicalReview": "Not clinically reviewed",
+    "date": "2026-12-06",
+    "status": "educational"
+  },
+  {
+    "slug": "ars-vivendi",
+    "title": "What does a biological-age estimate tell you?",
+    "category": "Longevity",
+    "deck": "A result expressed in years can sound unusually definite. Learn why a biological-age estimate is a model, what it may be designed to describe, and what it cannot decide for you.",
+    "excerpt": "Ask what an aging test measures, how its estimate was developed, and whether it can inform a useful decision.",
+    "learningOutcome": "Understand that biological-age estimates depend on a method and do not provide a definitive age or individual lifespan prediction.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A test might return an age that differs from the years since your birth. It is tempting to treat the younger number as good news and the older one as a problem to fix. Before attaching meaning to it, ask what the number was designed to represent."
+      },
+      {
+        "type": "h2",
+        "text": "There is more than one way to estimate aging",
+        "id": "different-methods"
+      },
+      {
+        "type": "paragraph",
+        "text": "Chronological age counts time since birth. Biological-age methods try to describe aspects of aging using measurements such as patterns in DNA, proteins, or other markers. Different tissues can age differently, and there is no single test that accurately captures the body’s aging as a whole.",
+        "links": [
+          {
+            "label": "Max Planck Institute — What is biological age?",
+            "href": "https://www.age.mpg.de/what-is-biological-age"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Think of the result as an output from a particular method. The label “age” does not remove the need to know what went into the calculation, whom it was studied in, or what it was intended to estimate."
+      },
+      {
+        "type": "h2",
+        "text": "Ask what the model was built to do",
+        "id": "model-purpose"
+      },
+      {
+        "type": "paragraph",
+        "text": "The Max Planck Institute explains that many approaches rely on statistical relationships with age, disease risk, or survival. Their value in research does not make them established stand-alone diagnostic tools for an individual. A commercial result should not be the sole basis for health decisions.",
+        "links": [
+          {
+            "label": "Max Planck Institute — What is biological age?",
+            "href": "https://www.age.mpg.de/what-is-biological-age"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, imagine two services giving you different numbers. Rather than trying to decide which result feels more believable, ask whether the services are measuring the same thing. A result can look precise on the page while important questions about its meaning remain open."
+      },
+      {
+        "type": "h2",
+        "text": "Separate an interesting result from an actionable one",
+        "id": "decision-value"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Which measurements were used, and what does this model estimate?",
+          "Who was included when the method was developed and evaluated?",
+          "How much uncertainty or repeat-test variation should I expect?",
+          "What decision would change because of this result?"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The last question brings the discussion back to your life. If no one can explain what action the information would support, it is reasonable to pause before buying a test or repeating one. Curiosity can be worthwhile without creating an obligation to measure."
+      },
+      {
+        "type": "h2",
+        "text": "Keep your priorities in view",
+        "id": "priorities"
+      },
+      {
+        "type": "paragraph",
+        "text": "An estimate does not tell you whether a weekly walk with friends is important to you, whether a symptom needs attention, or which concern to raise at your next appointment. Those questions deserve their own consideration. Do not let an unfamiliar score displace a problem you can describe clearly."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you already have a result, bring the report and its explanation to the healthcare professional helping with the relevant decision. You can ask what, if anything, the estimate adds to information already available. You do not need to set a younger number as a personal goal."
+      },
+      {
+        "type": "h2",
+        "text": "Sources and what they support",
+        "id": "sources"
+      },
+      {
+        "type": "paragraph",
+        "text": "Research-institute explanation of biological-age methods, differences across tissues, uncertainty, and limits of individual interpretation. It does not validate a particular commercial test.",
+        "links": [
+          {
+            "label": "Max Planck Institute — What is biological age?",
+            "href": "https://www.age.mpg.de/what-is-biological-age"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "article-4",
+      "article-2",
+      "article-10"
+    ],
+    "author": "AI-drafted educational article",
+    "sourceChecked": "2026-12-06",
+    "clinicalReview": "Not clinically reviewed",
+    "date": "2026-12-06",
+    "status": "educational"
+  },
+  {
+    "slug": "novum-iter",
+    "title": "Prepare for a health conversation that matters to you",
+    "category": "Healthy living",
+    "deck": "You do not need a polished medical summary to make a useful start. Bring a clear priority, a few observations, and questions about what happens next.",
+    "excerpt": "Organize your priorities before a healthcare visit and leave with a next step you can explain.",
+    "learningOutcome": "Prepare a concise agenda and distinguish questions about findings from questions about follow-up.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Perhaps there is a result you do not understand, a change you have noticed, or an activity you would like to return to. An appointment can involve several questions at once. A short note before the visit can help you bring the important one into the conversation early."
+      },
+      {
+        "type": "h2",
+        "text": "Name the reason for the visit",
+        "id": "your-priority"
+      },
+      {
+        "type": "paragraph",
+        "text": "The Joint Commission recommends preparing questions and symptoms before a visit and thinking about what you hope to get from it. Bring the list and make a note of the answers.",
+        "links": [
+          {
+            "label": "Joint Commission — Preparing for doctor visits",
+            "href": "https://www.jointcommission.org/en/knowledge-library/for-patients/takecharge/prepare-for-doctor-visits-and-make-a-list-of-questions"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Try an opening sentence in your own words: “The main thing I want to discuss today is…” Then describe why it matters. For example, you might want help understanding a report before deciding on follow-up, or want to discuss a change that is affecting a regular activity. These are examples of an agenda, not descriptions of a particular patient."
+      },
+      {
+        "type": "h2",
+        "text": "Bring observations rather than a conclusion",
+        "id": "observations"
+      },
+      {
+        "type": "paragraph",
+        "text": "Write down what you have noticed, when it happens, and what you want explained. If you are discussing a test, bring the original report with its date, units, and any instructions. A test result needs to be considered alongside other health information; a number copied without its context may leave out something important.",
+        "links": [
+          {
+            "label": "MedlinePlus — Understanding lab results",
+            "href": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "You do not have to translate every observation into medical language. “I notice this when I climb the stairs” is something a clinician can ask you more about. An internet search does not need to supply the diagnosis before the conversation begins."
+      },
+      {
+        "type": "h2",
+        "text": "Separate meaning from the next step",
+        "id": "meaning-and-action"
+      },
+      {
+        "type": "paragraph",
+        "text": "It can help to ask about meaning first and action second. Understanding what a finding suggests is different from knowing what to do after leaving the room. Keep both parts on your list."
+      },
+      {
+        "type": "list",
+        "items": [
+          "What do we know, and what is still uncertain?",
+          "What are the reasonable options, including waiting if that is appropriate?",
+          "What happens next, and who is responsible?",
+          "When should I expect an answer, and whom should I contact if it does not arrive?"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "These questions are an invitation to clarify the plan, not a demand for certainty that the information cannot support. If the explanation moves too quickly, ask for it again in ordinary language or request written instructions."
+      },
+      {
+        "type": "h2",
+        "text": "Check your understanding before you finish",
+        "id": "before-you-leave"
+      },
+      {
+        "type": "paragraph",
+        "text": "You might say: “Let me check that I have understood the next step.” Describe the plan in your own words and ask whether anything is missing. Note any timing or contact details you have been given. If several concerns remain, ask how they should be addressed."
+      },
+      {
+        "type": "paragraph",
+        "text": "The aim is not to become your own clinician. It is to make room for your observations and priorities, and to understand the plan agreed with the person responsible for your care."
+      },
+      {
+        "type": "h2",
+        "text": "Sources and what they support",
+        "id": "sources"
+      },
+      {
+        "type": "paragraph",
+        "text": "Supports preparing questions and symptoms, identifying the purpose of a visit, and recording answers.",
+        "links": [
+          {
+            "label": "Joint Commission — Preparing for doctor visits",
+            "href": "https://www.jointcommission.org/en/knowledge-library/for-patients/takecharge/prepare-for-doctor-visits-and-make-a-list-of-questions"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Explains why results need wider health context. The sample questions are editorial aids, not a clinical assessment.",
+        "links": [
+          {
+            "label": "MedlinePlus — Understanding lab results",
+            "href": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "article-2",
+      "article-4",
+      "article-8"
+    ],
+    "author": "AI-drafted educational article",
+    "sourceChecked": "2026-12-06",
+    "clinicalReview": "Not clinically reviewed",
+    "date": "2026-12-06",
+    "status": "educational"
+  },
+  {
+    "slug": "in-aequilibrio",
+    "title": "Strength and balance do different jobs",
+    "category": "Fitness",
+    "deck": "Getting up from a seat and staying steady on uneven ground call on overlapping abilities. Understand why an activity routine can make room for both strength and balance.",
+    "excerpt": "See how strength and balance differ, where they overlap, and what to ask when choosing activities.",
+    "learningOutcome": "Distinguish strengthening and balance activities and relate both to an everyday goal without using a self-test to diagnose risk.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A walk may include more than forward movement. You get up from a seat, turn to speak to someone, step around an obstacle, and carry a bag. Thinking about those moments can help explain why “being active” includes different kinds of practice."
+      },
+      {
+        "type": "h2",
+        "text": "Two questions about movement",
+        "id": "two-capacities"
+      },
+      {
+        "type": "paragraph",
+        "text": "Strength concerns the force muscles can produce. Balance involves controlling your body’s position as you move or remain still. The capacities work together, but they are not interchangeable: lifting a heavier weight does not describe every aspect of staying steady."
+      },
+      {
+        "type": "paragraph",
+        "text": "CDC guidance for adults 65 and older includes aerobic activity, muscle strengthening, and balance activities. Some activities combine these elements. This guidance describes a mix to work toward, not a test of whether a person is aging well.",
+        "links": [
+          {
+            "label": "CDC — Physical activity for older adults",
+            "href": "https://www.cdc.gov/physical-activity-basics/adding-older-adults/what-counts.html"
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Connect the activity to its purpose",
+        "id": "purpose"
+      },
+      {
+        "type": "paragraph",
+        "text": "Imagine wanting to feel more comfortable getting up from a low garden seat. That is a specific situation to discuss with an exercise professional. Someone else might want to turn and move in a crowded dance class. The activity that matters gives the discussion a purpose before an exercise is selected."
+      },
+      {
+        "type": "paragraph",
+        "text": "You can describe the setup too: the surface, the space, whether support is available, and what feels uncertain. Those details help someone understand your question. There is no need to demonstrate a difficult movement alone to make the concern legitimate."
+      },
+      {
+        "type": "h2",
+        "text": "Choose a setting where adaptation is possible",
+        "id": "support"
+      },
+      {
+        "type": "paragraph",
+        "text": "Balance activities can help prevent falls, according to CDC. The right activity and level of challenge still depend on the person. A class description or online demonstration cannot assess your individual needs.",
+        "links": [
+          {
+            "label": "CDC — Physical activity for older adults",
+            "href": "https://www.cdc.gov/physical-activity-basics/adding-older-adults/what-counts.html"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "Ask which part of a session is intended to develop strength and which part challenges balance.",
+          "Find out whether the instructor can offer supported or easier versions.",
+          "Explain any health conditions, injuries, or concerns that affect participation."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A supported version can be a deliberate choice, not a lesser achievement. If an exercise requires equipment or assistance you do not have, that is a practical reason to choose another setting or ask for help with the setup."
+      },
+      {
+        "type": "h2",
+        "text": "Do not turn a home challenge into a diagnosis",
+        "id": "avoid-self-testing"
+      },
+      {
+        "type": "paragraph",
+        "text": "You may encounter single-leg or timed-chair challenges presented as a verdict on biological age or future independence. A performance on one occasion does not answer all of those questions. If balance has changed or you are concerned about falling, discuss the concern with a healthcare professional rather than relying on a score."
+      },
+      {
+        "type": "paragraph",
+        "text": "For your next activity choice, name one everyday situation you would like to handle with more confidence. Ask what mix of practice and support would address it. The purpose is participation, not passing an internet test."
+      },
+      {
+        "type": "h2",
+        "text": "Sources and what they support",
+        "id": "sources"
+      },
+      {
+        "type": "paragraph",
+        "text": "Describes the recommended mix of activities for adults 65 and older and the role of balance activity in fall prevention. It does not validate a home challenge as a diagnostic test.",
+        "links": [
+          {
+            "label": "CDC — Physical activity for older adults",
+            "href": "https://www.cdc.gov/physical-activity-basics/adding-older-adults/what-counts.html"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "article-5",
+      "article-3",
+      "article-4"
+    ],
     "author": "AI-drafted educational article",
     "sourceChecked": "2026-12-06",
     "clinicalReview": "Not clinically reviewed",

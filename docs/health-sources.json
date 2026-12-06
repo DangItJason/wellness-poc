@@ -1,0 +1,102 @@
+{
+  "checked": "2026-12-06",
+  "verification": "Opened published sources and checked relevant passages. OMA full text retrieved from https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10661987/fullTextXML. Source checking is not clinical review. No source demonstrates effectiveness of Brand services.",
+  "sources": [
+    {
+      "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+      "label": "WHO — Physical activity",
+      "type": "Public-health guidance",
+      "supportsAndLimits": "Everyday settings for physical activity; not proof of a particular habit-building method."
+    },
+    {
+      "url": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
+      "label": "MedlinePlus — Understanding lab results",
+      "type": "Government patient education",
+      "supportsAndLimits": "Reference ranges, units, lab comparability, and the need for wider clinical context."
+    },
+    {
+      "url": "https://medlineplus.gov/lab-tests/how-to-prepare-for-a-lab-test/",
+      "label": "MedlinePlus — Preparing for a lab test",
+      "type": "Government patient education",
+      "supportsAndLimits": "Test-specific preparation and medication precautions."
+    },
+    {
+      "url": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html",
+      "label": "CDC — Physical activity for adults",
+      "type": "Government guidance",
+      "supportsAndLimits": "Aerobic intensity, talk test, adult strengthening recommendations, individual health circumstances."
+    },
+    {
+      "url": "https://www.cdc.gov/sleep/about/index.html",
+      "label": "CDC — About sleep",
+      "type": "Government guidance",
+      "supportsAndLimits": "Sleep habits, sleep quality, diaries and follow-up. Not proof that the illustrative evening routine treats a disorder."
+    },
+    {
+      "url": "https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability",
+      "label": "WHO — Healthy ageing and functional ability",
+      "type": "Public-health framework",
+      "supportsAndLimits": "Functional ability, valued activities, and the role of environment and support. Not a company-outcome study."
+    },
+    {
+      "url": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-older-adults",
+      "label": "NIDDK — Health tips for older adults",
+      "type": "Government patient education",
+      "supportsAndLimits": "Food variety, planning meals and individualized nutrition discussion. No calorie, supplement, disease-specific or weight-loss prescription imported."
+    },
+    {
+      "url": "https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know",
+      "label": "NCCIH — Relaxation techniques",
+      "type": "Government evidence overview",
+      "supportsAndLimits": "Definitions, variation in evidence, adverse experiences, and care for persistent symptoms. No broad treatment-effect claim."
+    },
+    {
+      "url": "https://www.radiologyinfo.org/info/dexa",
+      "label": "ACR/RSNA — Bone density scan",
+      "type": "ACR/RSNA patient information",
+      "supportsAndLimits": "DEXA terminology, bone-density use, radiation, and preparation. Not evidence that the POC delivers bone-density diagnosis."
+    },
+    {
+      "url": "https://iscd.org/text-based-official-adult-positions/",
+      "label": "ISCD — Official adult positions: body composition",
+      "type": "Professional society positions",
+      "supportsAndLimits": "Body-composition components, precision, preparation and cross-calibration. No universal testing benefit or threshold claimed."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10661987/",
+      "label": "OMA — Clinical practice statement on body composition",
+      "type": "OMA clinical practice statement, 2022",
+      "supportsAndLimits": "Lean-tissue compartments contain more than muscle. Full text verified via Europe PMC public XML because PMC web rendering returned a browser check."
+    },
+    {
+      "url": "https://www.age.mpg.de/what-is-biological-age",
+      "label": "Max Planck Institute — What is biological age?",
+      "type": "Research-institute explanation; updated July 2, 2026",
+      "supportsAndLimits": "Methods, statistical relationships, tissue differences and limits for individual decisions. No commercial test validated."
+    },
+    {
+      "url": "https://www.jointcommission.org/en/knowledge-library/for-patients/takecharge/prepare-for-doctor-visits-and-make-a-list-of-questions",
+      "label": "Joint Commission — Preparing for doctor visits",
+      "type": "Patient-safety organization guidance",
+      "supportsAndLimits": "Prepare questions/symptoms, state the purpose, record answers. No outcome estimate claimed."
+    },
+    {
+      "url": "https://www.cdc.gov/physical-activity-basics/adding-older-adults/what-counts.html",
+      "label": "CDC — Physical activity for older adults",
+      "type": "Government guidance; page dated December 4, 2025",
+      "supportsAndLimits": "Activity mix and balance for adults 65 and older. Age-specific recommendation identified in article."
+    },
+    {
+      "url": "https://site.thoracic.org/advocacy-patients/patient-resources/cardiopulmonary-exercise-testing-cpet",
+      "label": "American Thoracic Society — CPET",
+      "type": "Professional society patient information",
+      "supportsAndLimits": "Monitored exercise testing measures oxygen use; suitability and interpretation require professional assessment."
+    },
+    {
+      "url": "https://med.virginia.edu/research/core/exercise-physiology-core-laboratory/fitness-assessment-for-community-members/vo2-max-testing",
+      "label": "University of Virginia — VO₂ max definition",
+      "type": "University exercise physiology laboratory",
+      "supportsAndLimits": "Definition of maximal oxygen consumption only; no UVA service features attributed to Brand."
+    }
+  ]
+}

@@ -125,13 +125,13 @@ export function Results() {
   const name = isBlood
     ? "Blood tests"
     : isDexa
-      ? "DEXA body composition"
+      ? "DEXA scan"
       : "VO₂ max";
   return (
     <div className="container health results-page" key={type}>
       <div className="health-topline">
         <Link to="/my-health">
-          <ArrowLeft size={15} /> My Health
+          <ArrowLeft size={15} /> Sample results
         </Link>
         <span className="demo-pill">
           <span /> Sample results
@@ -141,7 +141,7 @@ export function Results() {
         <div>
           <Eyebrow>
             {isBlood
-              ? "An individual view"
+              ? "Fictional blood-test report"
               : isDexa
                 ? "Body-composition report"
                 : "Example treadmill assessment"}
@@ -167,7 +167,7 @@ export function Results() {
       </section>
       <p className="results-explainer">
         {isBlood
-          ? "Explore eight fictional biomarkers. Select a measurement to see its history."
+          ? "Explore eight fictional blood-test measurements, also called biomarkers. Select one to see its history."
           : isDexa
             ? "Explore the components of a fictional scan and their change over time."
             : "Explore a fictional aerobic-capacity measurement and its history."}
@@ -340,12 +340,12 @@ export function Results() {
       </p>
       <section className="result-education">
         <div>
-          <Eyebrow>Put your curiosity to work</Eyebrow>
-          <h2>A little more context.</h2>
+          <Eyebrow>Understand the measurement</Eyebrow>
+          <h2>What does this result describe?</h2>
         </div>
         <Action
           secondary
-          to={`/learn?topic=${encodeURIComponent(isBlood ? "Biomarkers" : isDexa ? "Healthy living" : "Fitness")}`}
+          to={`/learn?topic=${encodeURIComponent(isBlood ? "Biomarkers" : isDexa ? "Biomarkers" : "Fitness")}`}
         >
           Explore related education
         </Action>

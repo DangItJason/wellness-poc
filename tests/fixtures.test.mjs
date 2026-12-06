@@ -8,9 +8,9 @@ test("editorial collection is complete, varied, and correctly timed", () => {
   for (const topic of topics)
     assert.ok(articles.filter((a) => a.category === topic).length >= 2, topic);
   const published = articles.filter((a) => a.status === "educational");
-  assert.equal(published.length, 5);
+  assert.equal(published.length, 12);
   for (const topic of topics)
-    assert.equal(published.filter((a) => a.category === topic).length, 1);
+    assert.ok(published.filter((a) => a.category === topic).length >= 2);
   for (const a of articles) {
     const [lo, hi] =
       a.length === "short"

@@ -1,219 +1,393 @@
 {
-  "checkedDate": "2026-12-06",
-  "scope": "Five commissioned articles replace existing slots. All topics is the aggregate filter. Seven remaining articles are POC placeholders. Stable IDs and URLs are preserved.",
-  "editorialStatus": "AI-drafted, source-checked educational POC content. Not clinically reviewed. Qualified clinical review is still required before use as production health guidance.",
-  "sourceVerification": "All cited URLs were opened and the relevant sections read. Practical planning exercises and hypothetical examples are editorial suggestions, not evidence of clinical outcomes.",
+  "revision": "2026-12-06 messaging implementation",
   "articles": [
     {
       "slug": "lorem-vitae",
-      "category": "Healthy living",
       "title": "Making room for movement in an ordinary week",
       "learningOutcome": "Understand that physical activity includes everyday movement and choose one practical opportunity to explore.",
-      "bodyWords": 464,
+      "bodyWords": 477,
+      "sourceChecked": "2026-12-06",
+      "clinicalReview": "Not clinically reviewed",
       "claims": [
         {
           "claim": "Physical activity includes movement during travel, household tasks, work, and leisure. Walking, wheeling, cycling, and active play are among the examples described by the World Health Organization. A scheduled workout is one way to be active; it is not the only setting in which movement happens.",
           "sources": [
             {
               "label": "WHO — Physical activity",
-              "href": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
-              "supportingSections": "Overview"
+              "href": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
             }
-          ],
-          "evidenceType": "Public-health guidance or public patient education",
-          "population": "General adult readership; individual circumstances still require clinical context",
-          "limitation": "General education, not individual diagnosis, exercise clearance, or a treatment recommendation.",
-          "checkedDate": "2026-12-06"
+          ]
         }
       ]
     },
     {
       "slug": "inter-omnia",
-      "category": "Biomarkers",
       "title": "What a flagged blood test result means",
       "learningOutcome": "Understand why a flagged result is not a diagnosis and prepare specific questions for the team responsible for the test.",
-      "bodyWords": 502,
+      "bodyWords": 563,
+      "sourceChecked": "2026-12-06",
+      "clinicalReview": "Not clinically reviewed",
       "claims": [
         {
           "claim": "Tests can help investigate a concern or monitor an existing condition. Their meaning also depends on information such as your health history and examination. The report contributes evidence to that wider picture; it does not contain all of it.",
           "sources": [
             {
               "label": "MedlinePlus — Understanding lab results",
-              "href": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
-              "supportingSections": "What is a laboratory test?; Why do I need a lab test?; What is a reference range?"
+              "href": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
             }
-          ],
-          "evidenceType": "Public-health guidance or public patient education",
-          "population": "General adult readership; individual circumstances still require clinical context",
-          "limitation": "General education, not individual diagnosis, exercise clearance, or a treatment recommendation.",
-          "checkedDate": "2026-12-06"
+          ]
         },
         {
           "claim": "A reference range is a comparison interval derived from a reference group, commonly healthy people. A result outside it can occur without disease, and a result inside it does not rule out a health problem. Laboratories can use different methods and ranges. Read the range on your own report.",
           "sources": [
             {
               "label": "MedlinePlus — Understanding lab results",
-              "href": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
-              "supportingSections": "What is a laboratory test?; Why do I need a lab test?; What is a reference range?"
+              "href": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
             }
-          ],
-          "evidenceType": "Public-health guidance or public patient education",
-          "population": "General adult readership; individual circumstances still require clinical context",
-          "limitation": "General education, not individual diagnosis, exercise clearance, or a treatment recommendation.",
-          "checkedDate": "2026-12-06"
+          ]
         },
         {
           "claim": "Some tests require preparation, such as fasting or avoiding particular activities. Follow the instructions for your test and tell the testing team if you could not follow them. Tell them about medicines and supplements. Do not stop taking medicines unless your clinician tells you to.",
           "sources": [
             {
               "label": "MedlinePlus — Preparing for a lab test",
-              "href": "https://medlineplus.gov/lab-tests/how-to-prepare-for-a-lab-test/",
-              "supportingSections": "How do I prepare for a lab test?; Will I need to take other steps to prepare for my lab test?"
+              "href": "https://medlineplus.gov/lab-tests/how-to-prepare-for-a-lab-test/"
             }
-          ],
-          "evidenceType": "Public-health guidance or public patient education",
-          "population": "General adult readership; individual circumstances still require clinical context",
-          "limitation": "General education, not individual diagnosis, exercise clearance, or a treatment recommendation.",
-          "checkedDate": "2026-12-06"
+          ]
         }
       ]
     },
     {
       "slug": "parva-initia",
-      "category": "Fitness",
       "title": "Choosing a starting point for physical activity",
       "learningOutcome": "Understand relative intensity and distinguish a planning starting point from an individual exercise prescription.",
-      "bodyWords": 455,
+      "bodyWords": 514,
+      "sourceChecked": "2026-12-06",
+      "clinicalReview": "Not clinically reviewed",
       "claims": [
         {
           "claim": "Intensity describes how hard an activity makes you work. CDC notes that the same activity can feel moderate to one person and vigorous to another, depending on fitness and health. Someone else’s speed is therefore a poor starting point for describing your own effort.",
           "sources": [
             {
               "label": "CDC — What counts as physical activity for adults",
-              "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html",
-              "supportingSections": "Aerobic activity — what counts?; How do you know if you are doing moderate or vigorous aerobic activity?; How do you know what is right for you?"
+              "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html"
             }
-          ],
-          "evidenceType": "Public-health guidance or public patient education",
-          "population": "General adult readership; individual circumstances still require clinical context",
-          "limitation": "General education, not individual diagnosis, exercise clearance, or a treatment recommendation.",
-          "checkedDate": "2026-12-06"
+          ]
         },
         {
           "claim": "For aerobic activity, CDC describes a simple talk test: at moderate intensity, you can talk but not sing. At vigorous intensity, you can say only a few words before pausing for breath. This gives language to the effort you notice without requiring a device.",
           "sources": [
             {
               "label": "CDC — What counts as physical activity for adults",
-              "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html",
-              "supportingSections": "Aerobic activity — what counts?; How do you know if you are doing moderate or vigorous aerobic activity?; How do you know what is right for you?"
+              "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html"
             }
-          ],
-          "evidenceType": "Public-health guidance or public patient education",
-          "population": "General adult readership; individual circumstances still require clinical context",
-          "limitation": "General education, not individual diagnosis, exercise clearance, or a treatment recommendation.",
-          "checkedDate": "2026-12-06"
+          ]
         },
         {
           "claim": "CDC advises moving gradually when progressing toward more vigorous activity. If you have a chronic condition and plan to increase activity, discuss that change with your clinician. General intensity guidance cannot account for an individual condition or recovery plan.",
           "sources": [
             {
               "label": "CDC — What counts as physical activity for adults",
-              "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html",
-              "supportingSections": "Aerobic activity — what counts?; How do you know if you are doing moderate or vigorous aerobic activity?; How do you know what is right for you?"
+              "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html"
             }
-          ],
-          "evidenceType": "Public-health guidance or public patient education",
-          "population": "General adult readership; individual circumstances still require clinical context",
-          "limitation": "General education, not individual diagnosis, exercise clearance, or a treatment recommendation.",
-          "checkedDate": "2026-12-06"
+          ]
         }
       ]
     },
     {
       "slug": "tempus-leniter",
-      "category": "Recovery",
       "title": "What an evening routine can do for sleep",
       "learningOutcome": "Understand the role and limits of sleep habits and choose a realistic adjustment or follow-up question.",
-      "bodyWords": 472,
+      "bodyWords": 509,
+      "sourceChecked": "2026-12-06",
+      "clinicalReview": "Not clinically reviewed",
       "claims": [
         {
           "claim": "CDC recommends a consistent bedtime and wake time, a quiet and cool bedroom, and turning off electronic devices at least 30 minutes before bedtime. It also advises avoiding caffeine in the afternoon or evening. These are general habits that can support sleep.",
           "sources": [
             {
               "label": "CDC — About sleep",
-              "href": "https://www.cdc.gov/sleep/about/index.html",
-              "supportingSections": "What to do; Sleep quality; Sleep disorders; Management; Keeping a sleep diary"
+              "href": "https://www.cdc.gov/sleep/about/index.html"
             }
-          ],
-          "evidenceType": "Public-health guidance or public patient education",
-          "population": "General adult readership; individual circumstances still require clinical context",
-          "limitation": "General education, not individual diagnosis, exercise clearance, or a treatment recommendation.",
-          "checkedDate": "2026-12-06"
+          ]
         },
         {
           "claim": "Sleep quality matters alongside duration. CDC identifies difficulty falling asleep, repeated waking, and feeling sleepy despite enough sleep as signs of poor quality. Regular sleep problems should be discussed with a healthcare provider; some sleep disorders persist despite efforts to improve habits.",
           "sources": [
             {
               "label": "CDC — About sleep",
-              "href": "https://www.cdc.gov/sleep/about/index.html",
-              "supportingSections": "What to do; Sleep quality; Sleep disorders; Management; Keeping a sleep diary"
+              "href": "https://www.cdc.gov/sleep/about/index.html"
             }
-          ],
-          "evidenceType": "Public-health guidance or public patient education",
-          "population": "General adult readership; individual circumstances still require clinical context",
-          "limitation": "General education, not individual diagnosis, exercise clearance, or a treatment recommendation.",
-          "checkedDate": "2026-12-06"
+          ]
         },
         {
           "claim": "CDC notes that a clinician may suggest a sleep diary, including sleep times, waking, naps, caffeine, alcohol, and medicines. Such a record can help describe what is happening. It is information for a conversation, not a diagnosis in itself.",
           "sources": [
             {
               "label": "CDC — About sleep",
-              "href": "https://www.cdc.gov/sleep/about/index.html",
-              "supportingSections": "What to do; Sleep quality; Sleep disorders; Management; Keeping a sleep diary"
+              "href": "https://www.cdc.gov/sleep/about/index.html"
             }
-          ],
-          "evidenceType": "Public-health guidance or public patient education",
-          "population": "General adult readership; individual circumstances still require clinical context",
-          "limitation": "General education, not individual diagnosis, exercise clearance, or a treatment recommendation.",
-          "checkedDate": "2026-12-06"
+          ]
         }
       ]
     },
     {
       "slug": "vita-per-annos",
-      "category": "Longevity",
       "title": "Healthy aging begins with what matters to you",
       "learningOutcome": "Understand healthy aging as functional ability shaped by both personal capacity and environment, and identify one participation goal.",
-      "bodyWords": 481,
+      "bodyWords": 526,
+      "sourceChecked": "2026-12-06",
+      "clinicalReview": "Not clinically reviewed",
       "claims": [
         {
           "claim": "The World Health Organization describes healthy aging in terms of functional ability: the capabilities that allow people to do what they value. Its framework includes meeting needs, making decisions, maintaining relationships, and contributing. Being free of disease is not a requirement.",
           "sources": [
             {
               "label": "WHO — Healthy ageing and functional ability",
-              "href": "https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability",
-              "supportingSections": "What is healthy ageing?; What is functional ability and how does it relate to healthy ageing?"
+              "href": "https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability"
             }
-          ],
-          "evidenceType": "Public-health guidance or public patient education",
-          "population": "Adults; healthy-aging framework concerns older age",
-          "limitation": "General education, not individual diagnosis, exercise clearance, or a treatment recommendation.",
-          "checkedDate": "2026-12-06"
+          ]
         },
         {
           "claim": "In WHO’s framework, functional ability arises from a person’s physical and mental capacities, their environment, and the interaction between them. Homes, communities, relationships, and services are part of that environment. Supporting participation therefore involves more than asking a person to change their habits.",
           "sources": [
             {
               "label": "WHO — Healthy ageing and functional ability",
-              "href": "https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability",
-              "supportingSections": "What is healthy ageing?; What is functional ability and how does it relate to healthy ageing?"
+              "href": "https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability"
             }
-          ],
-          "evidenceType": "Public-health guidance or public patient education",
-          "population": "Adults; healthy-aging framework concerns older age",
-          "limitation": "General education, not individual diagnosis, exercise clearance, or a treatment recommendation.",
-          "checkedDate": "2026-12-06"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mens-et-motus",
+      "title": "Strength for the things you do every day",
+      "learningOutcome": "Distinguish muscle-strengthening activity from aerobic activity and identify a practical question for getting started.",
+      "bodyWords": 464,
+      "sourceChecked": "2026-12-06",
+      "clinicalReview": "Not clinically reviewed",
+      "claims": [
+        {
+          "claim": "Muscle-strengthening activity makes your muscles work against resistance. Weights, resistance bands, and exercises that use body weight are familiar examples. Adult activity guidance includes strengthening the major muscle groups on at least two days a week, alongside aerobic activity. That is population guidance, not an individual training plan.",
+          "sources": [
+            {
+              "label": "CDC — Physical activity for adults",
+              "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html"
+            }
+          ]
+        },
+        {
+          "claim": "If you have a chronic condition and want to increase your activity, discuss the change with your healthcare professional. A good opening question is: “I want to build strength for this task. What should my starting point take into account?”",
+          "sources": [
+            {
+              "label": "CDC — Physical activity for adults",
+              "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "quotidie-bene",
+      "title": "Make everyday meals easier to repeat",
+      "learningOutcome": "Understand the role of food variety and identify one practical change to an everyday meal.",
+      "bodyWords": 485,
+      "sourceChecked": "2026-12-06",
+      "clinicalReview": "Not clinically reviewed",
+      "claims": [
+        {
+          "claim": "NIDDK’s guidance for older adults includes vegetables, fruit, whole grains, protein foods such as beans, eggs, fish or poultry, and appropriate dairy or fortified alternatives. These foods contribute different nutrients. Your needs and portions depend on your circumstances, including activity and health.",
+          "sources": [
+            {
+              "label": "NIDDK — Health tips for older adults",
+              "href": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-older-adults"
+            }
+          ]
+        },
+        {
+          "claim": "NIDDK suggests keeping suitable frozen or canned ingredients available and preparing food ahead when possible. Freshly cooked does not have to be the only acceptable option in your plan.",
+          "sources": [
+            {
+              "label": "NIDDK — Health tips for older adults",
+              "href": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-older-adults"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "quietis-spatium",
+      "title": "What a quiet break can—and cannot—do",
+      "learningOutcome": "Distinguish ordinary rest from a structured relaxation technique and recognize the limits of self-directed stress management.",
+      "bodyWords": 453,
+      "sourceChecked": "2026-12-06",
+      "clinicalReview": "Not clinically reviewed",
+      "claims": [
+        {
+          "claim": "Ordinary rest might mean sitting outside, listening to music, or stepping away from a task. Structured relaxation practices have specific methods. NCCIH describes examples such as guided imagery and progressive muscle relaxation, which involves tensing and releasing groups of muscles.",
+          "sources": [
+            {
+              "label": "NCCIH — Relaxation techniques",
+              "href": "https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know"
+            }
+          ]
+        },
+        {
+          "claim": "Research on relaxation varies by technique, condition, and study quality. It does not support treating every practice as a reliable answer to every form of stress or illness. NCCIH also notes that some people experience increased anxiety or other unpleasant effects.",
+          "sources": [
+            {
+              "label": "NCCIH — Relaxation techniques",
+              "href": "https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know"
+            }
+          ]
+        },
+        {
+          "claim": "Severe or persistent symptoms deserve professional attention. NCCIH advises seeking help for ongoing anxiety or depression rather than relying on relaxation alone. A practice can be part of a conversation about support; it should not delay needed care.",
+          "sources": [
+            {
+              "label": "NCCIH — Relaxation techniques",
+              "href": "https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "numeri-narrant",
+      "title": "What a DEXA scan report actually measures",
+      "learningOutcome": "Distinguish body-composition components from strength and bone density, and interpret a sample report as a display example rather than a health assessment.",
+      "bodyWords": 910,
+      "sourceChecked": "2026-12-06",
+      "clinicalReview": "Not clinically reviewed",
+      "claims": [
+        {
+          "claim": "DEXA stands for dual-energy X-ray absorptiometry; sources also use DXA. A bone-density examination commonly measures the hip and spine to help assess bone health. A whole-body composition examination addresses a different question. Knowing the technology’s name does not tell you which information your report contains.",
+          "sources": [
+            {
+              "label": "ACR/RSNA — Bone density scan",
+              "href": "https://www.radiologyinfo.org/info/dexa"
+            }
+          ]
+        },
+        {
+          "claim": "A body-composition report separates estimates of fat mass, lean soft tissue, and bone mineral content. The terms refer to measured components, not a direct assessment of how you move or feel. Body-composition guidance also distinguishes these measurements from clinical outcomes.",
+          "sources": [
+            {
+              "label": "ISCD — Official adult positions: body composition",
+              "href": "https://iscd.org/text-based-official-adult-positions/"
+            }
+          ]
+        },
+        {
+          "claim": "Lean tissue includes other tissues and fluids as well as muscle. The distinction matters: a change in a lean-tissue measurement cannot be read as an identical change in muscle. It also does not measure the force you can produce.",
+          "sources": [
+            {
+              "label": "OMA — Clinical practice statement on body composition",
+              "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10661987/"
+            }
+          ]
+        },
+        {
+          "claim": "The International Society for Clinical Densitometry emphasizes consistent preparation, positioning, and equipment procedures for precise body-composition measurements. Differences between systems and measurement precision matter when comparing reports. A small numerical change should not automatically be described as a change in health.",
+          "sources": [
+            {
+              "label": "ISCD — Official adult positions: body composition",
+              "href": "https://iscd.org/text-based-official-adult-positions/"
+            }
+          ]
+        },
+        {
+          "claim": "Before arranging a real scan, discuss its purpose and suitability with the responsible clinician or testing team. DEXA uses ionizing radiation, and the team needs to know about possible pregnancy and other circumstances relevant to the examination. Follow the instructions supplied for the specific test.",
+          "sources": [
+            {
+              "label": "ACR/RSNA — Bone density scan",
+              "href": "https://www.radiologyinfo.org/info/dexa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ars-vivendi",
+      "title": "What does a biological-age estimate tell you?",
+      "learningOutcome": "Understand that biological-age estimates depend on a method and do not provide a definitive age or individual lifespan prediction.",
+      "bodyWords": 476,
+      "sourceChecked": "2026-12-06",
+      "clinicalReview": "Not clinically reviewed",
+      "claims": [
+        {
+          "claim": "Chronological age counts time since birth. Biological-age methods try to describe aspects of aging using measurements such as patterns in DNA, proteins, or other markers. Different tissues can age differently, and there is no single test that accurately captures the body’s aging as a whole.",
+          "sources": [
+            {
+              "label": "Max Planck Institute — What is biological age?",
+              "href": "https://www.age.mpg.de/what-is-biological-age"
+            }
+          ]
+        },
+        {
+          "claim": "The Max Planck Institute explains that many approaches rely on statistical relationships with age, disease risk, or survival. Their value in research does not make them established stand-alone diagnostic tools for an individual. A commercial result should not be the sole basis for health decisions.",
+          "sources": [
+            {
+              "label": "Max Planck Institute — What is biological age?",
+              "href": "https://www.age.mpg.de/what-is-biological-age"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "novum-iter",
+      "title": "Prepare for a health conversation that matters to you",
+      "learningOutcome": "Prepare a concise agenda and distinguish questions about findings from questions about follow-up.",
+      "bodyWords": 507,
+      "sourceChecked": "2026-12-06",
+      "clinicalReview": "Not clinically reviewed",
+      "claims": [
+        {
+          "claim": "The Joint Commission recommends preparing questions and symptoms before a visit and thinking about what you hope to get from it. Bring the list and make a note of the answers.",
+          "sources": [
+            {
+              "label": "Joint Commission — Preparing for doctor visits",
+              "href": "https://www.jointcommission.org/en/knowledge-library/for-patients/takecharge/prepare-for-doctor-visits-and-make-a-list-of-questions"
+            }
+          ]
+        },
+        {
+          "claim": "Write down what you have noticed, when it happens, and what you want explained. If you are discussing a test, bring the original report with its date, units, and any instructions. A test result needs to be considered alongside other health information; a number copied without its context may leave out something important.",
+          "sources": [
+            {
+              "label": "MedlinePlus — Understanding lab results",
+              "href": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "in-aequilibrio",
+      "title": "Strength and balance do different jobs",
+      "learningOutcome": "Distinguish strengthening and balance activities and relate both to an everyday goal without using a self-test to diagnose risk.",
+      "bodyWords": 490,
+      "sourceChecked": "2026-12-06",
+      "clinicalReview": "Not clinically reviewed",
+      "claims": [
+        {
+          "claim": "CDC guidance for adults 65 and older includes aerobic activity, muscle strengthening, and balance activities. Some activities combine these elements. This guidance describes a mix to work toward, not a test of whether a person is aging well.",
+          "sources": [
+            {
+              "label": "CDC — Physical activity for older adults",
+              "href": "https://www.cdc.gov/physical-activity-basics/adding-older-adults/what-counts.html"
+            }
+          ]
+        },
+        {
+          "claim": "Balance activities can help prevent falls, according to CDC. The right activity and level of challenge still depend on the person. A class description or online demonstration cannot assess your individual needs.",
+          "sources": [
+            {
+              "label": "CDC — Physical activity for older adults",
+              "href": "https://www.cdc.gov/physical-activity-basics/adding-older-adults/what-counts.html"
+            }
+          ]
         }
       ]
     }

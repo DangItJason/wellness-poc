@@ -4148,3 +4148,26 @@ a {
   line-height: 1.6;
   margin-top: 14px;
 }
+
+/* Copy revision: keep explanations readable within the established visual system. */
+.section-introduction { max-width: 65ch; margin: -12px 0 32px; font-size: 18px; line-height: 1.7; }
+.company-story, .membership-faq { padding-top: 72px; padding-bottom: 72px; border-top: 1px solid var(--line); }
+.company-story h2 { max-width: 20ch; margin: 18px 0 28px; }
+.company-columns, .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; }
+.company-columns p, .faq-grid p, .assessment-context p { font-size: 18px; line-height: 1.75; max-width: 65ch; }
+.faq-grid { margin-top: 32px; }
+.faq-grid h3 { font-size: 23px; line-height: 1.35; margin-bottom: 12px; }
+.assessment-context { padding-top: 48px; padding-bottom: 48px; border-top: 1px solid var(--line); }
+.assessment-context h2 { margin-bottom: 24px; }
+.assessment-context a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.primary-hero .membership-status { font-size: 16px; line-height: 1.65; border-left: 3px solid var(--teal); padding-left: 18px; }
+.editorial-status, .service-note { font-size: 14px; }
+.home-hero .hero-description { font-size: 17px; max-width: 46ch; }
+.home-hero h1 { font-size: clamp(44px, 5.7vw, 80px); }
+.home-hero-copy > p:not(.eyebrow):not(.hero-description) { font-size: 20px; line-height: 1.55; max-width: 42ch; }
+@media(max-width: 767px) {
+ .company-columns, .faq-grid { grid-template-columns: 1fr; gap: 24px; }
+ .company-story, .membership-faq { padding-top: 48px; padding-bottom: 48px; }
+ .section-introduction { margin-top: 0; }
+ .home-hero-copy > p:not(.eyebrow):not(.hero-description) { font-size: 18px; }
+}
