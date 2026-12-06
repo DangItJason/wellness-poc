@@ -959,7 +959,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This article concerns the body-composition example in our preview. It is not an osteoporosis report, a diagnosis, or a recommendation to have a scan. If someone suggests testing, ask what decision the result is intended to inform."
+        "text": "This article explains the body-composition measurements in our sample report. It is not an osteoporosis report, a diagnosis, or a recommendation to have a scan. If someone suggests testing, ask what decision the result is intended to inform."
       },
       {
         "type": "quote",
@@ -1045,7 +1045,7 @@
       },
       {
         "type": "callout",
-        "text": "These values belong to a fictional demonstration. They are not a reference range, a typical result, or evidence that a service improves health."
+        "text": "These values are an illustrative example. They are not a reference range, a typical result, or evidence that a service improves health."
       },
       {
         "type": "paragraph",
@@ -1106,7 +1106,7 @@
       },
       {
         "type": "paragraph",
-        "text": "In this preview, you can explore the fictional DEXA scan report and change the selected date. The exercise is to become familiar with the labels and layout—not to compare yourself with the example."
+        "text": "Explore the sample DEXA scan report and change the selected date. The exercise is to become familiar with the labels and layout—not to compare yourself with the example."
       },
       {
         "type": "h2",

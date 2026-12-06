@@ -127,7 +127,7 @@ export function Layout({ children }: { children: ReactNode }) {
             © {new Date().getFullYear()} {BRAND}
           </span>
           <span>Healthy aging, on your terms.</span>
-          <span>Concept preview</span>
+          <span>Education for everyday life</span>
         </div>
       </footer>
     </>

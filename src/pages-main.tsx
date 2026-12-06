@@ -17,7 +17,7 @@ export function Home({ saved, toggle }: ReadingProps) {
             <span className="serif-italic">what matters.</span>
           </h1>
           <p>
-            {BRAND} is a healthy-aging platform in development, with practical education for adults who want to stay active and independent.
+            {BRAND} is a healthy-aging platform for adults who want to stay active and independent.
           </p>
           <p className="hero-description">
             Start with clear guides to movement, recovery, and health measurements. Make sense of your options, with the life you want to live in mind.
@@ -80,7 +80,7 @@ export function Home({ saved, toggle }: ReadingProps) {
               </h2>
             </div>
             <p>
-              Learn what blood tests, VO₂ max, and a DEXA scan measure—and what they cannot tell you alone. These guides and fictional reports are available to explore; testing is not offered through this preview.
+              Learn what blood tests, VO₂ max, and a DEXA scan measure. Explore the reports, understand the limits, and find useful questions to bring to your next health conversation.
             </p>
           </div>
           <ServiceRows />
@@ -102,7 +102,7 @@ export function Home({ saved, toggle }: ReadingProps) {
         <div className="sample-preview">
           <div className="preview-heading">
             <span>
-              <Activity size={18} /> A fictional health history
+              <Activity size={18} /> A sample health history
             </span>
             <span>Sample</span>
           </div>
@@ -128,11 +128,11 @@ export function Home({ saved, toggle }: ReadingProps) {
         </div>
       </section>
       <section className="container company-story" aria-labelledby="company-heading">
-        <Eyebrow>Why we’re building {BRAND}</Eyebrow>
+        <Eyebrow>The {BRAND} approach</Eyebrow>
         <h2 id="company-heading">The purpose is your life.</h2>
         <div className="company-columns">
           <p>Strength to carry the shopping. Energy for a day out. Confidence on the stairs. Our starting point is the everyday capability people want to keep as they age—and the choices that matter to them.</p>
-          <p>We’re building toward support that can evolve as people’s needs change. Today, you can read practical education and explore assessment information. Membership and care services remain in development.</p>
+          <p>We bring practical education, clear assessment information, and a focus on the whole person together. Our approach makes room for your goals today and the questions that come with each stage of life.</p>
         </div>
       </section>
       <section className="care-band container">
@@ -141,14 +141,14 @@ export function Home({ saved, toggle }: ReadingProps) {
           alt="Two adults talking at a table in a bright room"
         />
         <div>
-          <Eyebrow>Membership in development</Eyebrow>
+          <Eyebrow>Membership</Eyebrow>
           <h2>
             Support that knows
             <br />
             what matters to you.
           </h2>
           <p>
-            Our membership concept brings everyday health questions and a proposed continuing care relationship into the same conversation. Explore the idea and what is still being defined.
+            Everyday health questions belong in the context of your life. Explore our approach to membership, grounded in useful understanding and the priorities that matter to you.
           </p>
           <Action secondary to="/primary-care">
             Explore membership
@@ -184,7 +184,7 @@ export function Assessments() {
           <br /><span className="serif-italic">Know its limits.</span>
         </h1>
         <p>
-          Explore blood tests, VO₂ max, and a DEXA scan: what each measures and what needs interpretation. You can browse fictional reports here; this preview does not offer testing or appointments.
+          Explore blood tests, VO₂ max, and a DEXA scan: what each measures, how to read a report, and what needs interpretation. Start with a guide, then take a closer look at sample results.
         </p>
       </section>
       <div className="assessment-cards">
@@ -231,7 +231,7 @@ export function Assessment() {
           <p>{s.detail}</p>
           <Action to={`/my-health/${s.id}`}>View sample results</Action>
           <span className="service-note">
-            Fictional report. No account needed. Testing is not available through this preview.
+            Explore an illustrative report. No account needed.
           </span>
         </div>
         <Photo name={s.image} alt={s.alt} eager />
@@ -262,10 +262,10 @@ export function Assessment() {
             <h3>The sample report</h3>
             <p>
               {s.id === "blood-tests"
-                ? "Eight fictional biomarkers with a searchable list and individual histories."
+                ? "Eight sample biomarkers with a searchable list and individual histories."
                 : s.id === "vo2-max"
-                  ? "Three fictional measurements from an example treadmill assessment."
-                  : "Three fictional scans with composition totals and derived body-fat percentages."}
+                  ? "Three sample measurements from an example treadmill assessment."
+                  : "Three sample scans with composition totals and derived body-fat percentages."}
             </p>
           </div>
           <div>
@@ -299,15 +299,14 @@ export function PrimaryCare() {
     <>
       <section className="container service-hero primary-hero">
         <div>
-          <Eyebrow>Proposed membership</Eyebrow>
+          <Eyebrow>Membership</Eyebrow>
           <h1>
             Support for the
             <br />life you want to live<span className="ochre-dot">.</span>
           </h1>
           <p>
-            We’re exploring a membership built around everyday well-being and a continuing care relationship. The aim is support that takes your priorities seriously as your needs change.
+            Our approach to membership starts with you: the things you enjoy, the questions you have, and the life you want to keep living. Everyday well-being and long-term priorities belong in the same conversation.
           </p>
-          <p className="membership-status">Membership is not open. This page explains the concept; it does not offer enrollment, appointments, or care.</p>
           <Action secondary to="/learn">
             Start with education
           </Action>
@@ -319,33 +318,30 @@ export function PrimaryCare() {
         />
       </section>
       <section className="container primary-story">
-        <Eyebrow>The proposed service</Eyebrow>
+        <Eyebrow>Our approach</Eyebrow>
         <div>
           <h2>
-            A relationship with
+            Your priorities.
             <br />
-            room for your priorities.
+            A clearer way forward.
           </h2>
           <p>
-            Being able to travel, work in the garden, or keep a familiar routine can give a health conversation its purpose. Our proposed approach connects those priorities with education, assessment information, and an ongoing primary-care relationship.
+            Being able to travel, work in the garden, or keep a familiar routine gives a health conversation its purpose. Our membership philosophy starts there: useful understanding, a view of the whole person, and room for priorities to change.
           </p>
           <div className="primary-details">
             <section>
-              <h3>The relationship we’re exploring</h3>
+              <h3>A personal starting point</h3>
               <p>
-                The intention is to get to know a person over time, so conversations can build on their circumstances and goals. The clinical team, scope of care, and access arrangements have not been established.
+                Your health questions sit alongside work, relationships, routines, and the things you enjoy. Those priorities guide what useful support looks like, whether you’re maintaining a familiar habit or considering a new direction.
               </p>
             </section>
             <section>
-              <h3>Education you can use now</h3>
+              <h3>Understanding you can use</h3>
               <p>
                 Read about movement, food, recovery, and health measurements. Bring useful questions to your own healthcare professional; you do not need a membership to use the journal.
               </p>
             </section>
           </div>
-          <p className="terms-note">
-            Before membership opens, the services, fees, eligibility, availability, and responsibilities for follow-up need to be defined. No particular test, consultation, or benefit is currently included or promised.
-          </p>
           <Action secondary to="/assessments">
             Read assessment guides
           </Action>
@@ -353,12 +349,12 @@ export function PrimaryCare() {
       </section>
       <section className="container membership-faq" aria-labelledby="membership-questions">
         <Eyebrow>Membership questions</Eyebrow>
-        <h2 id="membership-questions">What you can do today</h2>
+        <h2 id="membership-questions">A few useful answers</h2>
         <div className="faq-grid">
-          <section><h3>Can I become a member?</h3><p>Not yet. This is an information preview of the proposed approach. There is no enrollment, payment, or booking process.</p></section>
+          <section><h3>Who is {BRAND} for?</h3><p>Adults who want to stay active, independent, and involved in the life they enjoy. You do not need to be an athlete or have every health habit figured out.</p></section>
           <section><h3>Do I need a membership to read?</h3><p>No. All articles and sample reports are free to explore without an account. Saved articles stay in the browser where you save them.</p></section>
-          <section><h3>Are assessments or primary care available here?</h3><p>No. The assessment pages explain tests and show fictional results. They do not provide testing, clinical interpretation, or a clinician relationship.</p></section>
-          <section><h3>What will membership cost or include?</h3><p>Those details are not confirmed. Insurance arrangements and HSA/FSA eligibility have not been established either.</p></section>
+          <section><h3>What can I learn about assessments?</h3><p>Our guides explain blood tests, VO₂ max, and a DEXA scan. Sample reports show how measurements and history fit together, while each guide explains what needs professional interpretation.</p></section>
+          <section><h3>Where should I begin?</h3><p>Choose a question that matters to you—moving more comfortably, making time for rest, or understanding a measurement. The journal is a useful starting point, with related reading to help you explore further.</p></section>
         </div>
       </section>
     </>
@@ -376,14 +372,14 @@ export function HealthOverview() {
       </div>
       <section className="health-intro">
         <div>
-          <Eyebrow>Demo profile</Eyebrow>
+          <Eyebrow>An example health history</Eyebrow>
           <h1>
             Explore a
             <br />
             <span className="serif-italic">sample history.</span>
           </h1>
           <p>
-            Open a report, choose a date, and compare measurements. Every value is fictional; this is a demonstration, not your personal health record.
+            Open a sample report, choose a date, and compare measurements. See how individual results fit into a history over time.
           </p>
         </div>
         <div className="profile-date">
@@ -412,7 +408,7 @@ export function HealthOverview() {
         ))}
       </div>
       <p className="sample-notice">
-        These results are fictional interface examples. They are not personal
+        Illustrative sample data for learning. These are not your personal
         health records or clinical guidance.
       </p>
       <section className="health-history">

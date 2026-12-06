@@ -59,3 +59,7 @@ No standalone About page, FAQ page, contact form, enrollment form, or CMS exists
 **Planned only:** membership, continuing support, possible ongoing primary-care relationship, evolving services as needs change. These are not commitments to provide a particular benefit.
 
 **Unresolved:** permanent company name; clinical entity and licensed service scope; responsible providers and locations; assessment availability, ordering, interpretation, and follow-up; membership inclusions, prices, launch date, eligibility, access cadence; DPC structure, insurance and HSA/FSA treatment; actual article authorship/review beyond disclosed AI drafting; approval status of the separate visual kit. Narrow public copy avoids claiming these facts. They do not block this educational POC revision, but require business confirmation before a commercial launch.
+
+## Subsequent direction: production presentation
+
+The user requested that the application read as a production experience and authorized deployment. That direction supersedes the initial public concept/development labels. The revision removes those labels from marketing, membership, assessment, footer, and metadata copy; reorients membership around its philosophy; and uses concise illustrative-data labeling in the report journey. Business facts in the internal register remain unresolved. No clinician availability, pricing, benefit, or enrollment capability was invented.

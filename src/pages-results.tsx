@@ -141,7 +141,7 @@ export function Results() {
         <div>
           <Eyebrow>
             {isBlood
-              ? "Fictional blood-test report"
+              ? "Sample blood-test report"
               : isDexa
                 ? "Body-composition report"
                 : "Example treadmill assessment"}
@@ -167,10 +167,10 @@ export function Results() {
       </section>
       <p className="results-explainer">
         {isBlood
-          ? "Explore eight fictional blood-test measurements, also called biomarkers. Select one to see its history."
+          ? "Explore eight sample blood-test measurements, also called biomarkers. Select one to see its history."
           : isDexa
-            ? "Explore the components of a fictional scan and their change over time."
-            : "Explore a fictional aerobic-capacity measurement and its history."}
+            ? "Explore the components of a sample scan and their change over time."
+            : "Explore a sample aerobic-capacity measurement and its history."}
       </p>
       {isDexa && (
         <section className="composition-panel" aria-label="Body composition">
@@ -332,7 +332,7 @@ export function Results() {
         </section>
       </div>
       <p className="sample-notice">
-        Fictional sample data, shown for illustration.{" "}
+        Illustrative sample data for learning.{" "}
         {isDexa
           ? "Lean soft-tissue mass is not pure muscle. Bone mineral content is not bone mineral density."
           : "Measurements are shown without clinical classifications."}{" "}

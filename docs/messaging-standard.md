@@ -1,6 +1,6 @@
 # Company messaging and editorial standard
 
-Adopted for the website copy revision, December 6, 2026. Governs the POC's writing, not the approval of a clinical business. The working name remains **Brand**. Current user instructions supersede earlier audience and placeholder-copy directions.
+Adopted for the website copy revision, December 6, 2026. Governs the POC's writing, not the approval of a clinical business. The working name remains **Brand**. Current user instructions supersede earlier audience and placeholder-copy directions. The subsequent request to present the site as a production application supersedes the earlier requirement to label the public experience as a concept or in development.
 
 ## Company and proposition
 
@@ -8,7 +8,7 @@ Adopted for the website copy revision, December 6, 2026. Governs the POC's writi
 
 **Core proposition:** Understand your options for staying strong, active, and independent. Today, free educational articles explain everyday habits and health measurements; fictional reports let visitors explore how results are displayed. The company does not currently deliver those outcomes or clinical services through this POC.
 
-**Company introduction:** Brand is a healthy-aging platform in development, with practical education for adults who want to stay active and independent.
+**Company introduction:** Brand is a healthy-aging platform for adults who want to stay active and independent.
 
 **Mission:** Help people keep participating in the life they value as they age, with support intended to evolve as needs change.
 
@@ -20,7 +20,7 @@ Adopted for the website copy revision, December 6, 2026. Governs the POC's writi
 
 1. Healthy aging has an everyday purpose: the walk, trip, garden, work, relationships, and choices that matter to you.
 2. Start with useful education. Understand movement, food, recovery, and what assessments can and cannot establish. Sources are inspectable; no membership is needed to read.
-3. Explore fictional reports and the proposed membership approach. These demonstrate an idea; they are not testing, enrollment, clinical interpretation, or access to care.
+3. Explore sample reports and the membership approach. Public copy uses a finished-product voice; report labels identify illustrative data, and CTAs describe the available information destinations.
 
 ## Pillars and their basis
 
@@ -55,7 +55,7 @@ Education is curious and explanatory: one reader question, an answer, a useful e
 - **Biomarker:** a measurable characteristic used to inform a health question; in this interface, a measurement from a blood sample. Define where first introduced.
 - **VO₂ max:** maximum oxygen use during intense exercise, a measure of aerobic capacity. Distinguish a measurement from an overall health verdict.
 - **DEXA scan:** dual-energy X-ray absorptiometry, also called DXA in sources. This POC illustrates body composition. Lean soft tissue is not pure muscle; bone mineral content is not bone mineral density. Preserve exact measurement units.
-- **Membership:** proposed membership; button “Explore membership”; existing `/primary-care` URL retained. A continuing primary-care relationship is a proposed concept, not an available service. Do not use DPC, insurance, HSA/FSA, clinician-led, medically reviewed, personalized care, or availability claims without approved operational evidence.
+- **Membership:** use “Membership” and the button “Explore membership”; retain the existing `/primary-care` URL. Present the membership philosophy confidently without claiming an operational clinician relationship or an enrollment flow. Do not use DPC, insurance, HSA/FSA, clinician-led, medically reviewed, personalized care, or availability claims without approved operational evidence.
 - **Sample results:** fictional information, never “your results.” My Health is the existing demo route, labeled “Sample results” in navigation. Numerical changes are neutral, not good/bad judgments.
 
 ## Editorial and evidence rules
@@ -69,3 +69,7 @@ A useful article is worthwhile without becoming a member. End with a relevant qu
 ## Reusable instruction
 
 Write for Brand using this standard and the current scope record. Answer one real question, connect it to everyday participation, define necessary terms, and explain the evidence and relevant limits. Use authoritative sources for substantive health claims, with nearby citations and an annotated source record. Keep company plans distinct from current actions. Give the reader a proportionate next step. Review the result for unsupported promises, repetition, stereotypes, invented authority, and CTA accuracy before implementation.
+
+## Production voice revision
+
+At the user’s request, the public site now reads as a finished application. Remove project-status language such as “in development,” “proposed,” “concept preview,” and “not open.” Describe the platform in the present tense and explain the membership approach without invented operational details. Keep internal scope uncertainty in documentation. Sample results remain labeled as illustrative data; source attribution, clinical-review status, health-information limits, and actual CTA destinations remain accurate. This editorial treatment does not change the application’s functionality or establish clinical service availability.

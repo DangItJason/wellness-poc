@@ -25,3 +25,7 @@ Early local runs were interrupted by file synchronization causing preview restar
 ## Limits
 
 No user research or conversion experiment was performed. Editorial coherence and functional verification do not establish a measured audience response. Articles remain disclosed as AI-drafted and not clinically reviewed. Commercial service facts and missing original brief/build attachments remain recorded in the audit; this POC does not establish testing, membership enrollment, insurance treatment, or care availability.
+
+## Production-voice follow-up
+
+The user subsequently requested a finished production presentation. Removed public development/proposal/preview labels, rewrote the membership narrative and FAQs, simplified sample-result orientation, and updated page metadata. Retained illustrative-data labels, source citations, review disclosures, and functioning destinations. Both content/data checks, all 26 browser checks, and the production build passed again. Manually inspected the revised membership page at desktop and mobile sizes; no overflow. The isolated verification copy was compared byte-for-byte with the changed repository files.
