@@ -146,7 +146,7 @@ test("blood: date, biomarker search, history, and percentage points", async ({
   await page
     .getByRole("searchbox", { name: "Search biomarkers", exact: true })
     .fill("hba");
-  await page.getByRole("button", { name: /HbA1c/ }).click();
+  await page.getByRole("button", { name: /^HbA1c/ }).click();
   await expect(page.locator(".selected-value strong")).toHaveText("5.5");
   await expect(page.locator(".metric-comparison")).toHaveText(
     "+0.1 percentage points from previous result",
@@ -211,7 +211,9 @@ test("membership always ends at information and has no enrollment controls", asy
   for (const link of await links.all())
     await expect(link).toHaveAttribute("href", "/primary-care");
   await links.first().click();
-  await expect(page.locator("h1")).toHaveText("Support for thelife you want to live.");
+  await expect(page.locator("h1")).toHaveText(
+    "Support for thelife you want to live.",
+  );
   await expect(page.locator("form,input,select,textarea")).toHaveCount(0);
 });
 test("mobile menu: focus trap, escape, and membership navigation", async ({
@@ -240,7 +242,9 @@ test("mobile menu: focus trap, escape, and membership navigation", async ({
   await expect(toggle).toBeFocused();
   await toggle.click();
   await nav.getByRole("link", { name: "Become a Member", exact: true }).click();
-  await expect(page.locator("h1")).toHaveText("Support for thelife you want to live.");
+  await expect(page.locator("h1")).toHaveText(
+    "Support for thelife you want to live.",
+  );
   await expect(page.locator(".mobile-menu")).toHaveCount(0);
 });
 for (const width of [320, 390, 768, 1440])
@@ -332,7 +336,10 @@ for (const { category, slug, title } of articles)
     await expect(page).toHaveURL(new RegExp(`/learn/${slug}$`));
     await expect(page.locator("h1")).toHaveText(title);
     await expect(page).toHaveTitle(`${title} — Brand`);
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", articles.find(a => a.slug === slug)!.excerpt!);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      articles.find((a) => a.slug === slug)!.excerpt!,
+    );
     await expect(page.locator(".editorial-status")).toContainText(
       "Not clinically reviewed",
     );
@@ -351,7 +358,10 @@ for (const { category, slug, title } of articles)
     await page.reload();
     await expect(page.locator("h1")).toHaveText(title);
     await expect(page).toHaveTitle(`${title} — Brand`);
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", articles.find(a => a.slug === slug)!.excerpt!);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      articles.find((a) => a.slug === slug)!.excerpt!,
+    );
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() => document.fonts.ready);
     expect(
@@ -360,3 +370,123 @@ for (const { category, slug, title } of articles)
       ),
     ).toBe(true);
   });
+
+test("biomarker guides: all eight explain the marker without changing the report", async ({
+  page,
+}) => {
+  const { blood } = await import("../src/data/results");
+  await page.goto("/my-health/blood-tests?date=2026-06-03&metric=hdl");
+  const originalURL = page.url();
+  for (const marker of blood) {
+    const trigger = page.getByRole("button", {
+      name: `About ${marker.name}`,
+      exact: true,
+    });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: marker.name, exact: true });
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.getByRole("heading", { name: marker.name, exact: true }),
+    ).toBeFocused();
+    for (const title of [
+      "What it measures",
+      "How to read it in context",
+      "What can affect it",
+      "Useful questions to ask",
+      "Source and further reading",
+    ])
+      await expect(
+        dialog.getByRole("heading", { name: title, exact: true }),
+      ).toBeVisible();
+    await expect(dialog.locator("li")).toHaveCount(2);
+    await expect(dialog.getByRole("link")).toHaveAttribute(
+      "href",
+      /^https:\/\/(medlineplus.gov|www.niddk.nih.gov)\//,
+    );
+    await expect(dialog).toContainText("not clinically reviewed");
+    expect(page.url()).toBe(originalURL);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await expect(page.locator(".selected-value strong")).toHaveText("56");
+  }
+  await page.getByRole("searchbox", { name: "Search biomarkers" }).fill("hba");
+  await page.getByRole("button", { name: /^HbA1c/ }).click();
+  await page
+    .getByRole("button", { name: "Learn about this marker", exact: true })
+    .click();
+  await expect(
+    page.getByRole("dialog", { name: "HbA1c", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Close biomarker guide" }).click();
+  await expect(
+    page.getByRole("button", { name: "Learn about this marker", exact: true }),
+  ).toBeFocused();
+  await expect(
+    page.getByRole("searchbox", { name: "Search biomarkers" }),
+  ).toHaveValue("hba");
+  await expect(page.locator(".selected-value strong")).toHaveText("5.5");
+});
+
+test("biomarker guides: mobile reading, keyboard containment, dismissal, and accessibility", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/my-health/blood-tests");
+  const trigger = page.getByRole("button", {
+    name: "About High-sensitivity CRP",
+    exact: true,
+  });
+  await trigger.scrollIntoViewIfNeeded();
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog", {
+    name: "High-sensitivity CRP",
+    exact: true,
+  });
+  await expect(dialog).toBeVisible();
+  expect(await page.locator("body").evaluate((el) => el.style.overflow)).toBe(
+    "hidden",
+  );
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press("Tab");
+    expect(
+      await dialog.evaluate((el) => el.contains(document.activeElement)),
+    ).toBe(true);
+  }
+  await page.keyboard.press("Shift+Tab");
+  expect(
+    await dialog.evaluate((el) => el.contains(document.activeElement)),
+  ).toBe(true);
+  await dialog.getByRole("link").scrollIntoViewIfNeeded();
+  await expect(dialog.getByRole("link")).toBeInViewport();
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze()
+    ).violations,
+  ).toEqual([]);
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(
+      await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+    ).toBe(true);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    ).toBe(true);
+  }
+  await page.getByRole("button", { name: "Close biomarker guide" }).click();
+  await expect(trigger).toBeFocused();
+  expect(await page.locator("body").evaluate((el) => el.style.overflow)).toBe(
+    "",
+  );
+  await trigger.click();
+  await expect(dialog).toBeVisible();
+  await page.mouse.click(2, 2);
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});

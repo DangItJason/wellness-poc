@@ -1,6 +1,15 @@
+import { useState } from "react";
+import { BiomarkerGuide } from "./components/BiomarkerGuide";
 import { MEMBER_PROFILE } from "./config";
 import { useParams, useSearchParams, Link } from "react-router-dom";
-import { Search, ArrowLeft, ArrowUpRight, CalendarDays } from "lucide-react";
+import {
+  Search,
+  ArrowLeft,
+  ArrowUpRight,
+  CalendarDays,
+  Info,
+  BookOpen,
+} from "lucide-react";
 import {
   blood,
   dates,
@@ -104,6 +113,7 @@ export function HistoryChart({
 }
 export function Results() {
   const { type } = useParams();
+  const [guideMetric, setGuideMetric] = useState<Metric | null>(null);
   const [params, setParams] = useSearchParams();
   if (!["blood-tests", "vo2-max", "dexa"].includes(type || ""))
     return <NotFound />;
@@ -123,11 +133,7 @@ export function Results() {
     next.set(key, value);
     setParams(next, { preventScrollReset: true });
   }
-  const name = isBlood
-    ? "Blood tests"
-    : isDexa
-      ? "DEXA scan"
-      : "VO₂ max";
+  const name = isBlood ? "Blood tests" : isDexa ? "DEXA scan" : "VO₂ max";
   return (
     <div className="container health results-page" key={type}>
       <div className="health-topline">
@@ -168,7 +174,7 @@ export function Results() {
       </section>
       <p className="results-explainer">
         {isBlood
-          ? "Review eight blood-test measurements, also called biomarkers. Select one to see its history."
+          ? "Review eight blood-test measurements, also called biomarkers. Select one to see its history, or open its info button for a plain-language guide."
           : isDexa
             ? "Review the components of your DEXA scan and their change over time."
             : "Review your aerobic-capacity measurement and its history."}
@@ -240,20 +246,32 @@ export function Results() {
               aria-label="Select measurement"
             >
               {visible.map((m) => (
-                <button
-                  key={m.id}
-                  aria-pressed={m.id === metric.id}
-                  className={m.id === metric.id ? "selected" : ""}
-                  onClick={() => update("metric", m.id)}
-                >
-                  <span>
-                    {m.name}
-                    <small>{m.category}</small>
-                  </span>
-                  <strong>
-                    {valueLabel(m, index)} <small>{m.unit}</small>
-                  </strong>
-                </button>
+                <div className="metric-row" key={m.id}>
+                  <button
+                    aria-pressed={m.id === metric.id}
+                    className={`metric-select ${m.id === metric.id ? "selected" : ""}`}
+                    onClick={() => update("metric", m.id)}
+                  >
+                    <span>
+                      {m.name}
+                      <small>{m.category}</small>
+                    </span>
+                    <strong>
+                      {valueLabel(m, index)} <small>{m.unit}</small>
+                    </strong>
+                  </button>
+                  {isBlood && (
+                    <button
+                      type="button"
+                      className="metric-info"
+                      aria-label={`About ${m.name}`}
+                      aria-haspopup="dialog"
+                      onClick={() => setGuideMetric(m)}
+                    >
+                      <Info size={19} aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
               ))}
               {!visible.length && (
                 <p role="status" className="no-metrics">
@@ -274,6 +292,16 @@ export function Results() {
             </div>
             <span className="data-tag">Selected measurement</span>
           </div>
+          {isBlood && (
+            <button
+              type="button"
+              className="marker-learn"
+              aria-haspopup="dialog"
+              onClick={() => setGuideMetric(metric)}
+            >
+              <BookOpen size={17} aria-hidden="true" /> Learn about this marker
+            </button>
+          )}
           <div className="selected-value" aria-live="polite">
             <strong>{valueLabel(metric, index)}</strong>
             <span>{metric.unit}</span>
@@ -332,6 +360,13 @@ export function Results() {
           </div>
         </section>
       </div>
+      {isBlood && guideMetric && (
+        <BiomarkerGuide
+          key={guideMetric.id}
+          metric={guideMetric}
+          onClose={() => setGuideMetric(null)}
+        />
+      )}
       <p className="sample-notice">
         {MEMBER_PROFILE.name} is a fictional member. Results are illustrative.{" "}
         {isDexa

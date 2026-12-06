@@ -91,6 +91,54 @@
       "label": "American Heart Association — Balance exercise",
       "type": "Professional association guidance",
       "supportsAndLimits": "Varied exercise types, overlap of balance with yoga and lower-body strength work, and supported adaptations. Older-adult fall-prevention targets are not generalized to younger adults."
+    },
+    {
+      "url": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
+      "label": "MedlinePlus — Cholesterol levels",
+      "type": "Government patient education",
+      "supportsAndLimits": "total biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+    },
+    {
+      "url": "https://medlineplus.gov/ldlthebadcholesterol.html",
+      "label": "MedlinePlus — LDL cholesterol",
+      "type": "Government patient education",
+      "supportsAndLimits": "ldl biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+    },
+    {
+      "url": "https://medlineplus.gov/hdlthegoodcholesterol.html",
+      "label": "MedlinePlus — HDL cholesterol",
+      "type": "Government patient education",
+      "supportsAndLimits": "hdl biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+    },
+    {
+      "url": "https://medlineplus.gov/lab-tests/triglycerides-test/",
+      "label": "MedlinePlus — Triglycerides test",
+      "type": "Government patient education",
+      "supportsAndLimits": "triglycerides biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+    },
+    {
+      "url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test",
+      "label": "NIDDK — The A1C test and diabetes",
+      "type": "Government patient education",
+      "supportsAndLimits": "hba1c biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+    },
+    {
+      "url": "https://medlineplus.gov/lab-tests/blood-glucose-test/",
+      "label": "MedlinePlus — Blood glucose test",
+      "type": "Government patient education",
+      "supportsAndLimits": "glucose biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+    },
+    {
+      "url": "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/",
+      "label": "MedlinePlus — CRP and high-sensitivity CRP",
+      "type": "Government patient education",
+      "supportsAndLimits": "crp biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+    },
+    {
+      "url": "https://medlineplus.gov/lab-tests/hemoglobin-test/",
+      "label": "MedlinePlus — Hemoglobin test",
+      "type": "Government patient education",
+      "supportsAndLimits": "hemoglobin biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
     }
   ]
 }

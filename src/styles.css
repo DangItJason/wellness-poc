@@ -1602,7 +1602,7 @@ a {
 .metric-list {
   padding: 12px 0;
 }
-.metric-list button {
+.metric-list .metric-select {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1613,29 +1613,29 @@ a {
   border-left: 3px solid transparent;
   min-height: 69px;
 }
-.metric-list button.selected {
+.metric-list .metric-select.selected {
   background: var(--soft);
   border-left-color: var(--teal);
 }
-.metric-list button:hover {
+.metric-list .metric-select:hover {
   background: #eef3ef;
 }
-.metric-list button > span {
+.metric-list .metric-select > span {
   font-size: 12px;
   line-height: 1.5;
 }
-.metric-list button > span > small {
+.metric-list .metric-select > span > small {
   display: block;
   font-size: 9px;
   color: var(--muted);
   margin-top: 4px;
 }
-.metric-list button > strong {
+.metric-list .metric-select > strong {
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
-.metric-list button > strong > small {
+.metric-list .metric-select > strong > small {
   display: block;
   font-size: 9px;
   font-weight: 400;
@@ -2003,10 +2003,10 @@ a {
   .data-tag {
     display: none;
   }
-  .metric-list button {
+  .metric-list .metric-select {
     padding: 16px 14px;
   }
-  .metric-list button > span {
+  .metric-list .metric-select > span {
     font-size: 11px;
   }
   .composition-values > div > span {
@@ -2405,14 +2405,14 @@ a {
   .metric-detail h2 {
     font-size: 20px;
   }
-  .metric-list button {
+  .metric-list .metric-select {
     padding: 14px 11px;
     gap: 8px;
   }
-  .metric-list button > strong {
+  .metric-list .metric-select > strong {
     font-size: 12px;
   }
-  .metric-list button > span {
+  .metric-list .metric-select > span {
     font-size: 10px;
   }
   .metric-search {
@@ -3252,7 +3252,7 @@ a {
     gap: 8px;
     scrollbar-width: thin;
   }
-  .metric-list button {
+  .metric-list .metric-select {
     flex-shrink: 0;
     min-width: 150px;
     max-width: 180px;
@@ -3264,19 +3264,19 @@ a {
     border: 1px solid var(--line);
     border-radius: 4px;
   }
-  .metric-list button.selected {
+  .metric-list .metric-select.selected {
     border: 1px solid var(--teal);
   }
-  .metric-list button > span {
+  .metric-list .metric-select > span {
     font-size: 11px;
   }
-  .metric-list button > span > small {
+  .metric-list .metric-select > span > small {
     display: none;
   }
-  .metric-list button > strong {
+  .metric-list .metric-select > strong {
     font-size: 16px;
   }
-  .metric-list button > strong > small {
+  .metric-list .metric-select > strong > small {
     display: inline;
     margin-left: 5px;
     font-size: 9px;
@@ -3696,16 +3696,16 @@ a {
 .results-explainer {
   font-size: 15px;
 }
-.metric-list button > span {
+.metric-list .metric-select > span {
   font-size: 14px;
 }
-.metric-list button > span > small {
+.metric-list .metric-select > span > small {
   font-size: 11px;
 }
-.metric-list button > strong {
+.metric-list .metric-select > strong {
   font-size: 17px;
 }
-.metric-list button > strong > small {
+.metric-list .metric-select > strong > small {
   font-size: 11px;
 }
 .metric-search input {
@@ -3825,7 +3825,7 @@ a {
   .feature-bottom > span {
     display: none;
   }
-  .metric-list button > span {
+  .metric-list .metric-select > span {
     font-size: 12px;
   }
   .composition-values {
@@ -3837,7 +3837,7 @@ a {
   .timeline-row > span:not(.timeline-dot) {
     font-size: 11px;
   }
-  .metric-list button > strong {
+  .metric-list .metric-select > strong {
     font-size: 15px;
   }
 }
@@ -3866,13 +3866,13 @@ a {
   .desktop-toc nav a {
     font-size: 10px;
   }
-  .metric-list button > span {
+  .metric-list .metric-select > span {
     font-size: 12px;
   }
-  .metric-list button > strong {
+  .metric-list .metric-select > strong {
     font-size: 14px;
   }
-  .metric-list button > strong > small {
+  .metric-list .metric-select > strong > small {
     font-size: 10px;
   }
   .metric-search input {
@@ -4052,13 +4052,13 @@ a {
   .composition-values strong > small {
     font-size: 13px;
   }
-  .metric-list button > span {
+  .metric-list .metric-select > span {
     font-size: 13px;
   }
-  .metric-list button > strong {
+  .metric-list .metric-select > strong {
     font-size: 18px;
   }
-  .metric-list button > strong > small {
+  .metric-list .metric-select > strong > small {
     font-size: 12px;
   }
   .metric-comparison {
@@ -4113,10 +4113,10 @@ a {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .metric-list button > span {
+  .metric-list .metric-select > span {
     font-size: 14px;
   }
-  .metric-list button > strong {
+  .metric-list .metric-select > strong {
     font-size: 17px;
   }
   .metric-search {
@@ -4170,4 +4170,38 @@ a {
  .company-story, .membership-faq { padding-top: 48px; padding-bottom: 48px; }
  .section-introduction { margin-top: 0; }
  .home-hero-copy > p:not(.eyebrow):not(.hero-description) { font-size: 18px; }
+}
+
+/* Biomarker explanations: touch-friendly triggers and a readable modal. */
+.metric-row { display: flex; align-items: center; min-width: 0; }
+.metric-row .metric-select { flex: 1; min-width: 0; }
+.metric-list .metric-row > .metric-select { max-width: none; }
+.metric-info, .guide-close { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: 0 0 44px; color: var(--teal); border-radius: 50%; }
+.metric-info { margin-right: 6px; }
+.metric-info:hover, .guide-close:hover { background: var(--soft); }
+.marker-learn { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 8px; color: var(--teal); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; text-align: left; }
+.biomarker-guide { position: fixed; inset: 0; width: min(680px, calc(100% - 32px)); max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); box-shadow: 0 20px 80px #1f302e35; overflow-y: auto; overscroll-behavior: contain; }
+.biomarker-guide::backdrop { background: #14262499; }
+.biomarker-guide-toolbar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 10px 20px 10px 32px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.biomarker-guide-toolbar > span { font-size: 13px; color: var(--muted); }
+.biomarker-guide-body { padding: 28px 32px 32px; }
+.biomarker-guide-body .eyebrow { margin-bottom: 12px; font-size: 11px; }
+.biomarker-guide h2 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+.biomarker-guide .guide-summary { font-size: 19px; line-height: 1.55; margin: 18px 0 28px; color: var(--teal); }
+.biomarker-guide section { margin-top: 24px; }
+.biomarker-guide h3 { font-family: var(--sans); font-size: 16px; font-weight: 650; letter-spacing: 0; margin-bottom: 8px; }
+.biomarker-guide p, .biomarker-guide li { font-size: 16px; line-height: 1.7; }
+.guide-questions { padding: 20px; background: var(--paper); border-radius: 8px; }
+.guide-questions ul { list-style: disc; padding-left: 20px; margin: 0; }
+.guide-questions li + li { margin-top: 10px; }
+.guide-source a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.guide-source a svg { display: inline; vertical-align: middle; margin-left: 5px; }
+.biomarker-guide .guide-source p, .biomarker-guide .guide-note { font-size: 12px; color: var(--muted); margin-top: 14px; }
+.biomarker-guide .guide-note { border-top: 1px solid var(--line); padding-top: 18px; }
+@media (max-width: 600px) {
+  .metric-row { flex: 0 0 220px; }
+  .metric-info { margin: 0 4px; }
+  .biomarker-guide { width: calc(100% - 20px); max-height: calc(100dvh - 24px); border-radius: 12px; }
+  .biomarker-guide-toolbar { padding: 8px 12px 8px 20px; }
+  .biomarker-guide-body { padding: 24px 20px; }
 }

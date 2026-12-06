@@ -1,0 +1,218 @@
+[
+  {
+    "id": "total",
+    "summary": "An overview of the cholesterol carried in your blood.",
+    "sections": [
+      {
+        "title": "What it measures",
+        "text": "Cholesterol is a fat-like substance your body uses to make hormones and build cells. Total cholesterol measures the combined amount carried by different particles in your blood, including LDL and HDL."
+      },
+      {
+        "title": "How to read it in context",
+        "text": "The total is a starting point. A lipid panel separates out LDL, HDL, and triglycerides, which provide different information. Heart-health decisions also take account of factors such as blood pressure, smoking, diabetes, and family history."
+      },
+      {
+        "title": "What can affect it",
+        "text": "Food patterns and the way your body makes and removes cholesterol matter. Check whether fasting was requested for your lipid panel, and tell the testing team if you could not follow the instructions."
+      }
+    ],
+    "questions": [
+      "Which parts of my lipid panel matter most for the question we are trying to answer?",
+      "Does this result change what we should discuss or do next?"
+    ],
+    "source": {
+      "label": "MedlinePlus — Cholesterol levels",
+      "href": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+    },
+    "sourceChecked": "2026-12-06"
+  },
+  {
+    "id": "ldl",
+    "summary": "The cholesterol carried by low-density lipoproteins, or LDL.",
+    "sections": [
+      {
+        "title": "What it measures",
+        "text": "Lipoproteins are particles made of fat and protein that carry fats through the blood. LDL cholesterol is the amount of cholesterol carried in LDL particles. It is often labeled “bad cholesterol” because excess LDL contributes to plaque buildup in arteries."
+      },
+      {
+        "title": "How to read it in context",
+        "text": "LDL helps inform a discussion about cardiovascular risk. A suitable goal depends on your health history and overall risk; a target used for one person may not be the right target for another."
+      },
+      {
+        "title": "What can affect it",
+        "text": "Genetics, food patterns, activity, some health conditions, and certain medicines can influence LDL. A result is not a score of how disciplined you have been. Family history is useful context even when you already have an active routine."
+      }
+    ],
+    "questions": [
+      "How does my family history affect the way you interpret this result?",
+      "What LDL goal is appropriate for me, and why?"
+    ],
+    "source": {
+      "label": "MedlinePlus — LDL cholesterol",
+      "href": "https://medlineplus.gov/ldlthebadcholesterol.html"
+    },
+    "sourceChecked": "2026-12-06"
+  },
+  {
+    "id": "hdl",
+    "summary": "The cholesterol carried by high-density lipoproteins, or HDL.",
+    "sections": [
+      {
+        "title": "What it measures",
+        "text": "HDL particles help carry cholesterol from other parts of the body back to the liver for removal. The blood test measures the cholesterol carried by these particles. This role is why HDL is often described as “good cholesterol.”"
+      },
+      {
+        "title": "How to read it in context",
+        "text": "HDL is one part of a lipid panel. Read it alongside the other results and your health history. Treatment is not usually prescribed solely to raise HDL; the wider cardiovascular picture matters."
+      },
+      {
+        "title": "What can affect it",
+        "text": "Activity, smoking, diabetes, and some medicines can affect HDL. If a result changes, bring an up-to-date medication list and ask which details are relevant before deciding on a response."
+      }
+    ],
+    "questions": [
+      "How does my HDL fit with my LDL and triglyceride results?",
+      "Would any change to my current routine or treatment be useful for my overall health?"
+    ],
+    "source": {
+      "label": "MedlinePlus — HDL cholesterol",
+      "href": "https://medlineplus.gov/hdlthegoodcholesterol.html"
+    },
+    "sourceChecked": "2026-12-06"
+  },
+  {
+    "id": "triglycerides",
+    "summary": "A type of fat your body stores and uses for energy.",
+    "sections": [
+      {
+        "title": "What it measures",
+        "text": "Triglycerides circulate in the blood and are stored in fat cells. Your body can turn energy from food that it does not immediately need into triglycerides for later use. This test measures their concentration in a blood sample."
+      },
+      {
+        "title": "How to read it in context",
+        "text": "Triglycerides are usually part of a lipid panel. Higher levels can contribute to cardiovascular risk; very high levels can also increase the risk of inflammation of the pancreas. Interpretation depends on the level and the rest of your health information."
+      },
+      {
+        "title": "What can affect it",
+        "text": "Food and alcohol intake, inherited factors, some medicines, and conditions such as diabetes or thyroid disease can influence the result. You may be asked to fast before testing; follow the instructions for that particular test."
+      }
+    ],
+    "questions": [
+      "Was this test intended to be fasting, and does that change its interpretation?",
+      "Which possible influences are relevant to my result?"
+    ],
+    "source": {
+      "label": "MedlinePlus — Triglycerides test",
+      "href": "https://medlineplus.gov/lab-tests/triglycerides-test/"
+    },
+    "sourceChecked": "2026-12-06"
+  },
+  {
+    "id": "hba1c",
+    "summary": "A view of average blood glucose over roughly the past three months.",
+    "sections": [
+      {
+        "title": "What it measures",
+        "text": "HbA1c, also called A1C, measures the percentage of hemoglobin with glucose attached. Hemoglobin is a protein in red blood cells. The result reflects a longer period than a single glucose measurement; it does not show every daily rise and fall."
+      },
+      {
+        "title": "How to read it in context",
+        "text": "A1C can help diagnose prediabetes or type 2 diabetes and monitor diabetes over time. When there are no clear symptoms, a result used to diagnose diabetes needs confirmation. Goals for someone already managing diabetes are a separate discussion."
+      },
+      {
+        "title": "What can affect it",
+        "text": "A1C does not require fasting. Recent blood loss or transfusion, some hemoglobin variants, and certain conditions including iron-deficiency anemia can make it misleading. If A1C and glucose results do not agree, ask what might explain the difference."
+      }
+    ],
+    "questions": [
+      "Is A1C a reliable measure for me given my health history?",
+      "How does it fit with my glucose result, and is confirmation needed?"
+    ],
+    "source": {
+      "label": "NIDDK — The A1C test and diabetes",
+      "href": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test"
+    },
+    "sourceChecked": "2026-12-06"
+  },
+  {
+    "id": "glucose",
+    "summary": "A snapshot of blood sugar after a fasting period.",
+    "sections": [
+      {
+        "title": "What it measures",
+        "text": "Glucose is a sugar your body uses for energy. Insulin helps it move from the bloodstream into cells. A fasting glucose test measures the concentration in a blood sample after at least eight hours without food or drink other than water."
+      },
+      {
+        "title": "How to read it in context",
+        "text": "The test can help screen for or monitor prediabetes and diabetes. It describes one point in time, while A1C reflects a longer period. The type of test, other results, and your medical history all matter when interpreting the number."
+      },
+      {
+        "title": "What can affect it",
+        "text": "Eating before a fasting test, certain medicines, and serious illness can affect the result. Follow your testing team’s preparation instructions and say if you could not follow them. Ask before changing any medicine for a test."
+      }
+    ],
+    "questions": [
+      "Was the preparation right for the test that was ordered?",
+      "How should this result be considered alongside my other measurements?"
+    ],
+    "source": {
+      "label": "MedlinePlus — Blood glucose test",
+      "href": "https://medlineplus.gov/lab-tests/blood-glucose-test/"
+    },
+    "sourceChecked": "2026-12-06"
+  },
+  {
+    "id": "crp",
+    "summary": "A sensitive measurement of a protein linked with inflammation.",
+    "sections": [
+      {
+        "title": "What it measures",
+        "text": "C-reactive protein, or CRP, is made by the liver in response to inflammation. The high-sensitivity test, often written hs-CRP, detects smaller increases than a standard CRP test. Both measure the same protein, but they serve different purposes."
+      },
+      {
+        "title": "How to read it in context",
+        "text": "An hs-CRP result can contribute to an assessment of heart-disease risk. It cannot identify where inflammation is happening or what is causing it. A higher result is not, by itself, a diagnosis or a verdict on your recovery routine."
+      },
+      {
+        "title": "What can affect it",
+        "text": "Infection, injury, inflammatory conditions, smoking, and some medicines can affect CRP. Mention recent illness and medicines or supplements when discussing the result. Use guidance for the high-sensitivity test rather than applying a standard CRP range."
+      }
+    ],
+    "questions": [
+      "Why was hs-CRP included, and what question is it helping answer?",
+      "Could a recent illness affect the result or the timing of any follow-up?"
+    ],
+    "source": {
+      "label": "MedlinePlus — CRP and high-sensitivity CRP",
+      "href": "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/"
+    },
+    "sourceChecked": "2026-12-06"
+  },
+  {
+    "id": "hemoglobin",
+    "summary": "The oxygen-carrying protein in red blood cells.",
+    "sections": [
+      {
+        "title": "What it measures",
+        "text": "A hemoglobin test measures how much of this protein is in your blood, usually as part of a complete blood count. It is different from HbA1c: hemoglobin concerns oxygen transport, while A1C concerns glucose attached to hemoglobin."
+      },
+      {
+        "title": "How to read it in context",
+        "text": "Low hemoglobin can be a sign of anemia, but the number alone does not identify its cause. The laboratory’s reference range, other blood-count results, symptoms, and health history help put it in context. A higher value is not automatically better."
+      },
+      {
+        "title": "What can affect it",
+        "text": "Blood loss, iron or vitamin B12 deficiency, dehydration, altitude, smoking, and some medicines or inherited conditions can affect the result. Hemoglobin alone does not establish whether you need iron; ask what further information would clarify the cause."
+      }
+    ],
+    "questions": [
+      "How does this fit with the rest of my complete blood count?",
+      "What information would help explain a change before choosing a treatment or supplement?"
+    ],
+    "source": {
+      "label": "MedlinePlus — Hemoglobin test",
+      "href": "https://medlineplus.gov/lab-tests/hemoglobin-test/"
+    },
+    "sourceChecked": "2026-12-06"
+  }
+]
