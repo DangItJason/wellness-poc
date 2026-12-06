@@ -1,0 +1,39 @@
+{
+  "name": "wellness-poc",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "playwright test",
+    "test:fixtures": "node --test tests/fixtures.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "private": true
+}

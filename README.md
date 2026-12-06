@@ -1,0 +1,60 @@
+# Healthy-living concept
+
+A responsive, public concept built around editorial education, assessments, and contextual sample results. The working wordmark is **Brand**, as specified; no permanent product name has been invented.
+
+## Open
+
+Live: https://dangitjason.github.io/wellness-poc/
+
+## Run locally
+
+Requires Node.js 24 or later.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open http://localhost:5173. Build with `npm run build`; serve the build with `npm run preview`. If your local npm cache has permission problems, use `npm ci --cache /tmp/wellness-npm-cache`.
+
+## What works
+
+- Twelve complete Latin placeholder articles across five topics, with three reading lengths. Featured stories, composed search/topic/saved filters, URL discovery state, Load more, persistent bookmarks, related reading, actual section anchors, and body-based reading progress.
+- Blood tests, VO₂ max, and DEXA service pages, with distinct sample report views.
+- Date selection, biomarker search and selection, DEXA metric selection, neutral numerical changes, accessible charts and tabular histories. All reports use a single fixture source.
+- DEXA body-composition totals and body-fat percentages derived from component masses. Bone mineral content is correctly distinguished from bone mineral density.
+- Primary-care information reached by every “Become a member” link. This is deliberately informational: no enrollment, booking, messaging, purchasing, or real health records.
+- Phone navigation, focus handling, reduced motion, image fallbacks, storage error handling, and intentional not-found pages.
+
+## Editing
+
+| Change | File |
+| --- | --- |
+| Brand name | `src/config.ts` (`BRAND`) |
+| Palette, spacing, type, responsive styles | `src/styles.css` |
+| Article metadata, content blocks, relations | `src/data/articles.ts` |
+| Assessment definitions and sample results | `src/data/results.ts` |
+| Shared article renderer and discovery | `src/pages-editorial.tsx` |
+| Results and chart renderer | `src/pages-results.tsx` |
+| Homepage, assessments, primary care | `src/pages-main.tsx` |
+
+Article reading time is computed from actual content at **220 words per minute**, rounded up. Content blocks are separate from the reusable renderer. The dates are demonstration observations, not a testing schedule. All health measurements are fictional; no interpretation thresholds or treatment advice are supplied.
+
+## Checks and deployment
+
+```sh
+npm run test:fixtures
+npx playwright install chromium
+npm test
+npm run build
+```
+
+The GitHub Actions workflow runs fixture checks, browser journeys, accessibility checks, and responsive checks before publishing. Browser screenshots and a report are retained as the `browser-verification` artifact. The site rebuilds from `main`.
+
+The Vite build is configured with `BASE_PATH=/wellness-poc/` for GitHub Pages. `scripts/prerender.mjs` creates static entry files for every known route, so shared article/results links load and refresh with HTTP 200. This generates route entry points, not server-rendered article HTML. Unknown paths use the intentional 404 shell.
+
+## Deliberate limits
+
+This is a frontend POC with Latin editorial placeholders and deterministic fictional results. Saved articles are stored on the current browser only. There is no backend, authentication, medical service, or enrollment flow. The public GitHub Pages demo and its source can be viewed by anyone with their URLs.
+
+See `docs/design-notes.md` for the visual rationale and `docs/asset-sources.json` plus `docs/licenses/` for asset provenance and font notices.

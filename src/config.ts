@@ -1,0 +1,3 @@
+export const BRAND = "Brand";
+export const asset = (name: string) =>
+  `${import.meta.env.BASE_URL}images/${name}.jpg`;

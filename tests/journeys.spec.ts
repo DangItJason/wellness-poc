@@ -1,0 +1,313 @@
+import { test, expect } from "@playwright/test";
+const routes = [
+  "/",
+  "/learn",
+  "/learn/lorem-vitae",
+  "/assessments",
+  "/assessments/blood-tests",
+  "/assessments/vo2-max",
+  "/assessments/dexa",
+  "/my-health",
+  "/my-health/blood-tests",
+  "/my-health/vo2-max",
+  "/my-health/dexa",
+  "/primary-care",
+];
+test.setTimeout(60000);
+
+test.beforeEach(async ({ page }) => {
+  page.on("pageerror", (error) => {
+    throw error;
+  });
+});
+test("education: load more, composed discovery, empty state, and browser Back", async ({
+  page,
+}) => {
+  await page.goto("/learn");
+  await expect(page.locator(".archive .story")).toHaveCount(6);
+  await page.getByRole("button", { name: "Load more", exact: true }).click();
+  await expect(page.locator(".archive .story")).toHaveCount(9);
+  await page.getByRole("button", { name: "Recovery", exact: true }).click();
+  await expect(page.locator(".archive .story")).toHaveCount(2);
+  await expect(page.locator(".featured-story")).toHaveCount(0);
+  await page
+    .getByRole("searchbox", { name: "Search articles", exact: true })
+    .fill("quietis");
+  await expect(page.locator(".archive .story")).toHaveCount(1);
+  await page
+    .getByRole("link", {
+      name: "Quietis spatium, vitae rhythmus.",
+      exact: true,
+    })
+    .click();
+  await expect(page.locator("h1")).toHaveText(
+    "Quietis spatium, vitae rhythmus.",
+  );
+  await page.goBack();
+  await expect(
+    page.getByRole("searchbox", { name: "Search articles", exact: true }),
+  ).toHaveValue("quietis");
+  await expect(
+    page.getByRole("button", { name: "Recovery", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page
+    .getByRole("searchbox", { name: "Search articles", exact: true })
+    .fill("no-matching-story");
+  await expect(
+    page.getByText("0 articles found", { exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Clear filters", exact: true })
+    .first()
+    .click();
+  await expect(page.locator(".featured-story")).toBeVisible();
+});
+test("saved reading list persists and composes with topics", async ({
+  page,
+}) => {
+  await page.goto("/learn");
+  await page
+    .getByRole("button", { name: "Save Lorem vitae, in motu.", exact: true })
+    .click();
+  await page.reload();
+  await expect(
+    page.getByRole("button", {
+      name: "Unsave Lorem vitae, in motu.",
+      exact: true,
+    }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Saved 1", exact: true }).click();
+  await expect(page.locator(".archive .story")).toHaveCount(1);
+  await page.getByRole("button", { name: "Recovery", exact: true }).click();
+  await expect(page.locator(".archive .story")).toHaveCount(0);
+  await page.getByRole("button", { name: "All topics", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Unsave Lorem vitae, in motu.", exact: true })
+    .click();
+  await expect(
+    page.getByText("Your reading list starts here.", { exact: true }),
+  ).toBeVisible();
+});
+test("reading: all blocks, section navigation, progress, and related links", async ({
+  page,
+}) => {
+  await page.goto("/learn/lorem-vitae");
+  for (const selector of [
+    "h2",
+    "h3",
+    "p",
+    "ul",
+    "blockquote",
+    ".article-callout",
+    "figure",
+    "table",
+  ])
+    await expect(
+      page.locator(".article-body " + selector).first(),
+    ).toBeAttached();
+  await page.locator('.desktop-toc a[href="#section-3"]').click();
+  await expect(page).toHaveURL(/#section-3$/);
+  await expect(
+    page.locator('.desktop-toc a[href="#section-3"]'),
+  ).toHaveAttribute("aria-current", "location");
+  expect(
+    Number(await page.getByRole("progressbar").getAttribute("aria-valuenow")),
+  ).toBeGreaterThan(0);
+  await page.locator(".related").scrollIntoViewIfNeeded();
+  await expect(page.getByRole("progressbar")).toHaveAttribute(
+    "aria-valuenow",
+    "100",
+  );
+  await expect(page.locator(".related .story")).toHaveCount(3);
+  await page.locator(".related .story h3 a").first().click();
+  await expect(page.locator("h1")).not.toHaveText("Lorem vitae, in motu.");
+});
+test("blood: date, biomarker search, history, and percentage points", async ({
+  page,
+}) => {
+  await page.goto("/assessments/blood-tests");
+  await page
+    .getByRole("link", { name: "View sample results", exact: true })
+    .click();
+  await expect(page.locator(".selected-value strong")).toHaveText("188");
+  await page
+    .getByLabel("Sample date", { exact: true })
+    .selectOption("2026-06-03");
+  await expect(page.locator(".selected-value strong")).toHaveText("190");
+  await page
+    .getByRole("searchbox", { name: "Search biomarkers", exact: true })
+    .fill("hba");
+  await page.getByRole("button", { name: /HbA1c/ }).click();
+  await expect(page.locator(".selected-value strong")).toHaveText("5.5");
+  await expect(page.locator(".metric-comparison")).toHaveText(
+    "+0.1 percentage points from previous sample",
+  );
+  await page
+    .getByLabel("Sample date", { exact: true })
+    .selectOption("2025-12-03");
+  await expect(page.locator(".metric-comparison")).toHaveText(
+    "No earlier sample",
+  );
+  await expect(page.locator(".result-table .current-row")).toContainText(
+    "5.4 %",
+  );
+});
+test("VO2: chart and date controls share selected data", async ({ page }) => {
+  await page.goto("/my-health/vo2-max");
+  await expect(page.locator(".selected-value")).toContainText("36.8");
+  await expect(page.locator(".metric-comparison")).toHaveText(
+    "-0.3 mL/kg/min from previous sample",
+  );
+  await page.getByRole("button", { name: "Jun 3, 2026", exact: true }).click();
+  await expect(page.getByLabel("Sample date", { exact: true })).toHaveValue(
+    "2026-06-03",
+  );
+  await expect(page.locator(".selected-value strong")).toHaveText("37.1");
+  await expect(page.locator(".result-table .current-row")).toContainText(
+    "37.1 mL/kg/min",
+  );
+  await page.getByRole("button", { name: "Dec 3, 2025", exact: true }).click();
+  await expect(page.locator(".metric-comparison")).toHaveText(
+    "No earlier sample",
+  );
+});
+test("DEXA: date, components, derived totals, and metric history", async ({
+  page,
+}) => {
+  await page.goto("/my-health/dexa");
+  await page
+    .getByLabel("Sample date", { exact: true })
+    .selectOption("2026-06-03");
+  await expect(page.locator(".composition-values")).toContainText("75.5 kg");
+  await expect(page.locator(".composition-values")).toContainText("23.6 %");
+  await page.getByRole("button", { name: /Body fat/ }).click();
+  await expect(page.locator(".selected-value strong")).toHaveText("23.6");
+  await expect(page.locator(".metric-comparison")).toHaveText(
+    "-0.4 percentage points from previous sample",
+  );
+  await expect(page.locator("h1")).toHaveText("DEXA body composition");
+  await expect(page.locator(".sample-notice")).toContainText(
+    "Bone mineral content is not bone mineral density",
+  );
+});
+test("membership always ends at information and has no enrollment controls", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const links = page.getByRole("link", {
+    name: "Become a member",
+    exact: true,
+  });
+  expect(await links.count()).toBeGreaterThan(0);
+  for (const link of await links.all())
+    await expect(link).toHaveAttribute("href", "/primary-care");
+  await links.first().click();
+  await expect(page.locator("h1")).toHaveText("Primary care.");
+  await expect(page.locator("form,input,select,textarea")).toHaveCount(0);
+});
+test("mobile menu: focus trap, escape, and membership navigation", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Open menu", exact: true });
+  await toggle.click();
+  const nav = page.getByRole("navigation", {
+    name: "Mobile navigation",
+    exact: true,
+  });
+  await expect(
+    nav.getByRole("link", { name: "Learn", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(
+    page.getByRole("button", { name: "Close menu", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(
+    nav.getByRole("link", { name: "Become a member", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
+  await toggle.click();
+  await nav.getByRole("link", { name: "Become a member", exact: true }).click();
+  await expect(page.locator("h1")).toHaveText("Primary care.");
+  await expect(page.locator(".mobile-menu")).toHaveCount(0);
+});
+for (const width of [320, 390, 768, 1440])
+  test(`responsive: ${width}px routes have no page overflow or broken media`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of routes) {
+      await page.goto(route);
+      await expect(page.locator("h1")).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 1,
+      );
+      expect(overflow, `${route} overflows at ${width}`).toBe(false);
+      for (const img of await page.locator("img").all()) {
+        await img.scrollIntoViewIfNeeded();
+        await expect(img).toHaveJSProperty("complete", true);
+        expect(
+          await img.evaluate((el: HTMLImageElement) => el.naturalWidth),
+          `${route}: missing image`,
+        ).toBeGreaterThan(0);
+      }
+      if (
+        ["/", "/learn", "/my-health/dexa", "/learn/lorem-vitae"].includes(route)
+      )
+        await page.screenshot({
+          path: `test-results/views/${width}-${route.replaceAll("/", "_") || "home"}.png`,
+          fullPage: true,
+        });
+    }
+  });
+test("unknown routes, direct refresh, reduced motion, and keyboard focus", async ({
+  page,
+}) => {
+  await page.goto("/learn/missing-article");
+  await expect(page.locator("h1")).toContainText("way back");
+  await page.goto("/missing");
+  await expect(page.locator("h1")).toContainText("way back");
+  await page.goto("/learn/lorem-vitae");
+  await page.reload();
+  await expect(page.locator("h1")).toHaveText("Lorem vitae, in motu.");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".save-button").first()).toHaveCSS(
+    "transition-duration",
+    "0s",
+  );
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("link", { name: "Skip to content", exact: true }),
+  ).toBeFocused();
+});
+
+test("accessibility: major templates have no automated WCAG A/AA violations", async ({
+  page,
+}) => {
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of [
+      "/",
+      "/learn",
+      "/learn/lorem-vitae",
+      "/my-health/blood-tests",
+      "/my-health/dexa",
+      "/primary-care",
+    ]) {
+      await page.goto(route);
+      const result = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze();
+      expect(
+        result.violations,
+        `${width} ${route}: ${JSON.stringify(result.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })))}`,
+      ).toEqual([]);
+    }
+  }
+});
