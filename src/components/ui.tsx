@@ -113,3 +113,37 @@ export function Story({
     </article>
   );
 }
+
+export function Sparkline({
+  values,
+  label,
+}: {
+  values: number[];
+  label?: string;
+}) {
+  const min = Math.min(...values),
+    max = Math.max(...values);
+  const range = max - min || 1;
+  const points = values.map((v, i) => [
+    10 + (i * 340) / Math.max(1, values.length - 1),
+    82 - ((v - min) / range) * 64,
+  ]);
+  return (
+    <svg
+      viewBox="0 0 360 100"
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+    >
+      <path
+        d={`M${points.map((p) => p.join(" ")).join(" L")}`}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      {points.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="4" fill="currentColor" />
+      ))}
+    </svg>
+  );
+}

@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowUpRight, Activity, MoveUpRight } from "lucide-react";
 import { articles } from "./data/articles";
 import { services, blood, vo2, dexa, dates, valueLabel } from "./data/results";
-import { Action, Eyebrow, Photo, Story } from "./components/ui";
+import { Action, Eyebrow, Photo, Story, Sparkline } from "./components/ui";
 import { NotFound, type ReadingProps } from "./pages-editorial";
 export function Home({ saved, toggle }: ReadingProps) {
   return (
@@ -112,27 +112,12 @@ export function Home({ saved, toggle }: ReadingProps) {
           <div className="preview-metric">
             <span>VO₂ max</span>
             <p>
-              36.8 <small>mL/kg/min</small>
+              {valueLabel(vo2, 2)} <small>{vo2.unit}</small>
             </p>
-            <svg
-              viewBox="0 0 360 100"
-              role="img"
-              aria-label="VO₂ max sample history: 35.6, 37.1, 36.8"
-            >
-              <path
-                d="M10 88L180 15L350 30"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              />
-              {[
-                [10, 88],
-                [180, 15],
-                [350, 30],
-              ].map(([x, y]) => (
-                <circle key={x} cx={x} cy={y} r="5" fill="currentColor" />
-              ))}
-            </svg>
+            <Sparkline
+              values={vo2.values}
+              label={`${vo2.name} sample history: ${vo2.values.join(", ")} ${vo2.unit}`}
+            />
             <div className="preview-dates">
               <span>Dec 2025</span>
               <span>Jun 2026</span>
@@ -406,20 +391,7 @@ export function HealthOverview() {
               {valueLabel(metrics[i], 2)}
               <small>{metrics[i].unit}</small>
             </div>
-            <svg viewBox="0 0 300 90" aria-hidden="true">
-              <path
-                d={
-                  i === 0
-                    ? "M5 12L150 50L295 62"
-                    : i === 1
-                      ? "M5 75L150 10L295 23"
-                      : "M5 12L150 40L295 66"
-                }
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              />
-            </svg>
+            <Sparkline values={metrics[i].values} />
             <span className="health-card-footer">
               Explore results <ArrowUpRight size={16} />
             </span>

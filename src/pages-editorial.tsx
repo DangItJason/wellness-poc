@@ -75,7 +75,7 @@ export function Learn({ saved, toggle }: ReadingProps) {
               aria-hidden="true"
             >
               <Photo name={feature.image} alt={feature.alt} eager />
-              <span className="image-label">The everyday issue</span>
+              <span className="image-label">In motu, in vita.</span>
             </Link>
             <div className="feature-copy">
               <div className="story-meta">
