@@ -105,7 +105,7 @@ export function Story({
         <h3>
           <Link to={`/learn/${article.slug}`}>{article.title}</Link>
         </h3>
-        {!compact && <p>{article.deck}</p>}
+        {!compact && <p>{article.excerpt || article.deck}</p>}
         <Link className="story-read" to={`/learn/${article.slug}`}>
           Read article <ArrowUpRight size={17} />
         </Link>

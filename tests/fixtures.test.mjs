@@ -7,12 +7,10 @@ test("editorial collection is complete, varied, and correctly timed", () => {
   assert.equal(new Set(articles.map((a) => a.slug)).size, 12);
   for (const topic of topics)
     assert.ok(articles.filter((a) => a.category === topic).length >= 2, topic);
-  for (const [kind, n] of [
-    ["short", 3],
-    ["standard", 6],
-    ["long", 3],
-  ])
-    assert.equal(articles.filter((a) => a.length === kind).length, n);
+  const published = articles.filter((a) => a.status === "educational");
+  assert.equal(published.length, 5);
+  for (const topic of topics)
+    assert.equal(published.filter((a) => a.category === topic).length, 1);
   for (const a of articles) {
     const [lo, hi] =
       a.length === "short"
@@ -20,13 +18,39 @@ test("editorial collection is complete, varied, and correctly timed", () => {
         : a.length === "standard"
           ? [600, 800]
           : [1000, 1300];
-    assert.ok(a.words >= lo && a.words <= hi, `${a.slug}: ${a.words}`);
+    if (!a.status)
+      assert.ok(a.words >= lo && a.words <= hi, `${a.slug}: ${a.words}`);
+    else {
+      assert.ok(a.words >= 350, `${a.slug}: incomplete post`);
+      assert.ok(a.excerpt && a.learningOutcome && a.sourceChecked);
+      assert.equal(a.clinicalReview, "Not clinically reviewed");
+      assert.ok(!/lorem ipsum/i.test(JSON.stringify(a.blocks)));
+      assert.ok(a.blocks.some((b) => b.id === "sources"));
+      assert.ok(a.blocks.some((b) => b.links?.length));
+      const headings = a.blocks.filter(
+        (b) => b.type === "h2" || b.type === "h3",
+      );
+      assert.equal(new Set(headings.map((h) => h.id)).size, headings.length);
+      const words = a.blocks
+        .flatMap((b) => [
+          b.text || "",
+          ...(b.items || []),
+          ...(b.rows || []).flat(),
+          ...(b.links || []).map((l) => l.label),
+        ])
+        .join(" ")
+        .trim()
+        .split(/\s+/).length;
+      assert.equal(a.words, words);
+      for (const id of a.related)
+        assert.equal(articles.find((x) => x.id === id)?.status, "educational");
+    }
     assert.equal(a.minutes, Math.ceil(a.words / 220));
     assert.equal(a.related.length, 3);
     assert.ok(!a.related.includes(a.id));
     for (const id of a.related) assert.ok(articles.some((x) => x.id === id));
   }
-  const types = new Set(articles[0].blocks.map((b) => b.type));
+  const types = new Set(articles[8].blocks.map((b) => b.type));
   for (const type of [
     "h2",
     "h3",

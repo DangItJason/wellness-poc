@@ -67,12 +67,15 @@ test("saved reading list persists and composes with topics", async ({
 }) => {
   await page.goto("/learn");
   await page
-    .getByRole("button", { name: "Save Lorem vitae, in motu.", exact: true })
+    .getByRole("button", {
+      name: "Save Making room for movement in an ordinary week",
+      exact: true,
+    })
     .click();
   await page.reload();
   await expect(
     page.getByRole("button", {
-      name: "Unsave Lorem vitae, in motu.",
+      name: "Unsave Making room for movement in an ordinary week",
       exact: true,
     }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -82,7 +85,10 @@ test("saved reading list persists and composes with topics", async ({
   await expect(page.locator(".archive .story")).toHaveCount(0);
   await page.getByRole("button", { name: "All topics", exact: true }).click();
   await page
-    .getByRole("button", { name: "Unsave Lorem vitae, in motu.", exact: true })
+    .getByRole("button", {
+      name: "Unsave Making room for movement in an ordinary week",
+      exact: true,
+    })
     .click();
   await expect(
     page.getByText("Your reading list starts here.", { exact: true }),
@@ -91,7 +97,7 @@ test("saved reading list persists and composes with topics", async ({
 test("reading: all blocks, section navigation, progress, and related links", async ({
   page,
 }) => {
-  await page.goto("/learn/lorem-vitae");
+  await page.goto("/learn/numeri-narrant");
   for (const selector of [
     "h2",
     "h3",
@@ -120,7 +126,9 @@ test("reading: all blocks, section navigation, progress, and related links", asy
   );
   await expect(page.locator(".related .story")).toHaveCount(3);
   await page.locator(".related .story h3 a").first().click();
-  await expect(page.locator("h1")).not.toHaveText("Lorem vitae, in motu.");
+  await expect(page.locator("h1")).not.toHaveText(
+    "Numeri narrant, tempus docet.",
+  );
 });
 test("blood: date, biomarker search, history, and percentage points", async ({
   page,
@@ -274,7 +282,9 @@ test("unknown routes, direct refresh, reduced motion, and keyboard focus", async
   await expect(page.locator("h1")).toContainText("way back");
   await page.goto("/learn/lorem-vitae");
   await page.reload();
-  await expect(page.locator("h1")).toHaveText("Lorem vitae, in motu.");
+  await expect(page.locator("h1")).toHaveText(
+    "Making room for movement in an ordinary week",
+  );
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".save-button").first()).toHaveCSS(
     "transition-duration",
@@ -312,3 +322,54 @@ test("accessibility: major templates have no automated WCAG A/AA violations", as
     }
   }
 });
+
+for (const [category, slug, title] of [
+  [
+    "Healthy living",
+    "lorem-vitae",
+    "Making room for movement in an ordinary week",
+  ],
+  ["Biomarkers", "inter-omnia", "What a flagged blood test result means"],
+  [
+    "Fitness",
+    "parva-initia",
+    "Choosing a starting point for physical activity",
+  ],
+  ["Recovery", "tempus-leniter", "What an evening routine can do for sleep"],
+  [
+    "Longevity",
+    "vita-per-annos",
+    "Healthy aging begins with what matters to you",
+  ],
+])
+  test(`published education: ${category}`, async ({ page }) => {
+    await page.goto("/learn");
+    await page.getByRole("button", { name: category, exact: true }).click();
+    await page.getByRole("link", { name: title, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`/learn/${slug}$`));
+    await expect(page.locator("h1")).toHaveText(title);
+    await expect(page.locator(".editorial-status")).toContainText(
+      "Not clinically reviewed",
+    );
+    await expect(page.locator(".article-byline")).toContainText(
+      "AI-drafted educational article",
+    );
+    await expect(page.locator(".article-body")).not.toContainText(
+      "Lorem ipsum",
+    );
+    expect(await page.locator(".article-citation").count()).toBeGreaterThan(0);
+    for (const link of await page.locator(".article-citation").all())
+      await expect(link).toHaveAttribute("href", /^https:\/\//);
+    await expect(page.locator(".article-end")).toHaveCount(0);
+    await page.locator('.desktop-toc a[href="#sources"]').click();
+    await expect(page).toHaveURL(/#sources$/);
+    await page.reload();
+    await expect(page.locator("h1")).toHaveText(title);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => document.fonts.ready);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth + 1,
+      ),
+    ).toBe(true);
+  });

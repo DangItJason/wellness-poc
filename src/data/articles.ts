@@ -1,3 +1,5 @@
+import editorialPosts from "./editorial-posts.json" with { type: "json" };
+
 export const topics = [
   "Healthy living",
   "Biomarkers",
@@ -21,12 +23,20 @@ export type Block = {
   image?: string;
   alt?: string;
   rows?: string[][];
+  links?: { label: string; href: string }[];
 };
 export type Article = {
   id: string;
   slug: string;
   title: string;
   deck: string;
+  excerpt?: string;
+  learningOutcome?: string;
+  author?: string;
+  sourceChecked?: string;
+  clinicalReview?: string;
+  status?: "educational";
+  assessmentInvitation?: boolean;
   category: string;
   tags: string[];
   date: string;
@@ -235,6 +245,33 @@ export const articles: Article[] = seeds.map(
   },
 );
 
+// Replace commissioned slots while retaining stable URLs, IDs, and saved bookmarks.
+for (const post of editorialPosts) {
+  const article = articles.find((a) => a.slug === post.slug);
+  if (!article) throw new Error(`Unknown editorial slot: ${post.slug}`);
+  Object.assign(article, post, {
+    blocks: post.blocks as Block[],
+    status: "educational",
+  });
+  article.tags = [
+    post.category,
+    ...post.title.replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/),
+  ];
+  article.words = article.blocks
+    .flatMap((block) => [
+      block.text || "",
+      ...(block.items || []),
+      ...(block.rows || []).flat(),
+      ...(block.links || []).map((link) => link.label),
+    ])
+    .join(" ")
+    .trim()
+    .split(/\s+/).length;
+  article.minutes = Math.ceil(article.words / 220);
+  article.length =
+    article.words < 600 ? "short" : article.words < 1000 ? "standard" : "long";
+}
+
 // Prefer the same topic, then adjacent topics, for a coherent next read.
 const adjacentTopics: Record<string, string[]> = {
   "Healthy living": ["Fitness", "Recovery", "Longevity"],
@@ -244,12 +281,13 @@ const adjacentTopics: Record<string, string[]> = {
   Longevity: ["Healthy living", "Recovery"],
 };
 for (const article of articles) {
+  if (article.status === "educational") continue;
   const relevance = (candidate: Article) =>
     (candidate.category === article.category ? 10 : 0) +
     (adjacentTopics[article.category].includes(candidate.category) ? 3 : 0) +
     (candidate.tags.some((tag) => article.tags.includes(tag)) ? 1 : 0);
   article.related = articles
-    .filter((a) => a.id !== article.id)
+    .filter((a) => a.id !== article.id && a.status === "educational")
     .sort((a, b) => relevance(b) - relevance(a))
     .slice(0, 3)
     .map((a) => a.id);

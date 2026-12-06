@@ -1,0 +1,578 @@
+[
+  {
+    "slug": "lorem-vitae",
+    "title": "Making room for movement in an ordinary week",
+    "category": "Healthy living",
+    "deck": "A workable movement routine begins with the week you actually have. Learn how everyday activity fits into the picture, then choose a place to start without turning your calendar into another test.",
+    "excerpt": "Explore how everyday movement counts, what makes an activity practical, and how to choose a starting point that fits your circumstances.",
+    "learningOutcome": "Understand that physical activity includes everyday movement and choose one practical opportunity to explore.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A free hour can be hard to find. A change of clothes, a journey across town, and a class timetable can make the hour feel larger still. If that is the version of exercise you have in mind, it is worth widening the picture before deciding what fits."
+      },
+      {
+        "type": "h2",
+        "id": "movement-beyond-workouts",
+        "text": "Movement reaches beyond a workout"
+      },
+      {
+        "type": "paragraph",
+        "text": "Physical activity includes movement during travel, household tasks, work, and leisure. Walking, wheeling, cycling, and active play are among the examples described by the World Health Organization. A scheduled workout is one way to be active; it is not the only setting in which movement happens.",
+        "links": [
+          {
+            "label": "WHO — Physical activity",
+            "href": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "That distinction gives you more places to look. It does not mean every task provides the same effort or meets every fitness need. Think of this as noticing the opportunities already present before deciding whether to add something new."
+      },
+      {
+        "type": "h2",
+        "id": "look-at-your-week",
+        "text": "Look at the week you actually have"
+      },
+      {
+        "type": "paragraph",
+        "text": "Choose an ordinary day and describe it without improving it on paper. Include travel, work, caring responsibilities, meals, and rest. Where is there room to move, and where would another commitment make the day harder? These are planning questions, not a prescribed exercise schedule."
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, imagine wanting a walk after work but regularly finishing after dark. An indoor option during a daytime break might be more practical. Someone else may prefer a seated activity at home, or a movement session with company. The useful detail is what makes the option accessible to that person."
+      },
+      {
+        "type": "callout",
+        "text": "Ask two questions together: “Would I like to do this?” and “What would make it possible?”"
+      },
+      {
+        "type": "h2",
+        "id": "make-the-choice-specific",
+        "text": "Make the choice small enough to describe"
+      },
+      {
+        "type": "paragraph",
+        "text": "“Be more active” leaves many decisions for later. A more specific plan names an activity, an opportunity, and a workable alternative. You might choose to move during one break and keep a home-based option for poor weather. This is an editorial suggestion for organizing a choice, not a tested formula for changing a habit."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Name an activity you can access and would consider repeating.",
+          "Identify a realistic opening in the day rather than an ideal one.",
+          "Notice what support, equipment, space, or company it would require."
+        ]
+      },
+      {
+        "type": "h2",
+        "id": "learn-from-the-fit",
+        "text": "Let the first attempt tell you something"
+      },
+      {
+        "type": "paragraph",
+        "text": "After trying the plan, consider its fit. Was travel the difficulty? Did you need more time, privacy, or support? Would another time of day work better? You can adjust the arrangement without interpreting the attempt as a verdict on your motivation."
+      },
+      {
+        "type": "paragraph",
+        "text": "This article helps with the practical question of where movement might fit. It does not determine a suitable activity or level of effort for a health condition. For the separate question of choosing an intensity, continue with the fitness article below."
+      },
+      {
+        "type": "paragraph",
+        "text": "Start by writing one sentence: “I would like to try ___ when ___.” Leave room to change the answer once you know more about the experience."
+      },
+      {
+        "type": "h2",
+        "id": "sources",
+        "text": "Sources and what they support"
+      },
+      {
+        "type": "paragraph",
+        "text": "Defines physical activity and describes everyday settings and forms of movement. It does not validate the planning exercise suggested here.",
+        "links": [
+          {
+            "label": "WHO — Physical activity",
+            "href": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+          }
+        ]
+      }
+    ],
+    "related": ["article-3", "article-1", "article-4"],
+    "author": "AI-drafted educational article",
+    "sourceChecked": "2026-12-06",
+    "clinicalReview": "Not clinically reviewed",
+    "date": "2026-12-06",
+    "status": "educational"
+  },
+  {
+    "slug": "inter-omnia",
+    "title": "What a flagged blood test result means",
+    "category": "Biomarkers",
+    "deck": "A flag on a report calls for context. Learn what a reference range does, why a result is only part of the picture, and which questions can make follow-up more useful.",
+    "excerpt": "Understand the range beside a blood-test result, the limits of a flag, and what to bring to a follow-up conversation.",
+    "learningOutcome": "Understand why a flagged result is not a diagnosis and prepare specific questions for the team responsible for the test.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A report may reach you before an explanation does. Among unfamiliar test names, one result appears marked high or low. Before deciding what it says about your health, there are two things to establish: what was measured, and why it was requested."
+      },
+      {
+        "type": "h2",
+        "id": "start-with-the-question",
+        "text": "Start with the question behind the test"
+      },
+      {
+        "type": "paragraph",
+        "text": "Tests can help investigate a concern or monitor an existing condition. Their meaning also depends on information such as your health history and examination. The report contributes evidence to that wider picture; it does not contain all of it.",
+        "links": [
+          {
+            "label": "MedlinePlus — Understanding lab results",
+            "href": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "You can begin with a practical note: “This test was requested because…” If you cannot complete the sentence, keep it as your first question. You do not need to research every abbreviation before asking for an explanation."
+      },
+      {
+        "type": "h2",
+        "id": "understand-the-range",
+        "text": "Understand the range beside the result"
+      },
+      {
+        "type": "paragraph",
+        "text": "A reference range is a comparison interval derived from a reference group, commonly healthy people. A result outside it can occur without disease, and a result inside it does not rule out a health problem. Laboratories can use different methods and ranges. Read the range on your own report.",
+        "links": [
+          {
+            "label": "MedlinePlus — Understanding lab results",
+            "href": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, imagine finding a different interval on another website. That discrepancy is a reason to ask which range applies, rather than to substitute the online interval. Bring the original report so the test name, units, and laboratory details remain together."
+      },
+      {
+        "type": "callout",
+        "text": "A useful question is: “What does this result change in my care, and how soon does it need attention?”"
+      },
+      {
+        "type": "h2",
+        "id": "include-preparation",
+        "text": "Include what happened before the sample"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some tests require preparation, such as fasting or avoiding particular activities. Follow the instructions for your test and tell the testing team if you could not follow them. Tell them about medicines and supplements. Do not stop taking medicines unless your clinician tells you to.",
+        "links": [
+          {
+            "label": "MedlinePlus — Preparing for a lab test",
+            "href": "https://medlineplus.gov/lab-tests/how-to-prepare-for-a-lab-test/"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, if you ate before a test that required fasting, describe what happened. The team can decide what that means for the sample. Your job is to provide accurate information, not to work out a correction to the number."
+      },
+      {
+        "type": "h2",
+        "id": "make-follow-up-clear",
+        "text": "Make the follow-up plan clear"
+      },
+      {
+        "type": "paragraph",
+        "text": "It may help to separate the conversation into meaning and action. First ask what the result contributes to the question being investigated. Then ask whether anything needs to happen next. A clear explanation should leave you knowing who is responsible for follow-up and when to expect it."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Why was this test requested, and what does it help answer?",
+          "Does anything about the sample or my circumstances affect its interpretation?",
+          "If we are comparing results, are the methods and units comparable?",
+          "What happens next, how soon, and whom should I contact with questions?"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep any instructions already supplied by the team responsible for your test. If the timing or next step is unclear, contact that team for clarification. This article cannot assess the urgency of an individual result."
+      },
+      {
+        "type": "paragraph",
+        "text": "You can arrive with a report and a question. There is no need to arrive with a diagnosis. The aim is to leave with an explanation you understand and a follow-up plan you can describe in your own words."
+      },
+      {
+        "type": "h2",
+        "id": "sources",
+        "text": "Sources and what they support"
+      },
+      {
+        "type": "paragraph",
+        "text": "Explains reference ranges, differences between laboratories, and the need to interpret results alongside other health information.",
+        "links": [
+          {
+            "label": "MedlinePlus — Understanding lab results",
+            "href": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Describes preparation, reporting departures from instructions, and precautions about changing medicines.",
+        "links": [
+          {
+            "label": "MedlinePlus — Preparing for a lab test",
+            "href": "https://medlineplus.gov/lab-tests/how-to-prepare-for-a-lab-test/"
+          }
+        ]
+      }
+    ],
+    "related": ["article-4", "article-0", "article-1"],
+    "author": "AI-drafted educational article",
+    "sourceChecked": "2026-12-06",
+    "clinicalReview": "Not clinically reviewed",
+    "date": "2026-12-06",
+    "status": "educational",
+    "image": "conversation",
+    "alt": "Two adults in conversation at a sunlit table"
+  },
+  {
+    "slug": "parva-initia",
+    "title": "Choosing a starting point for physical activity",
+    "category": "Fitness",
+    "deck": "The same activity can feel different to different people. Understand what intensity means, how the talk test can help describe it, and why your starting point should reflect your current circumstances.",
+    "excerpt": "Learn how to describe exercise intensity and choose a practical starting point without using someone else’s pace as your target.",
+    "learningOutcome": "Understand relative intensity and distinguish a planning starting point from an individual exercise prescription.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Perhaps you want to return to a favorite activity, join a friend, or feel more comfortable moving through your day. Choosing where to begin involves more than picking an activity. It also means considering how demanding that activity is for you now."
+      },
+      {
+        "type": "h2",
+        "id": "effort-is-personal",
+        "text": "Effort depends on the person"
+      },
+      {
+        "type": "paragraph",
+        "text": "Intensity describes how hard an activity makes you work. CDC notes that the same activity can feel moderate to one person and vigorous to another, depending on fitness and health. Someone else’s speed is therefore a poor starting point for describing your own effort.",
+        "links": [
+          {
+            "label": "CDC — What counts as physical activity for adults",
+            "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Imagine joining a friend who walks the same route every week. Their familiar pace may feel demanding to you. You might choose a shorter route, a different pace, or another activity you can both access. The shared outing can still be the purpose; matching their numbers does not need to be."
+      },
+      {
+        "type": "h2",
+        "id": "describe-your-effort",
+        "text": "Use ordinary words to describe effort"
+      },
+      {
+        "type": "paragraph",
+        "text": "For aerobic activity, CDC describes a simple talk test: at moderate intensity, you can talk but not sing. At vigorous intensity, you can say only a few words before pausing for breath. This gives language to the effort you notice without requiring a device.",
+        "links": [
+          {
+            "label": "CDC — What counts as physical activity for adults",
+            "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The talk test is a general description of intensity. It cannot establish whether an activity is medically appropriate for you. If speech is not a useful way for you to assess effort, ask a qualified exercise professional or clinician about another approach suited to your circumstances."
+      },
+      {
+        "type": "h2",
+        "id": "choose-a-workable-start",
+        "text": "Choose a start you can explain"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before choosing a class or routine, write down what you want the activity to make possible. Then consider the practical requirements: where it happens, what it costs, and whether adaptations or help are available. Those details belong in the decision as much as the activity name."
+      },
+      {
+        "type": "list",
+        "items": [
+          "What would I like to participate in more comfortably?",
+          "Which activity is accessible with the space, support, and equipment available?",
+          "How will I describe the effort and discuss any uncertainty?"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "You might use the first session to learn about the setup: how to adjust equipment, whom to ask for help, or which version of an activity suits you. This is a practical suggestion for making a start less complicated, not a promise about a training outcome."
+      },
+      {
+        "type": "h2",
+        "id": "leave-room-to-adjust",
+        "text": "Leave room to adjust the plan"
+      },
+      {
+        "type": "paragraph",
+        "text": "CDC advises moving gradually when progressing toward more vigorous activity. If you have a chronic condition and plan to increase activity, discuss that change with your clinician. General intensity guidance cannot account for an individual condition or recovery plan.",
+        "links": [
+          {
+            "label": "CDC — What counts as physical activity for adults",
+            "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Bring a concrete question: “I would like to try this activity. What should I consider about the effort and any adaptations?” A useful starting point gives you a way to participate and a way to ask for help when the next step is unclear."
+      },
+      {
+        "type": "h2",
+        "id": "sources",
+        "text": "Sources and what they support"
+      },
+      {
+        "type": "paragraph",
+        "text": "Explains relative aerobic intensity, the talk test, gradual progression, and discussion of increased activity with a clinician for people with chronic disease.",
+        "links": [
+          {
+            "label": "CDC — What counts as physical activity for adults",
+            "href": "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html"
+          }
+        ]
+      }
+    ],
+    "related": ["article-0", "article-1", "article-4"],
+    "author": "AI-drafted educational article",
+    "sourceChecked": "2026-12-06",
+    "clinicalReview": "Not clinically reviewed",
+    "date": "2026-12-06",
+    "status": "educational"
+  },
+  {
+    "slug": "tempus-leniter",
+    "title": "What an evening routine can do for sleep",
+    "category": "Recovery",
+    "deck": "A calmer evening can make space for sleep, but routines have limits. Explore a few supported habits, consider what is realistic in your home, and recognize when a sleep problem deserves a conversation.",
+    "excerpt": "Consider what a bedtime routine can change, which circumstances it cannot solve, and when to bring sleep difficulties to a clinician.",
+    "learningOutcome": "Understand the role and limits of sleep habits and choose a realistic adjustment or follow-up question.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "The end of the day may be the first chance to do something for yourself. It may also be crowded with work, caring, or the tasks that did not fit earlier. An evening routine needs to make sense within that reality to be worth considering."
+      },
+      {
+        "type": "h2",
+        "id": "create-the-conditions",
+        "text": "Create conditions that support sleep"
+      },
+      {
+        "type": "paragraph",
+        "text": "CDC recommends a consistent bedtime and wake time, a quiet and cool bedroom, and turning off electronic devices at least 30 minutes before bedtime. It also advises avoiding caffeine in the afternoon or evening. These are general habits that can support sleep.",
+        "links": [
+          {
+            "label": "CDC — About sleep",
+            "href": "https://www.cdc.gov/sleep/about/index.html"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Choose the part of that guidance you can reasonably influence. You might be able to adjust when you put down a device but have little control over noise outside. Naming the difference helps keep the plan specific. It also prevents a list of suggestions from becoming a list of things you think you should have managed."
+      },
+      {
+        "type": "h2",
+        "id": "choose-one-adjustment",
+        "text": "Choose one adjustment that fits"
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, imagine that messages keep extending your evening. You could decide when you will stop checking them and tell anyone who needs to reach you urgently how to do so. Another person might prefer to arrange tomorrow’s essentials earlier, leaving fewer tasks for bedtime."
+      },
+      {
+        "type": "paragraph",
+        "text": "These are examples for adapting an evening, not research findings about particular routines. Ask whether the change is affordable, compatible with responsibilities, and something you want to try. A routine can be brief; it does not need products, an app, or an elaborate sequence."
+      },
+      {
+        "type": "callout",
+        "text": "Choose a change within your control. Keep its purpose clear: making room for sleep, rather than achieving a perfect evening."
+      },
+      {
+        "type": "h2",
+        "id": "notice-more-than-hours",
+        "text": "Notice more than time in bed"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sleep quality matters alongside duration. CDC identifies difficulty falling asleep, repeated waking, and feeling sleepy despite enough sleep as signs of poor quality. Regular sleep problems should be discussed with a healthcare provider; some sleep disorders persist despite efforts to improve habits.",
+        "links": [
+          {
+            "label": "CDC — About sleep",
+            "href": "https://www.cdc.gov/sleep/about/index.html"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "This distinction matters when deciding what to do next. Repeatedly adding steps to a routine may not answer the question you actually have. If you regularly struggle with sleep, bring the difficulty itself into the conversation rather than waiting until you have tried every tip."
+      },
+      {
+        "type": "h2",
+        "id": "bring-a-clear-description",
+        "text": "Bring a clear description"
+      },
+      {
+        "type": "paragraph",
+        "text": "CDC notes that a clinician may suggest a sleep diary, including sleep times, waking, naps, caffeine, alcohol, and medicines. Such a record can help describe what is happening. It is information for a conversation, not a diagnosis in itself.",
+        "links": [
+          {
+            "label": "CDC — About sleep",
+            "href": "https://www.cdc.gov/sleep/about/index.html"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "You can start with ordinary language: “I have time to sleep, but I keep waking,” or “My schedule makes a regular bedtime difficult.” Include the responsibilities or surroundings that constrain your options. Those are part of the situation you need help understanding."
+      },
+      {
+        "type": "paragraph",
+        "text": "For tonight, identify one thing you can change and one thing you cannot. That is a useful place to begin a plan—or a useful description to bring when you ask for support."
+      },
+      {
+        "type": "h2",
+        "id": "sources",
+        "text": "Sources and what they support"
+      },
+      {
+        "type": "paragraph",
+        "text": "Supports the sleep-habit suggestions, the distinction between duration and quality, and follow-up for regular sleep problems. It does not establish that the example routine will resolve a sleep disorder.",
+        "links": [
+          {
+            "label": "CDC — About sleep",
+            "href": "https://www.cdc.gov/sleep/about/index.html"
+          }
+        ]
+      }
+    ],
+    "related": ["article-0", "article-3", "article-4"],
+    "author": "AI-drafted educational article",
+    "sourceChecked": "2026-12-06",
+    "clinicalReview": "Not clinically reviewed",
+    "date": "2026-12-06",
+    "status": "educational"
+  },
+  {
+    "slug": "vita-per-annos",
+    "title": "Healthy aging begins with what matters to you",
+    "category": "Longevity",
+    "deck": "Living well over time involves more than a number on a report. Explore healthy aging through the activities, relationships, choices, and support that make participation possible in your own life.",
+    "excerpt": "Explore healthy aging as participation in a valued life, and consider how surroundings and support belong alongside personal habits and measurements.",
+    "learningOutcome": "Understand healthy aging as functional ability shaped by both personal capacity and environment, and identify one participation goal.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Think of something you would like to keep doing in the years ahead. It might be making music with friends, choosing your own meals, learning a language, or taking part in a community you care about. The answer gives a conversation about aging somewhere concrete to begin."
+      },
+      {
+        "type": "h2",
+        "id": "define-the-purpose",
+        "text": "Define the purpose before the measure"
+      },
+      {
+        "type": "paragraph",
+        "text": "The World Health Organization describes healthy aging in terms of functional ability: the capabilities that allow people to do what they value. Its framework includes meeting needs, making decisions, maintaining relationships, and contributing. Being free of disease is not a requirement.",
+        "links": [
+          {
+            "label": "WHO — Healthy ageing and functional ability",
+            "href": "https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "That is a different starting question from asking which number to improve. A measurement may be relevant to a specific health decision. Your answer to “What do I want to keep doing?” helps explain why that decision matters to you."
+      },
+      {
+        "type": "h2",
+        "id": "include-the-surroundings",
+        "text": "Include the surroundings and support"
+      },
+      {
+        "type": "paragraph",
+        "text": "In WHO’s framework, functional ability arises from a person’s physical and mental capacities, their environment, and the interaction between them. Homes, communities, relationships, and services are part of that environment. Supporting participation therefore involves more than asking a person to change their habits.",
+        "links": [
+          {
+            "label": "WHO — Healthy ageing and functional ability",
+            "href": "https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, imagine wanting to keep attending a weekly music group. The difficulty could be the journey, the room layout, the timing, or hearing the discussion. Depending on the obstacle, the useful next conversation might concern transport, access, or a health assessment. “Try harder” would leave the actual problem unnamed."
+      },
+      {
+        "type": "h2",
+        "id": "name-a-participation-goal",
+        "text": "Name a goal in your own terms"
+      },
+      {
+        "type": "paragraph",
+        "text": "Try describing one valued activity in detail. Where does it happen? Who is involved? Which part would you like to maintain or make easier? The exercise is an editorial suggestion for preparing a conversation, not a clinical assessment of your abilities."
+      },
+      {
+        "type": "list",
+        "items": [
+          "What would I like to keep choosing or taking part in?",
+          "What currently makes that possible, and what gets in the way?",
+          "What practical support or professional advice would help clarify the next step?"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "You might write: “I want to keep joining the group, and the journey has become difficult.” That sentence identifies both the purpose and an obstacle. It gives another person something specific to help you think through without asking you to solve everything in advance."
+      },
+      {
+        "type": "h2",
+        "id": "leave-room-for-change",
+        "text": "Leave room for the goal to change"
+      },
+      {
+        "type": "paragraph",
+        "text": "The activity that matters most now may not always be the same one. Revisit the question when your interests, circumstances, or support change. You can also decide which details of the activity matter most: the company, the creative work, the place, or the choice to participate."
+      },
+      {
+        "type": "paragraph",
+        "text": "This way of thinking does not predict lifespan or promise that a particular habit will prevent illness. It offers a practical way to explain your priorities. If you discuss a test or treatment, bring those priorities into the conversation alongside the medical questions."
+      },
+      {
+        "type": "paragraph",
+        "text": "Choose one activity worth protecting and one question about what would support it. A plan for the future can begin with something you value in the present."
+      },
+      {
+        "type": "h2",
+        "id": "sources",
+        "text": "Sources and what they support"
+      },
+      {
+        "type": "paragraph",
+        "text": "Defines healthy aging and functional ability, including the role of surroundings and support. This is a public-health framework, not evidence that the reflective exercise extends lifespan.",
+        "links": [
+          {
+            "label": "WHO — Healthy ageing and functional ability",
+            "href": "https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability"
+          }
+        ]
+      }
+    ],
+    "related": ["article-0", "article-3", "article-2"],
+    "author": "AI-drafted educational article",
+    "sourceChecked": "2026-12-06",
+    "clinicalReview": "Not clinically reviewed",
+    "date": "2026-12-06",
+    "status": "educational"
+  }
+]

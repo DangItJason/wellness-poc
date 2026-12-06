@@ -19,7 +19,7 @@ Open http://localhost:5173. Build with `npm run build`; serve the build with `np
 
 ## What works
 
-- Twelve complete Latin placeholder articles across five topics, with three reading lengths. Featured stories, composed search/topic/saved filters, URL discovery state, Load more, persistent bookmarks, related reading, actual section anchors, and body-based reading progress.
+- Five sourced educational articles, one per topic, alongside seven retained Latin POC placeholders. Featured stories, composed search/topic/saved filters, URL discovery state, Load more, persistent bookmarks, related reading, actual section anchors, and body-based reading progress.
 - Blood tests, VO₂ max, and DEXA service pages, with distinct sample report views.
 - Date selection, biomarker search and selection, DEXA metric selection, neutral numerical changes, accessible charts and tabular histories. All reports use a single fixture source.
 - DEXA body-composition totals and body-fat percentages derived from component masses. Bone mineral content is correctly distinguished from bone mineral density.
@@ -32,7 +32,7 @@ Open http://localhost:5173. Build with `npm run build`; serve the build with `np
 | --- | --- |
 | Brand name | `src/config.ts` (`BRAND`) |
 | Palette, spacing, type, responsive styles | `src/styles.css` |
-| Article metadata, content blocks, relations | `src/data/articles.ts` |
+| Article metadata, content blocks, relations | `src/data/articles.ts` and `src/data/editorial-posts.json` |
 | Assessment definitions and sample results | `src/data/results.ts` |
 | Shared article renderer and discovery | `src/pages-editorial.tsx` |
 | Results and chart renderer | `src/pages-results.tsx` |
@@ -55,6 +55,8 @@ The Vite build is configured with `BASE_PATH=/wellness-poc/` for GitHub Pages. `
 
 ## Deliberate limits
 
-This is a frontend POC with Latin editorial placeholders and deterministic fictional results. Saved articles are stored on the current browser only. There is no backend, authentication, medical service, or enrollment flow. The public GitHub Pages demo and its source can be viewed by anyone with their URLs.
+This is a frontend POC with five AI-drafted, source-checked educational posts (not clinically reviewed), seven remaining editorial placeholders, and deterministic fictional results. Saved articles are stored on the current browser only. There is no backend, authentication, medical service, or enrollment flow. The public GitHub Pages demo and its source can be viewed by anyone with their URLs.
 
 See `docs/design-notes.md` for the visual rationale and `docs/asset-sources.json` plus `docs/licenses/` for asset provenance and font notices.
+
+The five commissioned articles preserve the existing slugs and saved-article IDs. Sources are linked beside claims and annotated at the end. `docs/editorial-review.json` records learning outcomes, body word counts, claim sources, and remaining clinical-review requirements. “All topics” is a combined view, not a sixth category. Reading time includes visible headings, body, lists, and source labels; body counts in the review record exclude the sources section. Assessment invitations are optional per article.

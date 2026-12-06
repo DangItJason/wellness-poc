@@ -36,7 +36,7 @@ export function Learn({ saved, toggle }: ReadingProps) {
       (!topic || a.category === topic) &&
       (!onlySaved || saved.includes(a.id)) &&
       (!query ||
-        [a.title, a.deck, a.category, ...a.tags]
+        [a.title, a.deck, a.excerpt || "", a.category, ...a.tags]
           .join(" ")
           .toLowerCase()
           .includes(query.toLowerCase())),
@@ -49,14 +49,14 @@ export function Learn({ saved, toggle }: ReadingProps) {
         <Eyebrow>Learn · The journal</Eyebrow>
         <div>
           <h1>
-            Vivere bene.
+            Understand more.
             <br />
-            <span className="serif-italic">Quotidie.</span>
+            <span className="serif-italic">Live your way.</span>
           </h1>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            <br className="desktop-only" /> Aliquam vitae sapien, in praesentia
-            semper.
+            Clear explanations for everyday health questions.
+            <br className="desktop-only" /> Movement, recovery, measurements,
+            and life over time.
           </p>
         </div>
         <span className="edition">
@@ -75,7 +75,7 @@ export function Learn({ saved, toggle }: ReadingProps) {
               aria-hidden="true"
             >
               <Photo name={feature.image} alt={feature.alt} eager />
-              <span className="image-label">In motu, in vita.</span>
+              <span className="image-label">Movement in everyday life.</span>
             </Link>
             <div className="feature-copy">
               <div className="story-meta">
@@ -231,7 +231,20 @@ function RenderBlock({ block }: { block: Block }) {
     case "h3":
       return <h3 id={block.id}>{block.text}</h3>;
     case "paragraph":
-      return <p>{block.text}</p>;
+      return (
+        <p>
+          {block.text}
+          {block.links?.map((link) => (
+            <span key={link.href}>
+              {" "}
+              <a className="article-citation" href={link.href}>
+                {link.label}
+              </a>
+              .
+            </span>
+          ))}
+        </p>
+      );
     case "quote":
       return <blockquote>{block.text}</blockquote>;
     case "callout":
@@ -364,21 +377,30 @@ export function ArticlePage({ saved, toggle }: ReadingProps) {
         <div className="article-title-row">
           <div className="article-rail">
             <span>{article.category}</span>
-            <span>Demo article</span>
+            <span>
+              {article.status === "educational"
+                ? "Educational article"
+                : "Placeholder article"}
+            </span>
           </div>
           <div>
             <h1>{article.title}</h1>
             <p className="article-deck">{article.deck}</p>
             <div className="article-byline">
+              <span>{article.author || "POC placeholder"}</span>
               <span>
-                Editorial team <span aria-hidden="true">·</span> Demo article
-              </span>
-              <span>
+                {article.status === "educational" ? "Published " : "Demo date "}
                 {dateLabel(article.date, true)}{" "}
                 <span aria-hidden="true">·</span> {article.minutes} min read
               </span>
               <SaveButton article={article} saved={saved} toggle={toggle} />
             </div>
+            {article.sourceChecked && (
+              <p className="editorial-status">
+                Sources checked {dateLabel(article.sourceChecked, true)} ·{" "}
+                {article.clinicalReview}
+              </p>
+            )}
           </div>
         </div>
       </header>
@@ -407,13 +429,15 @@ export function ArticlePage({ saved, toggle }: ReadingProps) {
                 <RenderBlock key={i} block={b} />
               ))}
             </div>
-            <div className="article-end">
-              <Eyebrow>From learning to understanding</Eyebrow>
-              <h3>A closer look at your health.</h3>
-              <Action secondary to="/assessments">
-                Explore assessments
-              </Action>
-            </div>
+            {article.assessmentInvitation && (
+              <div className="article-end">
+                <Eyebrow>From learning to understanding</Eyebrow>
+                <h3>A closer look at your health.</h3>
+                <Action secondary to="/assessments">
+                  Explore assessments
+                </Action>
+              </div>
+            )}
           </div>
         </div>
         <section className="related">

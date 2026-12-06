@@ -4136,3 +4136,15 @@ a {
     min-width: 0;
   }
 }
+
+.article-body .article-citation {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+.editorial-status {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
