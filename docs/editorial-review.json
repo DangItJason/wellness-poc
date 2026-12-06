@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-06 messaging implementation",
+  "revision": "2026-12-06 broader adult audience revision",
   "articles": [
     {
       "slug": "lorem-vitae",
@@ -133,27 +133,18 @@
     },
     {
       "slug": "vita-per-annos",
-      "title": "Healthy aging begins with what matters to you",
-      "learningOutcome": "Understand healthy aging as functional ability shaped by both personal capacity and environment, and identify one participation goal.",
-      "bodyWords": 526,
+      "title": "Long-term health begins with what matters to you",
+      "learningOutcome": "Connect a long-term health interest with a specific present-day priority and identify a workable next step.",
+      "bodyWords": 506,
       "sourceChecked": "2026-12-06",
       "clinicalReview": "Not clinically reviewed",
       "claims": [
         {
-          "claim": "The World Health Organization describes healthy aging in terms of functional ability: the capabilities that allow people to do what they value. Its framework includes meeting needs, making decisions, maintaining relationships, and contributing. Being free of disease is not a requirement.",
+          "claim": "NIDDK notes that home, community, and workplace surroundings can influence everyday lifestyle choices. The setting belongs in the conversation alongside the habit you want to build.",
           "sources": [
             {
-              "label": "WHO — Healthy ageing and functional ability",
-              "href": "https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability"
-            }
-          ]
-        },
-        {
-          "claim": "In WHO’s framework, functional ability arises from a person’s physical and mental capacities, their environment, and the interaction between them. Homes, communities, relationships, and services are part of that environment. Supporting participation therefore involves more than asking a person to change their habits.",
-          "sources": [
-            {
-              "label": "WHO — Healthy ageing and functional ability",
-              "href": "https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability"
+              "label": "NIDDK — Health tips for adults",
+              "href": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-adults"
             }
           ]
         }
@@ -163,7 +154,7 @@
       "slug": "mens-et-motus",
       "title": "Strength for the things you do every day",
       "learningOutcome": "Distinguish muscle-strengthening activity from aerobic activity and identify a practical question for getting started.",
-      "bodyWords": 464,
+      "bodyWords": 470,
       "sourceChecked": "2026-12-06",
       "clinicalReview": "Not clinically reviewed",
       "claims": [
@@ -191,25 +182,16 @@
       "slug": "quotidie-bene",
       "title": "Make everyday meals easier to repeat",
       "learningOutcome": "Understand the role of food variety and identify one practical change to an everyday meal.",
-      "bodyWords": 485,
+      "bodyWords": 506,
       "sourceChecked": "2026-12-06",
       "clinicalReview": "Not clinically reviewed",
       "claims": [
         {
-          "claim": "NIDDK’s guidance for older adults includes vegetables, fruit, whole grains, protein foods such as beans, eggs, fish or poultry, and appropriate dairy or fortified alternatives. These foods contribute different nutrients. Your needs and portions depend on your circumstances, including activity and health.",
+          "claim": "NIDDK’s adult guidance includes vegetables, fruit, whole grains, and protein foods such as beans, eggs, fish, and poultry, alongside suitable dairy or fortified alternatives. Variety brings different nutrients into your meals. Portions and individual needs vary with factors such as age and activity.",
           "sources": [
             {
-              "label": "NIDDK — Health tips for older adults",
-              "href": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-older-adults"
-            }
-          ]
-        },
-        {
-          "claim": "NIDDK suggests keeping suitable frozen or canned ingredients available and preparing food ahead when possible. Freshly cooked does not have to be the only acceptable option in your plan.",
-          "sources": [
-            {
-              "label": "NIDDK — Health tips for older adults",
-              "href": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-older-adults"
+              "label": "NIDDK — Health tips for adults",
+              "href": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-adults"
             }
           ]
         }
@@ -339,7 +321,7 @@
       "slug": "novum-iter",
       "title": "Prepare for a health conversation that matters to you",
       "learningOutcome": "Prepare a concise agenda and distinguish questions about findings from questions about follow-up.",
-      "bodyWords": 507,
+      "bodyWords": 506,
       "sourceChecked": "2026-12-06",
       "clinicalReview": "Not clinically reviewed",
       "claims": [
@@ -367,25 +349,25 @@
       "slug": "in-aequilibrio",
       "title": "Strength and balance do different jobs",
       "learningOutcome": "Distinguish strengthening and balance activities and relate both to an everyday goal without using a self-test to diagnose risk.",
-      "bodyWords": 490,
+      "bodyWords": 524,
       "sourceChecked": "2026-12-06",
       "clinicalReview": "Not clinically reviewed",
       "claims": [
         {
-          "claim": "CDC guidance for adults 65 and older includes aerobic activity, muscle strengthening, and balance activities. Some activities combine these elements. This guidance describes a mix to work toward, not a test of whether a person is aging well.",
+          "claim": "The American Heart Association includes strength, endurance, flexibility, and balance in a varied activity routine. These categories can overlap: yoga and some lower-body strength exercises can work on balance as well as strength. You do not need a separate session for every category every day.",
           "sources": [
             {
-              "label": "CDC — Physical activity for older adults",
-              "href": "https://www.cdc.gov/physical-activity-basics/adding-older-adults/what-counts.html"
+              "label": "American Heart Association — Balance exercise",
+              "href": "https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/balance-exercise"
             }
           ]
         },
         {
-          "claim": "Balance activities can help prevent falls, according to CDC. The right activity and level of challenge still depend on the person. A class description or online demonstration cannot assess your individual needs.",
+          "claim": "The American Heart Association describes ways to use support while learning balance exercises. The useful challenge is one that suits your starting point. Ask an instructor how to make a movement easier or more demanding without losing the purpose of the exercise.",
           "sources": [
             {
-              "label": "CDC — Physical activity for older adults",
-              "href": "https://www.cdc.gov/physical-activity-basics/adding-older-adults/what-counts.html"
+              "label": "American Heart Association — Balance exercise",
+              "href": "https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/balance-exercise"
             }
           ]
         }

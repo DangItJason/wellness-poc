@@ -10,17 +10,17 @@ export function Home({ saved, toggle }: ReadingProps) {
     <>
       <section className="home-hero container">
         <div className="home-hero-copy">
-          <Eyebrow>Healthy aging, on your terms</Eyebrow>
+          <Eyebrow>Health for the life you live</Eyebrow>
           <h1>
             Keep doing
             <br />
             <span className="serif-italic">what matters.</span>
           </h1>
           <p>
-            {BRAND} is a healthy-aging platform for adults who want to stay active and independent.
+            {BRAND} is a health and well-being platform for people who want to feel strong, stay active, and make informed choices about their health.
           </p>
           <p className="hero-description">
-            Start with clear guides to movement, recovery, and health measurements. Make sense of your options, with the life you want to live in mind.
+            Explore practical guides to movement, recovery, and health measurements. Build your understanding around the things that matter to you, from everyday energy to your next adventure.
           </p>
           <Action to="/learn">Explore education</Action>
           <div className="hero-footnote">
@@ -36,8 +36,8 @@ export function Home({ saved, toggle }: ReadingProps) {
           />
           <div className="hero-image-caption">
             <span>
-              The walk you look forward to.
-              <br />The freedom to choose it.
+              A weekend outside.
+              <br />A little room to explore.
             </span>
             <span>Life beyond the numbers</span>
           </div>
@@ -131,8 +131,8 @@ export function Home({ saved, toggle }: ReadingProps) {
         <Eyebrow>The {BRAND} approach</Eyebrow>
         <h2 id="company-heading">The purpose is your life.</h2>
         <div className="company-columns">
-          <p>Strength to carry the shopping. Energy for a day out. Confidence on the stairs. Our starting point is the everyday capability people want to keep as they age—and the choices that matter to them.</p>
-          <p>We bring practical education, clear assessment information, and a focus on the whole person together. Our approach makes room for your goals today and the questions that come with each stage of life.</p>
+          <p>Strength for a new challenge. Energy for a full week. Time to recover and enjoy it. Health has a place in your workouts, your workday, and your plans with friends—not just on a report.</p>
+          <p>We bring practical education and clear assessment information together, with your whole life in mind. Make sense of your options today and build an approach to well-being that can change with you.</p>
         </div>
       </section>
       <section className="care-band container">
@@ -305,7 +305,7 @@ export function PrimaryCare() {
             <br />life you want to live<span className="ochre-dot">.</span>
           </h1>
           <p>
-            Our approach to membership starts with you: the things you enjoy, the questions you have, and the life you want to keep living. Everyday well-being and long-term priorities belong in the same conversation.
+            Our approach to membership starts with you: your routines, your interests, and what you want to make room for. Everyday energy, fitness, recovery, and long-term health belong in the same conversation.
           </p>
           <Action secondary to="/learn">
             Start with education
@@ -326,13 +326,13 @@ export function PrimaryCare() {
             A clearer way forward.
           </h2>
           <p>
-            Being able to travel, work in the garden, or keep a familiar routine gives a health conversation its purpose. Our membership philosophy starts there: useful understanding, a view of the whole person, and room for priorities to change.
+            Finding a rhythm between work and workouts. Making time for sleep. Planning a trip or trying something new. Our membership philosophy starts with the life around your health goals: useful understanding, a view of the whole person, and room for priorities to change.
           </p>
           <div className="primary-details">
             <section>
               <h3>A personal starting point</h3>
               <p>
-                Your health questions sit alongside work, relationships, routines, and the things you enjoy. Those priorities guide what useful support looks like, whether you’re maintaining a familiar habit or considering a new direction.
+                Your health questions sit alongside work, relationships, routines, and the things you enjoy. Those priorities guide what useful support looks like, whether you’re building a routine, taking on a challenge, or changing direction.
               </p>
             </section>
             <section>
@@ -351,10 +351,10 @@ export function PrimaryCare() {
         <Eyebrow>Membership questions</Eyebrow>
         <h2 id="membership-questions">A few useful answers</h2>
         <div className="faq-grid">
-          <section><h3>Who is {BRAND} for?</h3><p>Adults who want to stay active, independent, and involved in the life they enjoy. You do not need to be an athlete or have every health habit figured out.</p></section>
+          <section><h3>Who is {BRAND} for?</h3><p>People who want to understand their health and make room for movement, rest, and the things they enjoy. You do not need to be an athlete or have every habit figured out.</p></section>
           <section><h3>Do I need a membership to read?</h3><p>No. All articles and sample reports are free to explore without an account. Saved articles stay in the browser where you save them.</p></section>
           <section><h3>What can I learn about assessments?</h3><p>Our guides explain blood tests, VO₂ max, and a DEXA scan. Sample reports show how measurements and history fit together, while each guide explains what needs professional interpretation.</p></section>
-          <section><h3>Where should I begin?</h3><p>Choose a question that matters to you—moving more comfortably, making time for rest, or understanding a measurement. The journal is a useful starting point, with related reading to help you explore further.</p></section>
+          <section><h3>Where should I begin?</h3><p>Choose a question that matters to you—building strength, making time for recovery, or understanding a measurement. The journal is a useful starting point, with related reading to help you explore further.</p></section>
         </div>
       </section>
     </>

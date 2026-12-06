@@ -100,7 +100,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 Become a Member <ArrowUpRight />
               </Link>
             </nav>
-            <p>Healthy aging, on your terms.</p>
+            <p>Health for the life you live.</p>
           </div>
         )}
       </header>
@@ -112,8 +112,8 @@ export function Layout({ children }: { children: ReactNode }) {
             <span className="wordmark-dot">.</span>
           </Link>
           <p>
-            Practical education for staying
-            <br />active and independent.
+            Practical education for movement,
+            <br />recovery, and everyday health.
           </p>
           <nav aria-label="Footer navigation">
             <Link to="/learn">Learn</Link>
@@ -126,7 +126,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <span>
             © {new Date().getFullYear()} {BRAND}
           </span>
-          <span>Healthy aging, on your terms.</span>
+          <span>Health for the life you live.</span>
           <span>Education for everyday life</span>
         </div>
       </footer>

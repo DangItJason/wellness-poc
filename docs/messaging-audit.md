@@ -63,3 +63,17 @@ No standalone About page, FAQ page, contact form, enrollment form, or CMS exists
 ## Subsequent direction: production presentation
 
 The user requested that the application read as a production experience and authorized deployment. That direction supersedes the initial public concept/development labels. The revision removes those labels from marketing, membership, assessment, footer, and metadata copy; reorients membership around its philosophy; and uses concise illustrative-data labeling in the report journey. Business facts in the internal register remain unresolved. No clinician availability, pricing, benefit, or enrollment capability was invented.
+
+## Audience correction: current direction
+
+The user found the experience too focused on a 65-year-old anticipating a medical event or physical discomfort, and requested the same core message for a broader audience, approximately 25–45. This explicit direction supersedes the original audience assumption above. The strongest elements remain “Keep doing what matters,” practical education, understandable measurements, and calm visual presentation. The main problem was the cumulative emphasis on preservation: “healthy aging,” “active and independent,” shopping, stairs, and keeping familiar routines. The offer itself is unchanged.
+
+| Location | Previous wording | Applied direction |
+|---|---|---|
+| Homepage category | Healthy aging, on your terms | Health for the life you live |
+| Company introduction | A healthy-aging platform…active and independent | Health and well-being…feel strong, stay active, and make informed choices |
+| Company story | Strength to carry the shopping…Confidence on the stairs | Strength for a new challenge…workouts, workday, and plans with friends |
+| Membership | Travel, work in the garden, or keep a familiar routine | Work and workouts, sleep, travel, and trying something new |
+| Education | Healthy aging begins with what matters to you | Long-term health begins with what matters to you |
+
+Six articles received revisions to their framing, examples, or evidence. The nutrition and balance articles now cite guidance applicable to adults generally instead of presenting older-adult recommendations to a younger audience. Age is not a public eligibility requirement. Jane Doe is 35. Existing unresolved operational facts and information-only membership destination remain unchanged. No new service or outcome claim was introduced.

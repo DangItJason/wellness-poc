@@ -33,18 +33,6 @@
       "supportsAndLimits": "Sleep habits, sleep quality, diaries and follow-up. Not proof that the illustrative evening routine treats a disorder."
     },
     {
-      "url": "https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability",
-      "label": "WHO — Healthy ageing and functional ability",
-      "type": "Public-health framework",
-      "supportsAndLimits": "Functional ability, valued activities, and the role of environment and support. Not a company-outcome study."
-    },
-    {
-      "url": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-older-adults",
-      "label": "NIDDK — Health tips for older adults",
-      "type": "Government patient education",
-      "supportsAndLimits": "Food variety, planning meals and individualized nutrition discussion. No calorie, supplement, disease-specific or weight-loss prescription imported."
-    },
-    {
       "url": "https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know",
       "label": "NCCIH — Relaxation techniques",
       "type": "Government evidence overview",
@@ -81,12 +69,6 @@
       "supportsAndLimits": "Prepare questions/symptoms, state the purpose, record answers. No outcome estimate claimed."
     },
     {
-      "url": "https://www.cdc.gov/physical-activity-basics/adding-older-adults/what-counts.html",
-      "label": "CDC — Physical activity for older adults",
-      "type": "Government guidance; page dated December 4, 2025",
-      "supportsAndLimits": "Activity mix and balance for adults 65 and older. Age-specific recommendation identified in article."
-    },
-    {
       "url": "https://site.thoracic.org/advocacy-patients/patient-resources/cardiopulmonary-exercise-testing-cpet",
       "label": "American Thoracic Society — CPET",
       "type": "Professional society patient information",
@@ -97,6 +79,18 @@
       "label": "University of Virginia — VO₂ max definition",
       "type": "University exercise physiology laboratory",
       "supportsAndLimits": "Definition of maximal oxygen consumption only; no UVA service features attributed to Brand."
+    },
+    {
+      "url": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-adults",
+      "label": "NIDDK — Health tips for adults",
+      "type": "Government health guidance",
+      "supportsAndLimits": "Adult food variety, individual needs, and the influence of surroundings on lifestyle choices. Editorial meal and planning examples are not a tested intervention or weight-loss program."
+    },
+    {
+      "url": "https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/balance-exercise",
+      "label": "American Heart Association — Balance exercise",
+      "type": "Professional association guidance",
+      "supportsAndLimits": "Varied exercise types, overlap of balance with yoga and lower-body strength work, and supported adaptations. Older-adult fall-prevention targets are not generalized to younger adults."
     }
   ]
 }

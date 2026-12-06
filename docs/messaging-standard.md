@@ -4,21 +4,21 @@ Adopted for the website copy revision, December 6, 2026. Governs the POC's writi
 
 ## Company and proposition
 
-**Positioning:** A consumer healthy-aging platform, initially for active, independent, health-conscious adults around 55–65. Its role is to make health information understandable and relevant to the activities and choices people want to retain. Public writing welcomes other adults without labeling people by age or assuming their ability.
+**Positioning:** A consumer health and well-being platform, written primarily with adults around 25–45 in mind and welcoming adults more broadly. Its role is to make health information understandable and useful for movement, recovery, everyday energy, and long-term health decisions. Public writing does not use age brackets as eligibility or assume athletic ability, parenthood, illness, or an impending loss of independence.
 
-**Core proposition:** Understand your options for staying strong, active, and independent. Today, free educational articles explain everyday habits and health measurements; fictional reports let visitors explore how results are displayed. The company does not currently deliver those outcomes or clinical services through this POC.
+**Core proposition:** Understand your options for an active life, everyday well-being, and long-term health. Today, free educational articles explain everyday habits and health measurements; fictional reports let visitors explore how results are displayed. The company does not currently deliver those outcomes or clinical services through this POC.
 
-**Company introduction:** Brand is a healthy-aging platform for adults who want to stay active and independent.
+**Company introduction:** Brand is a health and well-being platform for people who want to feel strong, stay active, and make informed choices about their health.
 
-**Mission:** Help people keep participating in the life they value as they age, with support intended to evolve as needs change.
+**Mission:** Help people make informed health choices for the life they enjoy now and the things they want to do next, with support intended to evolve as priorities change.
 
 **Current promise:** Useful explanations, visible sources, clear limits, and a next step appropriate to the question. No promise of disease prevention, increased lifespan, improved energy, or continued independence as a company outcome.
 
-**Organizing perspective:** Begin with the life, explain the choice, put the measurement in context. Independence includes choosing and accepting support; it does not mean doing everything alone.
+**Organizing perspective:** Begin with the life, explain the choice, put the measurement in context. Keep “Keep doing what matters” as the core idea. Lead with possibility and curiosity; do not frame ordinary adulthood as preparation for decline or a first medical event.
 
 ## Message hierarchy
 
-1. Healthy aging has an everyday purpose: the walk, trip, garden, work, relationships, and choices that matter to you.
+1. Health has an everyday purpose: work, workouts, rest, travel, friends, and trying something new. Energy and strength describe reader aspirations, not guaranteed company outcomes.
 2. Start with useful education. Understand movement, food, recovery, and what assessments can and cannot establish. Sources are inspectable; no membership is needed to read.
 3. Explore sample reports and the membership approach. Public copy uses a finished-product voice; report labels identify illustrative data, and CTAs describe the available information destinations.
 
@@ -36,7 +36,7 @@ These are a coherent editorial approach, not claims of market exclusivity. A con
 ## Voice: observable rules
 
 - **Clear:** Put the answer before the atmosphere. Use the user-approved “Become a Member” membership label; its current destination remains the membership information page. Do not invent a working enrollment flow.
-- **Human:** Connect one idea to a recognizable situation. “Carry the shopping upstairs” is more useful than “unlock your potential.” Do not assume every reader hikes, retires, or has grandchildren.
+- **Human:** Connect one idea to a recognizable situation. “Make room for a workout in a busy week” is more useful than “unlock your potential.” Vary examples across work, movement, friends, travel, and rest. Do not assume every reader trains, has children, or wants a personal best.
 - **Confident:** State supported facts directly. Explain the reason for uncertainty: “A change in the number is not, by itself, proof of a change in health.” Do not surround ordinary planning suggestions with repeated research disclaimers.
 - **Specific:** Name the mechanism or artifact. “Choose a sample date to compare fictional results” replaces “Follow the bigger picture.” Define technical terms at first use.
 - **Considered and useful:** Give each paragraph one job; let length follow the explanation. Use restrained headlines, concrete headings, and proportionate next steps. No manufactured urgency, superlatives, youth ideals, or motivational filler.
@@ -47,16 +47,16 @@ Education is curious and explanatory: one reader question, an answer, a useful e
 
 ## Terminology
 
-- **Healthy aging:** the main category. Discuss capability, participation, and choice; do not promise to reverse aging.
+- **Health and well-being:** the main public category. Movement, recovery, food, and understanding measurements are concrete entry points. Longevity remains an education topic; healthy aging is a long-term perspective, not the homepage identity. Never promise to reverse aging.
 - **Healthspan:** when needed, explain as years lived in good health. Do not imply a single score measures it or that the POC extends it.
-- **Audience:** adults, people, you. Avoid “the elderly,” “young at heart,” age-based deficits, or a mandatory athletic identity. 55–65 is an initial audience focus, not eligibility.
+- **Audience:** adults, people, you. Avoid “the elderly,” “young at heart,” age-based deficits, or a mandatory athletic identity. 25–45 is the current editorial audience focus, not eligibility. This explicit user direction supersedes the earlier 55–65 brief.
 - **Functional wellness:** internal umbrella for strength, mobility, habits, and everyday capability. Prefer these concrete subjects in public copy; no unspecified program claim.
 - **Assessments:** information about blood tests, VO₂ max, and **DEXA scan**. Say “assessment guide” or “sample report” where appropriate; no booking or included-test implication.
 - **Biomarker:** a measurable characteristic used to inform a health question; in this interface, a measurement from a blood sample. Define where first introduced.
 - **VO₂ max:** maximum oxygen use during intense exercise, a measure of aerobic capacity. Distinguish a measurement from an overall health verdict.
 - **DEXA scan:** dual-energy X-ray absorptiometry, also called DXA in sources. This POC illustrates body composition. Lean soft tissue is not pure muscle; bone mineral content is not bone mineral density. Preserve exact measurement units.
 - **Membership:** use “Membership” and the button “Become a Member”; retain the existing `/primary-care` URL. Present the membership philosophy confidently without claiming an operational clinician relationship or an enrollment flow. Do not use DPC, insurance, HSA/FSA, clinician-led, medically reviewed, personalized care, or availability claims without approved operational evidence.
-- **Sample results:** fictional information, never “your results.” My Health contains the explicitly fictional Jane Doe member profile. Navigation reads “My Health”; reports may address Jane directly, with a concise fictional-profile disclosure. Numerical changes are neutral, not good/bad judgments.
+- **Sample results:** fictional information, not the visitor’s actual health records. My Health contains the explicitly fictional Jane Doe member profile. Navigation reads “My Health”; reports may address Jane directly, with a concise fictional-profile disclosure. Numerical changes are neutral, not good/bad judgments.
 
 ## Editorial and evidence rules
 
@@ -68,7 +68,7 @@ A useful article is worthwhile without becoming a member. End with a relevant qu
 
 ## Reusable instruction
 
-Write for Brand using this standard and the current scope record. Answer one real question, connect it to everyday participation, define necessary terms, and explain the evidence and relevant limits. Use authoritative sources for substantive health claims, with nearby citations and an annotated source record. Keep company plans distinct from current actions. Give the reader a proportionate next step. Review the result for unsupported promises, repetition, stereotypes, invented authority, and CTA accuracy before implementation.
+Write for Brand using this standard and the current scope record. Answer one real question, connect it to everyday life and the reader’s interests, define necessary terms, and explain the evidence and relevant limits. Use authoritative sources for substantive health claims, with nearby citations and an annotated source record. Keep company plans distinct from current actions. Give the reader a proportionate next step. Review the result for unsupported promises, repetition, stereotypes, invented authority, and CTA accuracy before implementation.
 
 ## Production voice revision
 
@@ -76,4 +76,8 @@ At the user’s request, the public site now reads as a finished application. Re
 
 ## Jane Doe profile revision
 
-At the user’s request, the generic sample history is presented as Jane Doe’s fictional member profile (age 60). Her name is shared across the overview, report pages, homepage introduction, and metadata. Membership buttons use the exact label “Become a Member” and continue to the membership information page. Assessment numbers and functionality are unchanged.
+At the user’s request, the generic sample history is presented as Jane Doe’s fictional member profile (age 35). Her name is shared across the overview, report pages, homepage introduction, and metadata. Membership buttons use the exact label “Become a Member” and continue to the membership information page. Assessment numbers and functionality are unchanged.
+
+## Broader audience revision
+
+The user explicitly changed the editorial focus to adults approximately 25–45. Preserve the central idea and visual identity; replace preservation-of-independence framing with proactive interest in energy, movement, recovery, and a full everyday life. Keep the tone inclusive rather than youthful slang, performance pressure, or biohacking. Update homepage, membership, shared messaging, metadata, and age-specific educational examples together. Jane Doe is now 35; illustrative assessment values are unchanged and are not age-based reference targets. General-adult guidance replaces older-adult-specific recommendations in the revised nutrition and balance articles.

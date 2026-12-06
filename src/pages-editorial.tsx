@@ -54,7 +54,7 @@ export function Learn({ saved, toggle }: ReadingProps) {
             <span className="serif-italic">to begin.</span>
           </h1>
           <p>
-            Practical guides to movement, food, recovery, and health measurements. Read for the questions you have today—and the life you want to keep living.
+            Practical guides to movement, food, recovery, and health measurements. Read for the questions you have today—and the things you want to do next.
           </p>
         </div>
         <span className="edition">

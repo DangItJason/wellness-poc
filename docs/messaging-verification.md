@@ -33,3 +33,9 @@ The user subsequently requested a finished production presentation. Removed publ
 ## Jane Doe profile and membership button
 
 Replaced the generic sample-history presentation with Jane Doe’s fictional member profile, age 60. Updated navigation, homepage profile links, report headers/date labels, and metadata. Membership buttons now read “Become a Member” and retain the membership information destination. Sample assessment values are unchanged. Both fixture checks, all 26 browser checks, and the production build passed. Desktop/mobile visual review confirmed the profile and button fit, with no page overflow.
+
+## Broader adult audience follow-up
+
+Shifted public framing toward adults approximately 25–45 while welcoming adults broadly. Retained “Keep doing what matters,” visual identity, and existing behavior. Updated homepage/company story, membership/FAQs, journal introduction, shared footer/menu, metadata, six educational articles, and Jane Doe’s age (35). Revised the reusable standard and evidence inventory.
+
+Both content/data checks, all 26 browser checks, and the production build passed. Existing browser coverage includes responsive views at 320/390/768/1440px, navigation, membership destination, article sources, report interactions, and automated accessibility checks. Manually reviewed the homepage and membership at desktop size and homepage, long-term-health article, and Jane’s profile at mobile size. No wrapping or overflow issues were found. Confirmed the membership button still reaches information, and the revised article links to its supporting adult guidance. Compared all changed files byte-for-byte with the verified build source before committing. Operational facts and clinical-review limits remain as previously documented.
