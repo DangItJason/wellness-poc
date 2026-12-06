@@ -131,10 +131,10 @@ export const dexa: Metric[] = [
 export const valueLabel = (m: Metric, i: number) =>
   m.values[i].toFixed(m.precision ?? 0);
 export function difference(m: Metric, i: number) {
-  if (!i) return "No earlier sample";
+  if (!i) return "No earlier result";
   const diff = Number((m.values[i] - m.values[i - 1]).toFixed(1));
   const unit = m.unit === "%" ? "percentage points" : m.unit;
-  return `${diff > 0 ? "+" : ""}${diff.toFixed(m.precision ?? 0)} ${unit} from previous sample`;
+  return `${diff > 0 ? "+" : ""}${diff.toFixed(m.precision ?? 0)} ${unit} from previous result`;
 }
 export const services = [
   {

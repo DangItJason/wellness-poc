@@ -136,11 +136,11 @@ test("blood: date, biomarker search, history, and percentage points", async ({
 }) => {
   await page.goto("/assessments/blood-tests");
   await page
-    .getByRole("link", { name: "View sample results", exact: true })
+    .getByRole("link", { name: "View Jane’s results", exact: true })
     .click();
   await expect(page.locator(".selected-value strong")).toHaveText("188");
   await page
-    .getByLabel("Sample date", { exact: true })
+    .getByLabel("Report date", { exact: true })
     .selectOption("2026-06-03");
   await expect(page.locator(".selected-value strong")).toHaveText("190");
   await page
@@ -149,13 +149,13 @@ test("blood: date, biomarker search, history, and percentage points", async ({
   await page.getByRole("button", { name: /HbA1c/ }).click();
   await expect(page.locator(".selected-value strong")).toHaveText("5.5");
   await expect(page.locator(".metric-comparison")).toHaveText(
-    "+0.1 percentage points from previous sample",
+    "+0.1 percentage points from previous result",
   );
   await page
-    .getByLabel("Sample date", { exact: true })
+    .getByLabel("Report date", { exact: true })
     .selectOption("2025-12-03");
   await expect(page.locator(".metric-comparison")).toHaveText(
-    "No earlier sample",
+    "No earlier result",
   );
   await expect(page.locator(".result-table .current-row")).toContainText(
     "5.4 %",
@@ -165,10 +165,10 @@ test("VO2: chart and date controls share selected data", async ({ page }) => {
   await page.goto("/my-health/vo2-max");
   await expect(page.locator(".selected-value")).toContainText("36.8");
   await expect(page.locator(".metric-comparison")).toHaveText(
-    "-0.3 mL/kg/min from previous sample",
+    "-0.3 mL/kg/min from previous result",
   );
   await page.getByRole("button", { name: "Jun 3, 2026", exact: true }).click();
-  await expect(page.getByLabel("Sample date", { exact: true })).toHaveValue(
+  await expect(page.getByLabel("Report date", { exact: true })).toHaveValue(
     "2026-06-03",
   );
   await expect(page.locator(".selected-value strong")).toHaveText("37.1");
@@ -177,7 +177,7 @@ test("VO2: chart and date controls share selected data", async ({ page }) => {
   );
   await page.getByRole("button", { name: "Dec 3, 2025", exact: true }).click();
   await expect(page.locator(".metric-comparison")).toHaveText(
-    "No earlier sample",
+    "No earlier result",
   );
 });
 test("DEXA: date, components, derived totals, and metric history", async ({
@@ -185,14 +185,14 @@ test("DEXA: date, components, derived totals, and metric history", async ({
 }) => {
   await page.goto("/my-health/dexa");
   await page
-    .getByLabel("Sample date", { exact: true })
+    .getByLabel("Report date", { exact: true })
     .selectOption("2026-06-03");
   await expect(page.locator(".composition-values")).toContainText("75.5 kg");
   await expect(page.locator(".composition-values")).toContainText("23.6 %");
   await page.getByRole("button", { name: /Body fat/ }).click();
   await expect(page.locator(".selected-value strong")).toHaveText("23.6");
   await expect(page.locator(".metric-comparison")).toHaveText(
-    "-0.4 percentage points from previous sample",
+    "-0.4 percentage points from previous result",
   );
   await expect(page.locator("h1")).toHaveText("DEXA scan");
   await expect(page.locator(".sample-notice")).toContainText(
@@ -204,7 +204,7 @@ test("membership always ends at information and has no enrollment controls", asy
 }) => {
   await page.goto("/");
   const links = page.getByRole("link", {
-    name: "Explore membership",
+    name: "Become a Member",
     exact: true,
   });
   expect(await links.count()).toBeGreaterThan(0);
@@ -234,12 +234,12 @@ test("mobile menu: focus trap, escape, and membership navigation", async ({
   ).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await expect(
-    nav.getByRole("link", { name: "Explore membership", exact: true }),
+    nav.getByRole("link", { name: "Become a Member", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(toggle).toBeFocused();
   await toggle.click();
-  await nav.getByRole("link", { name: "Explore membership", exact: true }).click();
+  await nav.getByRole("link", { name: "Become a Member", exact: true }).click();
   await expect(page.locator("h1")).toHaveText("Support for thelife you want to live.");
   await expect(page.locator(".mobile-menu")).toHaveCount(0);
 });

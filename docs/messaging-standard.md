@@ -35,7 +35,7 @@ These are a coherent editorial approach, not claims of market exclusivity. A con
 
 ## Voice: observable rules
 
-- **Clear:** Put the answer before the atmosphere. “Explore membership” identifies an information destination; “Become a member” implies a transaction that does not exist.
+- **Clear:** Put the answer before the atmosphere. Use the user-approved “Become a Member” membership label; its current destination remains the membership information page. Do not invent a working enrollment flow.
 - **Human:** Connect one idea to a recognizable situation. “Carry the shopping upstairs” is more useful than “unlock your potential.” Do not assume every reader hikes, retires, or has grandchildren.
 - **Confident:** State supported facts directly. Explain the reason for uncertainty: “A change in the number is not, by itself, proof of a change in health.” Do not surround ordinary planning suggestions with repeated research disclaimers.
 - **Specific:** Name the mechanism or artifact. “Choose a sample date to compare fictional results” replaces “Follow the bigger picture.” Define technical terms at first use.
@@ -55,8 +55,8 @@ Education is curious and explanatory: one reader question, an answer, a useful e
 - **Biomarker:** a measurable characteristic used to inform a health question; in this interface, a measurement from a blood sample. Define where first introduced.
 - **VO₂ max:** maximum oxygen use during intense exercise, a measure of aerobic capacity. Distinguish a measurement from an overall health verdict.
 - **DEXA scan:** dual-energy X-ray absorptiometry, also called DXA in sources. This POC illustrates body composition. Lean soft tissue is not pure muscle; bone mineral content is not bone mineral density. Preserve exact measurement units.
-- **Membership:** use “Membership” and the button “Explore membership”; retain the existing `/primary-care` URL. Present the membership philosophy confidently without claiming an operational clinician relationship or an enrollment flow. Do not use DPC, insurance, HSA/FSA, clinician-led, medically reviewed, personalized care, or availability claims without approved operational evidence.
-- **Sample results:** fictional information, never “your results.” My Health is the existing demo route, labeled “Sample results” in navigation. Numerical changes are neutral, not good/bad judgments.
+- **Membership:** use “Membership” and the button “Become a Member”; retain the existing `/primary-care` URL. Present the membership philosophy confidently without claiming an operational clinician relationship or an enrollment flow. Do not use DPC, insurance, HSA/FSA, clinician-led, medically reviewed, personalized care, or availability claims without approved operational evidence.
+- **Sample results:** fictional information, never “your results.” My Health contains the explicitly fictional Jane Doe member profile. Navigation reads “My Health”; reports may address Jane directly, with a concise fictional-profile disclosure. Numerical changes are neutral, not good/bad judgments.
 
 ## Editorial and evidence rules
 
@@ -73,3 +73,7 @@ Write for Brand using this standard and the current scope record. Answer one rea
 ## Production voice revision
 
 At the user’s request, the public site now reads as a finished application. Remove project-status language such as “in development,” “proposed,” “concept preview,” and “not open.” Describe the platform in the present tense and explain the membership approach without invented operational details. Keep internal scope uncertainty in documentation. Sample results remain labeled as illustrative data; source attribution, clinical-review status, health-information limits, and actual CTA destinations remain accurate. This editorial treatment does not change the application’s functionality or establish clinical service availability.
+
+## Jane Doe profile revision
+
+At the user’s request, the generic sample history is presented as Jane Doe’s fictional member profile (age 60). Her name is shared across the overview, report pages, homepage introduction, and metadata. Membership buttons use the exact label “Become a Member” and continue to the membership information page. Assessment numbers and functionality are unchanged.

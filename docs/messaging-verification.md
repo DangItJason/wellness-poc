@@ -29,3 +29,7 @@ No user research or conversion experiment was performed. Editorial coherence and
 ## Production-voice follow-up
 
 The user subsequently requested a finished production presentation. Removed public development/proposal/preview labels, rewrote the membership narrative and FAQs, simplified sample-result orientation, and updated page metadata. Retained illustrative-data labels, source citations, review disclosures, and functioning destinations. Both content/data checks, all 26 browser checks, and the production build passed again. Manually inspected the revised membership page at desktop and mobile sizes; no overflow. The isolated verification copy was compared byte-for-byte with the changed repository files.
+
+## Jane Doe profile and membership button
+
+Replaced the generic sample-history presentation with Jane Doe’s fictional member profile, age 60. Updated navigation, homepage profile links, report headers/date labels, and metadata. Membership buttons now read “Become a Member” and retain the membership information destination. Sample assessment values are unchanged. Both fixture checks, all 26 browser checks, and the production build passed. Desktop/mobile visual review confirmed the profile and button fit, with no page overflow.

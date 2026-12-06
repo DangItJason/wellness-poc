@@ -78,7 +78,7 @@ test("fixed histories, units, totals, and percentage changes are consistent", ()
   assert.deepEqual(dexa[4].values, [24, 23.6, 23.2]);
   assert.equal(
     difference(blood[4], 2),
-    "-0.1 percentage points from previous sample",
+    "-0.1 percentage points from previous result",
   );
-  assert.equal(difference(vo2, 0), "No earlier sample");
+  assert.equal(difference(vo2, 0), "No earlier result");
 });

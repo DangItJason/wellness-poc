@@ -1,3 +1,4 @@
+import { MEMBER_PROFILE } from "./config";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { Search, ArrowLeft, ArrowUpRight, CalendarDays } from "lucide-react";
 import {
@@ -131,29 +132,29 @@ export function Results() {
     <div className="container health results-page" key={type}>
       <div className="health-topline">
         <Link to="/my-health">
-          <ArrowLeft size={15} /> Sample results
+          <ArrowLeft size={15} /> My Health
         </Link>
         <span className="demo-pill">
-          <span /> Sample results
+          <span /> {MEMBER_PROFILE.name}
         </span>
       </div>
       <section className="result-title">
         <div>
           <Eyebrow>
             {isBlood
-              ? "Sample blood-test report"
+              ? "Blood-test report"
               : isDexa
                 ? "Body-composition report"
-                : "Example treadmill assessment"}
+                : "Treadmill assessment"}
           </Eyebrow>
           <h1>{name}</h1>
         </div>
         <label className="date-selector">
           <span>
-            <CalendarDays size={16} /> Sample date
+            <CalendarDays size={16} /> Report date
           </span>
           <select
-            aria-label="Sample date"
+            aria-label="Report date"
             value={dates[index]}
             onChange={(e) => update("date", e.target.value)}
           >
@@ -167,10 +168,10 @@ export function Results() {
       </section>
       <p className="results-explainer">
         {isBlood
-          ? "Explore eight sample blood-test measurements, also called biomarkers. Select one to see its history."
+          ? "Review eight blood-test measurements, also called biomarkers. Select one to see its history."
           : isDexa
-            ? "Explore the components of a sample scan and their change over time."
-            : "Explore a sample aerobic-capacity measurement and its history."}
+            ? "Review the components of your DEXA scan and their change over time."
+            : "Review your aerobic-capacity measurement and its history."}
       </p>
       {isDexa && (
         <section className="composition-panel" aria-label="Body composition">
@@ -271,7 +272,7 @@ export function Results() {
               <Eyebrow>{metric.category}</Eyebrow>
               <h2>{metric.name}</h2>
             </div>
-            <span className="data-tag">Sample measurement</span>
+            <span className="data-tag">Selected measurement</span>
           </div>
           <div className="selected-value" aria-live="polite">
             <strong>{valueLabel(metric, index)}</strong>
@@ -301,7 +302,7 @@ export function Results() {
               </caption>
               <thead>
                 <tr>
-                  <th scope="col">Sample date</th>
+                  <th scope="col">Report date</th>
                   <th scope="col">{metric.name}</th>
                   <th scope="col">Change</th>
                 </tr>
@@ -320,7 +321,7 @@ export function Results() {
                     </td>
                     <td>
                       {difference(metric, i).replace(
-                        " from previous sample",
+                        " from previous result",
                         "",
                       )}
                     </td>
@@ -332,7 +333,7 @@ export function Results() {
         </section>
       </div>
       <p className="sample-notice">
-        Illustrative sample data for learning.{" "}
+        {MEMBER_PROFILE.name} is a fictional member. Results are illustrative.{" "}
         {isDexa
           ? "Lean soft-tissue mass is not pure muscle. Bone mineral content is not bone mineral density."
           : "Measurements are shown without clinical classifications."}{" "}

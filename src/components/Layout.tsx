@@ -61,7 +61,7 @@ export function Layout({ children }: { children: ReactNode }) {
     <>
       <NavLink to="/learn">Learn</NavLink>
       <NavLink to="/assessments">Assessments</NavLink>
-      <NavLink to="/my-health">Sample results</NavLink>
+      <NavLink to="/my-health">My Health</NavLink>
     </>
   );
   return (
@@ -79,7 +79,7 @@ export function Layout({ children }: { children: ReactNode }) {
             {nav}
           </nav>
           <Link className="membership" to="/primary-care">
-            Explore membership <ArrowUpRight size={17} />
+            Become a Member <ArrowUpRight size={17} />
           </Link>
           <button
             ref={toggleRef}
@@ -97,7 +97,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <nav aria-label="Mobile navigation">
               {nav}
               <Link to="/primary-care">
-                Explore membership <ArrowUpRight />
+                Become a Member <ArrowUpRight />
               </Link>
             </nav>
             <p>Healthy aging, on your terms.</p>
@@ -118,7 +118,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <nav aria-label="Footer navigation">
             <Link to="/learn">Learn</Link>
             <Link to="/assessments">Assessments</Link>
-            <Link to="/my-health">Sample results</Link>
+            <Link to="/my-health">My Health</Link>
             <Link to="/primary-care">Membership</Link>
           </nav>
         </div>

@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowUpRight, Activity, MoveUpRight } from "lucide-react";
-import { BRAND } from "./config";
+import { BRAND, MEMBER_PROFILE } from "./config";
 import { articles } from "./data/articles";
 import { services, blood, vo2, dexa, dates, valueLabel } from "./data/results";
 import { Action, Eyebrow, Photo, Story, Sparkline } from "./components/ui";
@@ -88,23 +88,23 @@ export function Home({ saved, toggle }: ReadingProps) {
       </section>
       <section className="container sample-intro">
         <div>
-          <Eyebrow>Explore a sample report</Eyebrow>
+          <Eyebrow>Meet {MEMBER_PROFILE.name}</Eyebrow>
           <h2>
             A result is
             <br />
             a starting point.
           </h2>
           <p>
-            Choose a measurement and compare sample dates. See how units and history appear together, without treating a change in the number as a diagnosis or a goal.
+            Follow Jane’s health history, from individual measurements to changes over time. Open a report and choose a date to explore the details.
           </p>
-          <Action to="/my-health">View sample results</Action>
+          <Action to="/my-health">View Jane’s profile</Action>
         </div>
         <div className="sample-preview">
           <div className="preview-heading">
             <span>
-              <Activity size={18} /> A sample health history
+              <Activity size={18} /> {MEMBER_PROFILE.name}’s health history
             </span>
-            <span>Sample</span>
+            <span>Member profile</span>
           </div>
           <div className="preview-metric">
             <span>VO₂ max</span>
@@ -113,7 +113,7 @@ export function Home({ saved, toggle }: ReadingProps) {
             </p>
             <Sparkline
               values={vo2.values}
-              label={`${vo2.name} sample history: ${vo2.values.join(", ")} ${vo2.unit}`}
+              label={`${MEMBER_PROFILE.name} — ${vo2.name} history: ${vo2.values.join(", ")} ${vo2.unit}`}
             />
             <div className="preview-dates">
               <span>Dec 2025</span>
@@ -151,7 +151,7 @@ export function Home({ saved, toggle }: ReadingProps) {
             Everyday health questions belong in the context of your life. Explore our approach to membership, grounded in useful understanding and the priorities that matter to you.
           </p>
           <Action secondary to="/primary-care">
-            Explore membership
+            Become a Member
           </Action>
         </div>
       </section>
@@ -203,7 +203,7 @@ export function Assessments() {
                 <Action secondary to={`/assessments/${s.id}`}>
                   Read assessment guide
                 </Action>
-                <Link to={`/my-health/${s.id}`}>View sample results</Link>
+                <Link to={`/my-health/${s.id}`}>View Jane’s results</Link>
               </div>
             </div>
           </article>
@@ -229,7 +229,7 @@ export function Assessment() {
             <span className="ochre-dot">.</span>
           </h1>
           <p>{s.detail}</p>
-          <Action to={`/my-health/${s.id}`}>View sample results</Action>
+          <Action to={`/my-health/${s.id}`}>View Jane’s results</Action>
           <span className="service-note">
             Explore an illustrative report. No account needed.
           </span>
@@ -365,27 +365,25 @@ export function HealthOverview() {
   return (
     <div className="container health">
       <div className="health-topline">
-        <span>Sample results / Overview</span>
+        <span>My Health / Overview</span>
         <span className="demo-pill">
-          <span /> Sample results
+          <span /> {MEMBER_PROFILE.name}
         </span>
       </div>
       <section className="health-intro">
         <div>
-          <Eyebrow>An example health history</Eyebrow>
+          <Eyebrow>{MEMBER_PROFILE.age} years old · Member profile</Eyebrow>
           <h1>
-            Explore a
-            <br />
-            <span className="serif-italic">sample history.</span>
+            {MEMBER_PROFILE.name}<span className="ochre-dot">.</span>
           </h1>
           <p>
-            Open a sample report, choose a date, and compare measurements. See how individual results fit into a history over time.
+            Your assessments, together. Review your latest results and follow your health history over time.
           </p>
         </div>
         <div className="profile-date">
-          <span>Latest sample</span>
+          <span>Latest results</span>
           <strong>December 3, 2026</strong>
-          <small>3 assessments · 3 sample dates</small>
+          <small>3 assessments · 3 report dates</small>
         </div>
       </section>
       <div className="health-cards">
@@ -408,12 +406,11 @@ export function HealthOverview() {
         ))}
       </div>
       <p className="sample-notice">
-        Illustrative sample data for learning. These are not your personal
-        health records or clinical guidance.
+        {MEMBER_PROFILE.name} is a fictional member. These illustrative results are not personal health records or clinical guidance.
       </p>
       <section className="health-history">
-        <Eyebrow>Sample timeline</Eyebrow>
-        <h2>Compare sample dates.</h2>
+        <Eyebrow>Your history</Eyebrow>
+        <h2>A year in perspective.</h2>
         <div>
           {[...dates].reverse().map((d, i) => (
             <div className="timeline-row" key={d}>
