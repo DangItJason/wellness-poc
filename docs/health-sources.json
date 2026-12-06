@@ -48,7 +48,7 @@
       "url": "https://iscd.org/text-based-official-adult-positions/",
       "label": "ISCD — Official adult positions: body composition",
       "type": "Professional society positions",
-      "supportsAndLimits": "Body-composition components, precision, preparation and cross-calibration. No universal testing benefit or threshold claimed."
+      "supportsAndLimits": "Body-composition reporting, DXA terminology, positioning and measurement comparability. Lean mass and bone mineral content are not interchangeable with skeletal muscle or bone mineral density; no claimed company outcome."
     },
     {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10661987/",
@@ -72,7 +72,7 @@
       "url": "https://site.thoracic.org/advocacy-patients/patient-resources/cardiopulmonary-exercise-testing-cpet",
       "label": "American Thoracic Society — CPET",
       "type": "Professional society patient information",
-      "supportsAndLimits": "Monitored exercise testing measures oxygen use; suitability and interpretation require professional assessment."
+      "supportsAndLimits": "CPET gas-exchange measurement, treadmill/cycle exercise, protocol and effort, and health context. General assessment education, not a Brand service or a recommendation to test."
     },
     {
       "url": "https://med.virginia.edu/research/core/exercise-physiology-core-laboratory/fitness-assessment-for-community-members/vo2-max-testing",

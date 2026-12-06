@@ -10,19 +10,21 @@ export function Home({ saved, toggle }: ReadingProps) {
     <>
       <section className="home-hero container">
         <div className="home-hero-copy">
-          <Eyebrow>Health for the life you live</Eyebrow>
+          <Eyebrow>Biomarkers · Fitness · Body composition</Eyebrow>
           <h1>
-            Keep doing
+            Know your
             <br />
-            <span className="serif-italic">what matters.</span>
+            <span className="serif-italic">health data.</span>
           </h1>
           <p>
-            {BRAND} is a health and well-being platform for people who want to feel strong, stay active, and make informed choices about their health.
+            {BRAND} helps you understand blood biomarkers, cardiorespiratory
+            fitness, and body composition.
           </p>
           <p className="hero-description">
-            Explore practical guides to movement, recovery, and health measurements. Build your understanding around the things that matter to you, from everyday energy to your next adventure.
+            Learn what cholesterol and glucose tests measure, how VO₂ max
+            describes aerobic capacity, and what a DEXA scan reports.
           </p>
-          <Action to="/learn">Explore education</Action>
+          <Action to="/learn">Read health guides</Action>
           <div className="hero-footnote">
             <span className="small-cross">✳</span>
             <span>Free to read. No membership needed.</span>
@@ -36,32 +38,37 @@ export function Home({ saved, toggle }: ReadingProps) {
           />
           <div className="hero-image-caption">
             <span>
-              A weekend outside.
-              <br />A little room to explore.
+              Physical activity
+              <br />
+              in everyday life.
             </span>
-            <span>Life beyond the numbers</span>
+            <span>Movement & fitness</span>
           </div>
         </div>
       </section>
       <div className="principle-strip container">
-        <span>Start with your life.</span>
-        <span>Understand your options.</span>
-        <span>Choose your next step.</span>
+        <span>Blood biomarkers.</span>
+        <span>VO₂ max.</span>
+        <span>DEXA scan.</span>
       </div>
       <section className="container home-journal">
         <div className="section-heading">
           <div>
             <Eyebrow>The journal</Eyebrow>
             <h2>
-              Strength, rest,
-              <br />and everyday health.
+              Exercise, nutrition,
+              <br />
+              and recovery.
             </h2>
           </div>
           <Action secondary to="/learn">
-            Explore the journal
+            Browse articles
           </Action>
         </div>
-        <p className="section-introduction">Useful answers to real questions, with sources you can check and practical ideas to consider in your own circumstances.</p>
+        <p className="section-introduction">
+          Articles on strength training, sleep, nutrition, and laboratory
+          results, with sources linked throughout.
+        </p>
         <div className="home-stories">
           {articles.slice(0, 3).map((a) => (
             <Story key={a.id} article={a} saved={saved} toggle={toggle} />
@@ -74,13 +81,15 @@ export function Home({ saved, toggle }: ReadingProps) {
             <div>
               <Eyebrow>Assessment guides</Eyebrow>
               <h2>
-                What can a
+                Three assessments.
                 <br />
-                <span className="serif-italic">measurement tell you?</span>
+                <span className="serif-italic">Different measures.</span>
               </h2>
             </div>
             <p>
-              Learn what blood tests, VO₂ max, and a DEXA scan measure. Explore the reports, understand the limits, and find useful questions to bring to your next health conversation.
+              Compare the methods and limitations of blood tests, VO₂ max
+              testing, and a DEXA scan. Each guide explains the measurements and
+              links to an example report.
             </p>
           </div>
           <ServiceRows />
@@ -90,12 +99,14 @@ export function Home({ saved, toggle }: ReadingProps) {
         <div>
           <Eyebrow>Meet {MEMBER_PROFILE.name}</Eyebrow>
           <h2>
-            A result is
+            Results
             <br />
-            a starting point.
+            over time.
           </h2>
           <p>
-            Follow Jane’s health history, from individual measurements to changes over time. Open a report and choose a date to explore the details.
+            Review Jane’s blood biomarkers, VO₂ max, and DEXA scan results
+            across three dates. Compare measurements, units, and changes from
+            the previous result.
           </p>
           <Action to="/my-health">View Jane’s profile</Action>
         </div>
@@ -127,12 +138,25 @@ export function Home({ saved, toggle }: ReadingProps) {
           </div>
         </div>
       </section>
-      <section className="container company-story" aria-labelledby="company-heading">
+      <section
+        className="container company-story"
+        aria-labelledby="company-heading"
+      >
         <Eyebrow>The {BRAND} approach</Eyebrow>
-        <h2 id="company-heading">The purpose is your life.</h2>
+        <h2 id="company-heading">Methods. Trends. Limitations.</h2>
         <div className="company-columns">
-          <p>Strength for a new challenge. Energy for a full week. Time to recover and enjoy it. Health has a place in your workouts, your workday, and your plans with friends—not just on a report.</p>
-          <p>We bring practical education and clear assessment information together, with your whole life in mind. Make sense of your options today and build an approach to well-being that can change with you.</p>
+          <p>
+            An HbA1c result, a VO₂ max value, and a body-fat percentage measure
+            different things. Our guides define each measurement, explain the
+            test method, and identify where professional interpretation is
+            needed.
+          </p>
+          <p>
+            Blood biomarker guides link directly to NIH resources. Reports
+            display measurement units, dates, and numerical changes; the
+            accompanying guides explain why a change does not automatically
+            establish a health outcome.
+          </p>
         </div>
       </section>
       <section className="care-band container">
@@ -143,12 +167,14 @@ export function Home({ saved, toggle }: ReadingProps) {
         <div>
           <Eyebrow>Membership</Eyebrow>
           <h2>
-            Support that knows
+            Metabolic health.
             <br />
-            what matters to you.
+            Fitness. Recovery.
           </h2>
           <p>
-            Everyday health questions belong in the context of your life. Explore our approach to membership, grounded in useful understanding and the priorities that matter to you.
+            Our membership approach connects assessment literacy with nutrition,
+            exercise, and sleep. Read about its focus on blood biomarkers,
+            physical fitness, and recovery.
           </p>
           <Action secondary to="/primary-care">
             Become a Member
@@ -180,11 +206,14 @@ export function Assessments() {
       <section className="page-intro">
         <Eyebrow>Assessments</Eyebrow>
         <h1>
-          Understand the test.
-          <br /><span className="serif-italic">Know its limits.</span>
+          Blood, fitness,
+          <br />
+          <span className="serif-italic">and body composition.</span>
         </h1>
         <p>
-          Explore blood tests, VO₂ max, and a DEXA scan: what each measures, how to read a report, and what needs interpretation. Start with a guide, then take a closer look at sample results.
+          Read guides to blood biomarkers, cardiorespiratory fitness—the body’s
+          capacity for aerobic exercise—and DEXA body-composition measurements.
+          Explore test methods, units, and report history.
         </p>
       </section>
       <div className="assessment-cards">
@@ -240,18 +269,18 @@ export function Assessment() {
         <div>
           <Eyebrow>The assessment</Eyebrow>
           <h2>
-            What it measures.
+            Measurement methods.
             <br />
-            What it leaves open.
+            Report details.
           </h2>
         </div>
         <div className="service-facts">
           <div>
             <span>01</span>
-            <h3>The focus</h3>
+            <h3>Measurements</h3>
             <p>
               {s.id === "blood-tests"
-                ? "Biomarkers are measurements that help answer health questions. This example shows eight blood-test values, each with its unit."
+                ? "Eight blood biomarkers: total, LDL, and HDL cholesterol; triglycerides; HbA1c; fasting glucose; high-sensitivity CRP; and hemoglobin."
                 : s.id === "vo2-max"
                   ? "Maximum oxygen use during intense exercise, expressed here as milliliters of oxygen per kilogram of body weight per minute (mL/kg/min)."
                   : "Body composition: fat mass, lean soft tissue, and bone mineral content."}
@@ -259,34 +288,52 @@ export function Assessment() {
           </div>
           <div>
             <span>02</span>
-            <h3>The sample report</h3>
+            <h3>Report features</h3>
             <p>
               {s.id === "blood-tests"
-                ? "Eight sample biomarkers with a searchable list and individual histories."
+                ? "Search by biomarker or category. Open each marker’s guide for definitions, interpretation context, and sources."
                 : s.id === "vo2-max"
-                  ? "Three sample measurements from an example treadmill assessment."
-                  : "Three sample scans with composition totals and derived body-fat percentages."}
+                  ? "VO₂ max values in mL/kg/min, with a chart and a table comparing three report dates."
+                  : "Fat mass, lean soft-tissue mass, bone mineral content, total measured mass, and body-fat percentage across three dates."}
             </p>
           </div>
           <div>
             <span>03</span>
-            <h3>Compare sample dates</h3>
+            <h3>Result trends</h3>
             <p>
-              Choose a date to see numerical changes. These examples do not identify a healthy target, interpret a result, or recommend a testing schedule.
+              Select a report date to compare values and changes from the
+              previous measurement. Jane’s fictional results are not clinical
+              targets or a recommended testing schedule.
             </p>
           </div>
         </div>
       </section>
       <section className="container assessment-context">
-        <h2>Before a number becomes a decision</h2>
+        <h2>Clinical interpretation and limitations</h2>
         <p>{s.limits}</p>
-        <p>Read the source: <a href={s.source.href}>{s.source.label}</a>.</p>
-        {s.id === "vo2-max" && <p>Definition: <a href="https://med.virginia.edu/research/core/exercise-physiology-core-laboratory/fitness-assessment-for-community-members/vo2-max-testing">University of Virginia — VO₂ max</a>.</p>}
-        {s.id === "dexa" && <p>For the distinctions between tissues and scan types, read our <Link to="/learn/numeri-narrant">DEXA scan report guide</Link>, with sources from professional organizations.</p>}
+        <p>
+          Read the source: <a href={s.source.href}>{s.source.label}</a>.
+        </p>
+        {s.id === "vo2-max" && (
+          <p>
+            Definition:{" "}
+            <a href="https://med.virginia.edu/research/core/exercise-physiology-core-laboratory/fitness-assessment-for-community-members/vo2-max-testing">
+              University of Virginia — VO₂ max
+            </a>
+            .
+          </p>
+        )}
+        {s.id === "dexa" && (
+          <p>
+            For the distinctions between tissues and scan types, read our{" "}
+            <Link to="/learn/numeri-narrant">DEXA scan report guide</Link>, with
+            sources from professional organizations.
+          </p>
+        )}
       </section>
       <section className="container related-topic">
-        <Eyebrow>Keep exploring</Eyebrow>
-        <h2>Read the explanation behind the result.</h2>
+        <Eyebrow>Related education</Eyebrow>
+        <h2>Read about the assessment.</h2>
         <Action secondary to={`/learn?topic=${encodeURIComponent(s.topic)}`}>
           Explore {s.topic.toLowerCase()} education
         </Action>
@@ -301,14 +348,18 @@ export function PrimaryCare() {
         <div>
           <Eyebrow>Membership</Eyebrow>
           <h1>
-            Support for the
-            <br />life you want to live<span className="ochre-dot">.</span>
+            Metabolic health.
+            <br />
+            Fitness. Recovery<span className="ochre-dot">.</span>
           </h1>
           <p>
-            Our approach to membership starts with you: your routines, your interests, and what you want to make room for. Everyday energy, fitness, recovery, and long-term health belong in the same conversation.
+            Our membership approach connects blood biomarkers, physical fitness,
+            and recovery with nutrition, exercise, and sleep. The focus is
+            understanding assessment data in the context of your health history
+            and habits.
           </p>
           <Action secondary to="/learn">
-            Start with education
+            Read health guides
           </Action>
         </div>
         <Photo
@@ -321,24 +372,32 @@ export function PrimaryCare() {
         <Eyebrow>Our approach</Eyebrow>
         <div>
           <h2>
-            Your priorities.
+            Assessments and
             <br />
-            A clearer way forward.
+            health habits.
           </h2>
           <p>
-            Finding a rhythm between work and workouts. Making time for sleep. Planning a trip or trying something new. Our membership philosophy starts with the life around your health goals: useful understanding, a view of the whole person, and room for priorities to change.
+            Our focus spans lipid and glucose measurements, aerobic fitness,
+            body composition, nutrition, and sleep. Start with a specific
+            question: understanding a lab report, choosing a training focus, or
+            reviewing recovery habits.
           </p>
           <div className="primary-details">
             <section>
-              <h3>A personal starting point</h3>
+              <h3>Biomarkers and test methods</h3>
               <p>
-                Your health questions sit alongside work, relationships, routines, and the things you enjoy. Those priorities guide what useful support looks like, whether you’re building a routine, taking on a challenge, or changing direction.
+                Learn the difference between a biomarker, a laboratory reference
+                range, and an individual treatment target. Assessment guides
+                explain test methods and limitations, with questions to discuss
+                with your healthcare professional.
               </p>
             </section>
             <section>
-              <h3>Understanding you can use</h3>
+              <h3>Nutrition, training, and sleep</h3>
               <p>
-                Read about movement, food, recovery, and health measurements. Bring useful questions to your own healthcare professional; you do not need a membership to use the journal.
+                Read about resistance training, aerobic activity, food choices,
+                sleep routines, and recovery. The journal is free to use, with
+                sources and related reading for each topic.
               </p>
             </section>
           </div>
@@ -347,14 +406,44 @@ export function PrimaryCare() {
           </Action>
         </div>
       </section>
-      <section className="container membership-faq" aria-labelledby="membership-questions">
+      <section
+        className="container membership-faq"
+        aria-labelledby="membership-questions"
+      >
         <Eyebrow>Membership questions</Eyebrow>
-        <h2 id="membership-questions">A few useful answers</h2>
+        <h2 id="membership-questions">Membership and site access</h2>
         <div className="faq-grid">
-          <section><h3>Who is {BRAND} for?</h3><p>People who want to understand their health and make room for movement, rest, and the things they enjoy. You do not need to be an athlete or have every habit figured out.</p></section>
-          <section><h3>Do I need a membership to read?</h3><p>No. All articles and sample reports are free to explore without an account. Saved articles stay in the browser where you save them.</p></section>
-          <section><h3>What can I learn about assessments?</h3><p>Our guides explain blood tests, VO₂ max, and a DEXA scan. Sample reports show how measurements and history fit together, while each guide explains what needs professional interpretation.</p></section>
-          <section><h3>Where should I begin?</h3><p>Choose a question that matters to you—building strength, making time for recovery, or understanding a measurement. The journal is a useful starting point, with related reading to help you explore further.</p></section>
+          <section>
+            <h3>Who is {BRAND} for?</h3>
+            <p>
+              Adults interested in blood biomarkers, fitness, nutrition, and
+              long-term health. The guides define technical terms; no medical or
+              training background is required.
+            </p>
+          </section>
+          <section>
+            <h3>Do I need a membership to read?</h3>
+            <p>
+              No. All articles and sample reports are free to explore without an
+              account. Saved articles stay in the browser where you save them.
+            </p>
+          </section>
+          <section>
+            <h3>What can I learn about assessments?</h3>
+            <p>
+              Blood-test guides cover lipids, glucose, inflammation, and
+              hemoglobin. VO₂ max covers aerobic capacity. The DEXA scan guide
+              covers fat mass, lean soft tissue, and bone mineral content.
+            </p>
+          </section>
+          <section>
+            <h3>Where should I begin?</h3>
+            <p>
+              Open an assessment guide to understand a test, or browse the
+              journal for nutrition, exercise, and sleep topics. Jane’s profile
+              shows how results can be compared across report dates.
+            </p>
+          </section>
         </div>
       </section>
     </>
@@ -374,10 +463,13 @@ export function HealthOverview() {
         <div>
           <Eyebrow>{MEMBER_PROFILE.age} years old · Member profile</Eyebrow>
           <h1>
-            {MEMBER_PROFILE.name}<span className="ochre-dot">.</span>
+            {MEMBER_PROFILE.name}
+            <span className="ochre-dot">.</span>
           </h1>
           <p>
-            Your assessments, together. Review your latest results and follow your health history over time.
+            Blood biomarkers, VO₂ max, and DEXA body composition. Select an
+            assessment to review individual measurements, report dates, and
+            result trends.
           </p>
         </div>
         <div className="profile-date">
@@ -406,11 +498,12 @@ export function HealthOverview() {
         ))}
       </div>
       <p className="sample-notice">
-        {MEMBER_PROFILE.name} is a fictional member. These illustrative results are not personal health records or clinical guidance.
+        {MEMBER_PROFILE.name} is a fictional member. These illustrative results
+        are not personal health records or clinical guidance.
       </p>
       <section className="health-history">
         <Eyebrow>Your history</Eyebrow>
-        <h2>A year in perspective.</h2>
+        <h2>Assessment timeline.</h2>
         <div>
           {[...dates].reverse().map((d, i) => (
             <div className="timeline-row" key={d}>

@@ -49,12 +49,12 @@ export function Learn({ saved, toggle }: ReadingProps) {
         <Eyebrow>Learn · The journal</Eyebrow>
         <div>
           <h1>
-            A useful place
+            Health and fitness,
             <br />
-            <span className="serif-italic">to begin.</span>
+            <span className="serif-italic">explained.</span>
           </h1>
           <p>
-            Practical guides to movement, food, recovery, and health measurements. Read for the questions you have today—and the things you want to do next.
+            Articles on exercise, nutrition, sleep, blood biomarkers, and body composition. Filter by topic or search for a specific test or health question.
           </p>
         </div>
         <span className="edition">
@@ -111,7 +111,7 @@ export function Learn({ saved, toggle }: ReadingProps) {
           <div>
             <Eyebrow>The collection</Eyebrow>
             <h2 id="archive-heading">
-              {filtered ? "Articles for your search" : "Find your next question."}
+              {filtered ? "Articles for your search" : "Browse health topics."}
             </h2>
           </div>
           <label className="search">

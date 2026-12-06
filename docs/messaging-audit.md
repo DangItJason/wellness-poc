@@ -77,3 +77,21 @@ The user found the experience too focused on a 65-year-old anticipating a medica
 | Education | Healthy aging begins with what matters to you | Long-term health begins with what matters to you |
 
 Six articles received revisions to their framing, examples, or evidence. The nutrition and balance articles now cite guidance applicable to adults generally instead of presenting older-adult recommendations to a younger audience. Age is not a public eligibility requirement. Jane Doe is 35. Existing unresolved operational facts and information-only membership destination remain unchanged. No new service or outcome claim was introduced.
+
+## Specificity audit: non-blog pages
+
+The site repeated lifestyle benefits without naming the health subjects or report functions. “What matters to you,” “a clearer way forward,” and “useful understanding” created length without helping readers identify the offer. The strongest material was already the concrete assessment and biomarker content. Bring that specificity into marketing and interface copy; keep the broader adult audience and established design.
+
+| Location | Before | After |
+|---|---|---|
+| Homepage | Keep doing what matters | Know your health data |
+| Introduction | A health and well-being platform…feel strong, stay active | Understand blood biomarkers, cardiorespiratory fitness, and body composition |
+| Membership | Support for the life you want to live | Metabolic health. Fitness. Recovery. |
+| Assessment content | What it measures. What it leaves open. | Measurement methods. Report details. |
+| Member history | A year in perspective | Assessment timeline |
+
+Updated homepage, company section, membership and FAQs, assessment hub and all three guides, report orientation, Jane’s overview, journal landing-page headings, shared footer/mobile menu, and metadata. Article content and template were explicitly preserved. Biomarker modal guides were already specific and were left intact.
+
+Evidence rechecked: ATS cardiopulmonary exercise testing (gas exchange, treadmill/cycle protocols, effort and health context); University of Virginia VO₂ max (definition and cardiorespiratory fitness); ISCD adult positions (body-composition reporting, positioning and comparability, DXA terminology); MedlinePlus interpreting lab results (reference ranges and clinical context). Existing source links remain on assessment pages. These sources do not substantiate any company-delivered clinical service. The earlier unresolved membership and service facts still apply.
+
+Verification: production build and both fixture checks passed. All 28 browser checks passed, including responsive layouts, navigation, metadata, article pages, and biomarker guide accessibility. Manually reviewed the revised homepage and membership layout on desktop and the homepage and DEXA guide on mobile. Hash comparison confirmed that article data, the article index, and the article-page template remained unchanged.

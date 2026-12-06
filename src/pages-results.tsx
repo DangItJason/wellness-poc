@@ -176,13 +176,13 @@ export function Results() {
         {isBlood
           ? "Review eight blood-test measurements, also called biomarkers. Select one to see its history, or open its info button for a plain-language guide."
           : isDexa
-            ? "Review the components of your DEXA scan and their change over time."
-            : "Review your aerobic-capacity measurement and its history."}
+            ? "Compare fat mass, lean soft-tissue mass, bone mineral content, and body-fat percentage across scan dates."
+            : "Compare VO₂ max values in mL/kg/min across assessment dates."}
       </p>
       {isDexa && (
         <section className="composition-panel" aria-label="Body composition">
           <div className="composition-heading">
-            <h2>Composition at a glance</h2>
+            <h2>Body-composition breakdown</h2>
             <span>{dateLabel(dates[index], true)}</span>
           </div>
           <div
@@ -376,14 +376,20 @@ export function Results() {
       </p>
       <section className="result-education">
         <div>
-          <Eyebrow>Understand the measurement</Eyebrow>
-          <h2>What does this result describe?</h2>
+          <Eyebrow>Related education</Eyebrow>
+          <h2>
+            {isBlood
+              ? "Blood biomarkers and lab results"
+              : isDexa
+                ? "DEXA scan methods and interpretation"
+                : "Aerobic fitness and exercise"}
+          </h2>
         </div>
         <Action
           secondary
           to={`/learn?topic=${encodeURIComponent(isBlood ? "Biomarkers" : isDexa ? "Biomarkers" : "Fitness")}`}
         >
-          Explore related education
+          Read related articles
         </Action>
       </section>
       <Link className="text-link" to={`/assessments/${type}`}>

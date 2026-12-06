@@ -6,19 +6,19 @@ Adopted for the website copy revision, December 6, 2026. Governs the POC's writi
 
 **Positioning:** A consumer health and well-being platform, written primarily with adults around 25–45 in mind and welcoming adults more broadly. Its role is to make health information understandable and useful for movement, recovery, everyday energy, and long-term health decisions. Public writing does not use age brackets as eligibility or assume athletic ability, parenthood, illness, or an impending loss of independence.
 
-**Core proposition:** Understand your options for an active life, everyday well-being, and long-term health. Today, free educational articles explain everyday habits and health measurements; fictional reports let visitors explore how results are displayed. The company does not currently deliver those outcomes or clinical services through this POC.
+**Core proposition:** Understand health measurements, assessment methods, and changes across report dates. Today, free educational articles explain everyday habits and health measurements; fictional reports let visitors explore how results are displayed. The company does not currently deliver those outcomes or clinical services through this POC.
 
-**Company introduction:** Brand is a health and well-being platform for people who want to feel strong, stay active, and make informed choices about their health.
+**Company introduction:** Brand helps you understand blood biomarkers, cardiorespiratory fitness, and body composition.
 
 **Mission:** Help people make informed health choices for the life they enjoy now and the things they want to do next, with support intended to evolve as priorities change.
 
 **Current promise:** Useful explanations, visible sources, clear limits, and a next step appropriate to the question. No promise of disease prevention, increased lifespan, improved energy, or continued independence as a company outcome.
 
-**Organizing perspective:** Begin with the life, explain the choice, put the measurement in context. Keep “Keep doing what matters” as the core idea. Lead with possibility and curiosity; do not frame ordinary adulthood as preparation for decline or a first medical event.
+**Organizing perspective:** Name the subject, explain the measurement, state the available action. The homepage now leads with “Know your health data.” Retain relevance to an active adult life without repeating lifestyle slogans. Do not frame ordinary adulthood as preparation for decline or a first medical event.
 
 ## Message hierarchy
 
-1. Health has an everyday purpose: work, workouts, rest, travel, friends, and trying something new. Energy and strength describe reader aspirations, not guaranteed company outcomes.
+1. Explain the concrete scope: blood biomarkers, cardiorespiratory fitness, body composition, and health education. Identify the measurement or topic before introducing a broader benefit.
 2. Start with useful education. Understand movement, food, recovery, and what assessments can and cannot establish. Sources are inspectable; no membership is needed to read.
 3. Explore sample reports and the membership approach. Public copy uses a finished-product voice; report labels identify illustrative data, and CTAs describe the available information destinations.
 
@@ -47,7 +47,7 @@ Education is curious and explanatory: one reader question, an answer, a useful e
 
 ## Terminology
 
-- **Health and well-being:** the main public category. Movement, recovery, food, and understanding measurements are concrete entry points. Longevity remains an education topic; healthy aging is a long-term perspective, not the homepage identity. Never promise to reverse aging.
+- **Health and well-being:** the broader company category. Public page copy should name blood biomarkers, cardiorespiratory fitness, body composition, nutrition, exercise, or sleep instead of relying on the category alone. Longevity remains an education topic; healthy aging is a long-term perspective, not the homepage identity. Never promise to reverse aging.
 - **Healthspan:** when needed, explain as years lived in good health. Do not imply a single score measures it or that the POC extends it.
 - **Audience:** adults, people, you. Avoid “the elderly,” “young at heart,” age-based deficits, or a mandatory athletic identity. 25–45 is the current editorial audience focus, not eligibility. This explicit user direction supersedes the earlier 55–65 brief.
 - **Functional wellness:** internal umbrella for strength, mobility, habits, and everyday capability. Prefer these concrete subjects in public copy; no unspecified program claim.
@@ -81,3 +81,15 @@ At the user’s request, the generic sample history is presented as Jane Doe’s
 ## Broader audience revision
 
 The user explicitly changed the editorial focus to adults approximately 25–45. Preserve the central idea and visual identity; replace preservation-of-independence framing with proactive interest in energy, movement, recovery, and a full everyday life. Keep the tone inclusive rather than youthful slang, performance pressure, or biohacking. Update homepage, membership, shared messaging, metadata, and age-specific educational examples together. Jane Doe is now 35; illustrative assessment values are unchanged and are not age-based reference targets. General-adult guidance replaces older-adult-specific recommendations in the revised nutrition and balance articles.
+
+## Specificity revision: non-blog copy
+
+The user requested more industry terminology and less fluff, explicitly excluding blog posts. For homepage, membership, assessment, dashboard, shared interface, and metadata copy:
+
+- Name the test, measurement, method, or action. Prefer “lipid profile,” “HbA1c,” “cardiorespiratory fitness,” “lean soft-tissue mass,” “laboratory reference range,” and “report dates” when they are the actual subject. Define an unfamiliar term where the reader needs it.
+- Delete general promises such as “a clearer way forward,” “useful understanding,” “what matters to you,” and “make room for” when they carry no new information.
+- Use headings to identify content: “Measurement methods,” “Clinical interpretation and limitations,” and “Assessment timeline.” A short brand headline may remain, but the next sentence must explain the offering.
+- Use “metabolic health” as the membership topic encompassing lipid and glucose questions, not as a claimed diagnosis, service bundle, or outcome. “Assessment literacy” means understanding what tests measure and their interpretation limits.
+- Do not substitute unsupported clinical terminology for vague copy. No invented diagnostics program, care team, personalized treatment, comprehensive panel, included testing, or performance outcome.
+- Membership wording describes its approach and links to existing education and reports. Pricing, clinical services, and enrollment remain unconfirmed internally.
+- This pass leaves article titles, excerpts, bodies, citations, related links, and the article template unchanged. The journal landing-page introduction and shared site chrome are in scope.

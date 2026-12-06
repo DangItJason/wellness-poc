@@ -138,27 +138,60 @@ export function difference(m: Metric, i: number) {
 }
 export const services = [
   {
-    id: "blood-tests", number: "01", name: "Blood tests", eyebrow: "Understand a blood-test report",
-    description: "Learn what a blood-test value can tell you, why the reference range matters, and which questions to bring to follow-up.",
-    detail: "A blood test helps answer a particular health question. Understand the names, units, and context on a report before exploring eight sample measurements.",
-    limits: "A result is one part of the picture. Your health history, symptoms, and the reason for testing matter. A value inside or outside a reference range cannot, on its own, confirm your overall health.",
-    source: { label: "MedlinePlus — Understanding lab results", href: "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/" },
-    image: "conversation", alt: "Two adults in conversation at a sunlit table", topic: "Biomarkers",
+    id: "blood-tests",
+    number: "01",
+    name: "Blood tests",
+    eyebrow: "Lipids · Glucose · Inflammation",
+    description:
+      "Cholesterol, triglycerides, HbA1c, fasting glucose, high-sensitivity CRP, and hemoglobin: eight biomarkers with individual guides and result histories.",
+    detail:
+      "Blood biomarkers are measurable characteristics in a blood sample. This report covers a lipid profile—cholesterol and triglycerides—alongside blood-glucose markers, high-sensitivity CRP, and hemoglobin.",
+    limits:
+      "A laboratory reference range is a comparison interval, not an individual treatment target. Interpretation also depends on symptoms, medical history, the reason for testing, and the laboratory’s method.",
+    source: {
+      label: "MedlinePlus — Understanding lab results",
+      href: "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
+    },
+    image: "conversation",
+    alt: "Two adults in conversation at a sunlit table",
+    topic: "Biomarkers",
   },
   {
-    id: "vo2-max", number: "02", name: "VO₂ max", eyebrow: "Understand aerobic capacity",
-    description: "Understand maximum oxygen use during intense exercise, then explore how an aerobic-capacity result is displayed.",
-    detail: "VO₂ max describes the greatest rate at which your body can use oxygen during intense exercise. It is one measure of aerobic capacity—not a complete assessment of your fitness or health.",
-    limits: "Exercise testing can measure oxygen use while you walk or cycle with monitoring equipment. Whether testing is suitable, how it is performed, and how results are interpreted require qualified assessment. The sample treadmill history illustrates how results are displayed; it is not a recommendation to test.",
-    source: { label: "American Thoracic Society — Exercise testing", href: "https://site.thoracic.org/advocacy-patients/patient-resources/cardiopulmonary-exercise-testing-cpet" },
-    image: "running", alt: "A runner climbing a flight of concrete stairs", topic: "Fitness",
+    id: "vo2-max",
+    number: "02",
+    name: "VO₂ max",
+    eyebrow: "Cardiorespiratory fitness",
+    description:
+      "Maximum oxygen use during intense exercise, reported in mL/kg/min. A measure of aerobic capacity, with results charted over time.",
+    detail:
+      "VO₂ max measures the highest rate of oxygen use during intense exercise. It describes cardiorespiratory fitness, or aerobic capacity, and is reported here in milliliters of oxygen per kilogram of body weight per minute.",
+    limits:
+      "Cardiopulmonary exercise testing measures breathing and gas exchange during treadmill or cycle exercise. Test protocol, effort, and health history inform interpretation. VO₂ max does not measure strength or provide a complete assessment of health.",
+    source: {
+      label: "American Thoracic Society — Exercise testing",
+      href: "https://site.thoracic.org/advocacy-patients/patient-resources/cardiopulmonary-exercise-testing-cpet",
+    },
+    image: "running",
+    alt: "A runner climbing a flight of concrete stairs",
+    topic: "Fitness",
   },
   {
-    id: "dexa", number: "03", name: "DEXA scan", eyebrow: "Understand body composition",
-    description: "Learn how a body-composition report separates fat, lean soft tissue, and bone mineral content—and why that is not the same as measuring strength.",
-    detail: "A DEXA scan uses X-rays to assess body tissues. This guide focuses on body composition: estimates of fat mass, lean soft tissue, and bone mineral content. Sources may call the same technology DXA.",
-    limits: "A body-composition report is different from a clinical assessment of bone density. Lean soft tissue is not pure muscle, and bone mineral content is not bone mineral density. A change in the sample report does not establish a health benefit or show that testing is appropriate for you.",
-    source: { label: "ISCD — Body-composition positions", href: "https://iscd.org/text-based-official-adult-positions/" },
-    image: "strength", alt: "A person lifting a barbell in a gym", topic: "Biomarkers",
+    id: "dexa",
+    number: "03",
+    name: "DEXA scan",
+    eyebrow: "Body composition",
+    description:
+      "Fat mass, lean soft-tissue mass, bone mineral content, and body-fat percentage, with scan results compared across dates.",
+    detail:
+      "A DEXA scan uses dual-energy X-ray absorptiometry, also called DXA. A body-composition report estimates fat mass, lean soft-tissue mass, and bone mineral content, with body fat expressed as a percentage of total measured mass.",
+    limits:
+      "Lean soft-tissue mass is not a direct measurement of skeletal muscle. Bone mineral content is different from bone mineral density, which is used in bone-health assessment. Scan positioning and measurement methods matter when comparing results.",
+    source: {
+      label: "ISCD — Body-composition positions",
+      href: "https://iscd.org/text-based-official-adult-positions/",
+    },
+    image: "strength",
+    alt: "A person lifting a barbell in a gym",
+    topic: "Biomarkers",
   },
 ];

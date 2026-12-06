@@ -212,7 +212,7 @@ test("membership always ends at information and has no enrollment controls", asy
     await expect(link).toHaveAttribute("href", "/primary-care");
   await links.first().click();
   await expect(page.locator("h1")).toHaveText(
-    "Support for thelife you want to live.",
+    "Metabolic health.Fitness. Recovery.",
   );
   await expect(page.locator("form,input,select,textarea")).toHaveCount(0);
 });
@@ -243,7 +243,7 @@ test("mobile menu: focus trap, escape, and membership navigation", async ({
   await toggle.click();
   await nav.getByRole("link", { name: "Become a Member", exact: true }).click();
   await expect(page.locator("h1")).toHaveText(
-    "Support for thelife you want to live.",
+    "Metabolic health.Fitness. Recovery.",
   );
   await expect(page.locator(".mobile-menu")).toHaveCount(0);
 });

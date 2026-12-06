@@ -55,7 +55,9 @@ export function Layout({ children }: { children: ReactNode }) {
   useEffect(() => {
     const meta = metadataForPath(location.pathname);
     document.title = `${meta.title} — ${BRAND}`;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", meta.description);
   }, [location.pathname]);
   const nav = (
     <>
@@ -100,7 +102,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 Become a Member <ArrowUpRight />
               </Link>
             </nav>
-            <p>Health for the life you live.</p>
+            <p>Biomarkers. Fitness. Body composition.</p>
           </div>
         )}
       </header>
@@ -112,8 +114,9 @@ export function Layout({ children }: { children: ReactNode }) {
             <span className="wordmark-dot">.</span>
           </Link>
           <p>
-            Practical education for movement,
-            <br />recovery, and everyday health.
+            Blood biomarkers, aerobic fitness,
+            <br />
+            and body composition, explained.
           </p>
           <nav aria-label="Footer navigation">
             <Link to="/learn">Learn</Link>
@@ -126,8 +129,8 @@ export function Layout({ children }: { children: ReactNode }) {
           <span>
             © {new Date().getFullYear()} {BRAND}
           </span>
-          <span>Health for the life you live.</span>
-          <span>Education for everyday life</span>
+          <span>Biomarkers. Fitness. Body composition.</span>
+          <span>Assessment guides & results</span>
         </div>
       </footer>
     </>
