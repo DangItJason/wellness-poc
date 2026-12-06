@@ -61,12 +61,13 @@ export function Layout({ children }: { children: ReactNode }) {
       "/my-health": "My Health",
       "/primary-care": "Primary care",
     };
-    const slug = location.pathname.split("/").at(-1);
-    const article = location.pathname.startsWith("/learn/")
+    const path = location.pathname.replace(/\/+$/, "") || "/";
+    const slug = path.split("/").at(-1);
+    const article = path.startsWith("/learn/")
       ? articles.find((a) => a.slug === slug)
       : undefined;
     const service = services.find((s) => s.id === slug);
-    document.title = `${article?.title || titles[location.pathname] || service?.name || "Page not found"} — ${BRAND}`;
+    document.title = `${article?.title || titles[path] || service?.name || "Page not found"} — ${BRAND}`;
   }, [location.pathname]);
   const nav = (
     <>

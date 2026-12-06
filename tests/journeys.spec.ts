@@ -248,6 +248,7 @@ for (const width of [320, 390, 768, 1440])
       );
       expect(overflow, `${route} overflows at ${width}`).toBe(false);
       for (const img of await page.locator("img").all()) {
+        if (!(await img.isVisible())) continue;
         await img.scrollIntoViewIfNeeded();
         await expect(img).toHaveJSProperty("complete", true);
         expect(

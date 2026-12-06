@@ -234,3 +234,23 @@ export const articles: Article[] = seeds.map(
     };
   },
 );
+
+// Prefer the same topic, then adjacent topics, for a coherent next read.
+const adjacentTopics: Record<string, string[]> = {
+  "Healthy living": ["Fitness", "Recovery", "Longevity"],
+  Biomarkers: ["Healthy living", "Longevity"],
+  Fitness: ["Recovery", "Healthy living"],
+  Recovery: ["Fitness", "Longevity"],
+  Longevity: ["Healthy living", "Recovery"],
+};
+for (const article of articles) {
+  const relevance = (candidate: Article) =>
+    (candidate.category === article.category ? 10 : 0) +
+    (adjacentTopics[article.category].includes(candidate.category) ? 3 : 0) +
+    (candidate.tags.some((tag) => article.tags.includes(tag)) ? 1 : 0);
+  article.related = articles
+    .filter((a) => a.id !== article.id)
+    .sort((a, b) => relevance(b) - relevance(a))
+    .slice(0, 3)
+    .map((a) => a.id);
+}

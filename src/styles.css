@@ -4105,3 +4105,34 @@ a {
     font-size: 12px;
   }
 }
+@media (min-width: 601px) and (max-width: 900px) {
+  .result-layout {
+    grid-template-columns: 1fr;
+  }
+  .metric-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metric-list button > span {
+    font-size: 14px;
+  }
+  .metric-list button > strong {
+    font-size: 17px;
+  }
+  .metric-search {
+    max-width: 360px;
+  }
+}
+@media (max-width: 600px) {
+  .history-chart .axis-label {
+    font-size: 24px;
+  }
+  .history-chart .point-label {
+    font-size: 28px;
+  }
+  .chart-date-buttons button {
+    font-size: 11px;
+    flex: 1;
+    min-width: 0;
+  }
+}

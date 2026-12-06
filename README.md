@@ -4,7 +4,7 @@ A responsive, public concept built around editorial education, assessments, and 
 
 ## Open
 
-Live: https://dangitjason.github.io/wellness-poc/
+Live: https://dangitjason.com/wellness-poc/
 
 ## Run locally
 
