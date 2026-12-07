@@ -1,4 +1,4 @@
-import { MEMBER_PROFILE } from "./config.ts";
+import { BRAND, MEMBER_PROFILE } from "./config.ts";
 import { articles } from "./data/articles.ts";
 import { services } from "./data/results.ts";
 
@@ -27,7 +27,7 @@ export function metadataForPath(pathname: string) {
     "/primary-care": {
       title: "Membership and the direct primary care directory approach",
       description:
-        "Understand Brand’s DPC-style directory approach, direct primary care memberships, practice fees, included services, and access to care.",
+        `Understand ${BRAND}’s DPC-style directory approach, direct primary care memberships, practice fees, included services, and access to care.`,
     },
   };
   if (pages[path]) return pages[path];

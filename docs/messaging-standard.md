@@ -1,6 +1,6 @@
 # Company messaging and editorial standard
 
-Adopted for the website copy revision, December 6, 2026. Governs the POC's writing, not the approval of a clinical business. The working name remains **Brand**. Current user instructions supersede earlier audience and placeholder-copy directions. The subsequent request to present the site as a production application supersedes the earlier requirement to label the public experience as a concept or in development.
+Adopted for the website copy revision, December 6, 2026. Governs the POC's writing, not the approval of a clinical business. The company name is **Panacea**, chosen by Jason on December 7, 2026. Current user instructions supersede earlier audience and placeholder-copy directions. The subsequent request to present the site as a production application supersedes the earlier requirement to label the public experience as a concept or in development.
 
 ## Company and proposition
 
@@ -8,7 +8,7 @@ Adopted for the website copy revision, December 6, 2026. Governs the POC's writi
 
 **Core proposition:** Understand health measurements, assessment methods, and changes across report dates. Today, free educational articles explain everyday habits and health measurements; fictional reports let visitors explore how results are displayed. The company does not currently deliver those outcomes or clinical services through this POC.
 
-**Company introduction:** Brand helps you understand blood biomarkers, cardiorespiratory fitness, and body composition.
+**Company introduction:** Panacea helps you understand blood biomarkers, cardiorespiratory fitness, and body composition.
 
 **Mission:** Help people make informed health choices for the life they enjoy now and the things they want to do next, with support intended to evolve as priorities change.
 
@@ -26,7 +26,7 @@ Adopted for the website copy revision, December 6, 2026. Governs the POC's writi
 
 | Pillar | Reader benefit | Current reason to believe | Boundary |
 |---|---|---|---|
-| Capability with a purpose | Make the subject relevant to ordinary life | Articles use concrete situations and questions | Benefits of activity are general evidence, not outcomes of Brand |
+| Capability with a purpose | Make the subject relevant to ordinary life | Articles use concrete situations and questions | Benefits of activity are general evidence, not outcomes of Panacea |
 | Understanding before measurement | Know which question a test can help answer | Three assessment explainers, related reading, explicitly fictional histories | No claim that everyone needs testing or that more tests improve care |
 | Guidance with room for real life | Consider choices without perfection or blame | Free articles acknowledge time, access, preferences, and adaptations | Editorial usefulness is not personalized clinical care |
 | Support as life changes | Understand the longer-term ambition | Documented concept of continuing support and proposed care relationship | Aspirational; staffing, services, access, follow-up, and fees unconfirmed |
@@ -55,20 +55,20 @@ Education is curious and explanatory: one reader question, an answer, a useful e
 - **Biomarker:** a measurable characteristic used to inform a health question; in this interface, a measurement from a blood sample. Define where first introduced.
 - **VO₂ max:** maximum oxygen use during intense exercise, a measure of aerobic capacity. Distinguish a measurement from an overall health verdict.
 - **DEXA scan:** dual-energy X-ray absorptiometry, also called DXA in sources. This POC illustrates body composition. Lean soft tissue is not pure muscle; bone mineral content is not bone mineral density. Preserve exact measurement units.
-- **Membership:** use “Membership” and the button “Become a Member”; retain the existing `/primary-care` URL. Present the membership philosophy confidently without claiming an operational clinician relationship or an enrollment flow. The user has approved a DPC-style directory direction. Define direct primary care and describe the directory approach; do not imply operational listings, a provider network, enrollment, included testing, or Brand-delivered care. Insurance, HSA/FSA, clinician-led, medically reviewed, personalized care, and availability claims still require appropriate evidence.
+- **Membership:** use “Membership” and the button “Become a Member”; retain the existing `/primary-care` URL. Present the membership philosophy confidently without claiming an operational clinician relationship or an enrollment flow. The user has approved a DPC-style directory direction. Define direct primary care and describe the directory approach; do not imply operational listings, a provider network, enrollment, included testing, or Panacea-delivered care. Insurance, HSA/FSA, clinician-led, medically reviewed, personalized care, and availability claims still require appropriate evidence.
 - **Sample results:** fictional information, not the visitor’s actual health records. My Health contains the explicitly fictional Jane Doe member profile. Navigation reads “My Health”; reports may address Jane directly, with a concise fictional-profile disclosure. Numerical changes are neutral, not good/bad judgments.
 
 ## Editorial and evidence rules
 
 Give every page a reader question and next action. Titles, decks, excerpts, headings, metadata, and related links must agree. Use sentence case, descriptive links, accurate image descriptions, readable paragraphs, visible focus, and natural wrapping. Keep decision-relevant limits in the main flow. Sources and clinical-review status must remain legible on mobile.
 
-For articles, research substantive health claims with current authoritative sources. Open sources; check exact scope, population, method, and limitations. Cite near the claim and provide an annotated source list. Distinguish recommendations, associations, causal evidence, and editorial suggestions. Evidence for an intervention does not establish evidence for Brand. Omit unnecessary statistics and universal targets. Never invent authors, reviewers, credentials, patients, quotes, testimonials, or results. Preserve “AI-drafted educational article” and “Not clinically reviewed” unless production actually changes. Source checking is not clinical review.
+For articles, research substantive health claims with current authoritative sources. Open sources; check exact scope, population, method, and limitations. Cite near the claim and provide an annotated source list. Distinguish recommendations, associations, causal evidence, and editorial suggestions. Evidence for an intervention does not establish evidence for Panacea. Omit unnecessary statistics and universal targets. Never invent authors, reviewers, credentials, patients, quotes, testimonials, or results. Preserve “AI-drafted educational article” and “Not clinically reviewed” unless production actually changes. Source checking is not clinical review.
 
 A useful article is worthwhile without becoming a member. End with a relevant question, practical reflection, related article, or assessment explainer; do not append a membership pitch to every topic. Maintain stable article IDs and routes so saved links continue to work. Reading time comes from actual text. Do not pad to a word-count target.
 
 ## Reusable instruction
 
-Write for Brand using this standard and the current scope record. Answer one real question, connect it to everyday life and the reader’s interests, define necessary terms, and explain the evidence and relevant limits. Use authoritative sources for substantive health claims, with nearby citations and an annotated source record. Keep company plans distinct from current actions. Give the reader a proportionate next step. Review the result for unsupported promises, repetition, stereotypes, invented authority, and CTA accuracy before implementation.
+Write for Panacea using this standard and the current scope record. Answer one real question, connect it to everyday life and the reader’s interests, define necessary terms, and explain the evidence and relevant limits. Use authoritative sources for substantive health claims, with nearby citations and an annotated source record. Keep company plans distinct from current actions. Give the reader a proportionate next step. Review the result for unsupported promises, repetition, stereotypes, invented authority, and CTA accuracy before implementation.
 
 ## Production voice revision
 
@@ -96,4 +96,4 @@ The user requested more industry terminology and less fluff, explicitly excludin
 
 ## DPC-style directory direction
 
-The user explicitly requested more membership detail and a DPC-style directory description. Public copy now explains that direction on the homepage and membership page. DPC means direct primary care: patients pay a practice a recurring fee for specified services. The membership page identifies comparison criteria—location, fees, terms, included services, and appointment/contact arrangements—and distinguishes a practice membership from health insurance. The AAFP definition is cited in-page. No provider listings, directory search, network, booking, Brand membership price, or clinical-service inclusions were supplied or implemented. Keep the existing information-page destination and do not infer any of those capabilities from the approved positioning. Articles remain unchanged.
+The user explicitly requested more membership detail and a DPC-style directory description. Public copy now explains that direction on the homepage and membership page. DPC means direct primary care: patients pay a practice a recurring fee for specified services. The membership page identifies comparison criteria—location, fees, terms, included services, and appointment/contact arrangements—and distinguishes a practice membership from health insurance. The AAFP definition is cited in-page. No provider listings, directory search, network, booking, Panacea membership price, or clinical-service inclusions were supplied or implemented. Keep the existing information-page destination and do not infer any of those capabilities from the approved positioning. Articles remain unchanged.

@@ -335,7 +335,7 @@ for (const { category, slug, title } of articles)
     await page.getByRole("link", { name: title, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/learn/${slug}$`));
     await expect(page.locator("h1")).toHaveText(title);
-    await expect(page).toHaveTitle(`${title} — Brand`);
+    await expect(page).toHaveTitle(`${title} — Panacea`);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
       articles.find((a) => a.slug === slug)!.excerpt!,
@@ -357,7 +357,7 @@ for (const { category, slug, title } of articles)
     await expect(page).toHaveURL(/#sources$/);
     await page.reload();
     await expect(page.locator("h1")).toHaveText(title);
-    await expect(page).toHaveTitle(`${title} — Brand`);
+    await expect(page).toHaveTitle(`${title} — Panacea`);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
       articles.find((a) => a.slug === slug)!.excerpt!,

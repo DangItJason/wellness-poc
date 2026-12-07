@@ -1,6 +1,6 @@
 {
   "checked": "2026-12-06",
-  "verification": "Opened published sources and checked relevant passages. OMA full text retrieved from https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10661987/fullTextXML. Source checking is not clinical review. No source demonstrates effectiveness of Brand services.",
+  "verification": "Opened published sources and checked relevant passages. OMA full text retrieved from https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10661987/fullTextXML. Source checking is not clinical review. No source demonstrates effectiveness of Panacea services.",
   "sources": [
     {
       "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
@@ -72,13 +72,13 @@
       "url": "https://site.thoracic.org/advocacy-patients/patient-resources/cardiopulmonary-exercise-testing-cpet",
       "label": "American Thoracic Society — CPET",
       "type": "Professional society patient information",
-      "supportsAndLimits": "CPET gas-exchange measurement, treadmill/cycle exercise, protocol and effort, and health context. General assessment education, not a Brand service or a recommendation to test."
+      "supportsAndLimits": "CPET gas-exchange measurement, treadmill/cycle exercise, protocol and effort, and health context. General assessment education, not a Panacea service or a recommendation to test."
     },
     {
       "url": "https://med.virginia.edu/research/core/exercise-physiology-core-laboratory/fitness-assessment-for-community-members/vo2-max-testing",
       "label": "University of Virginia — VO₂ max definition",
       "type": "University exercise physiology laboratory",
-      "supportsAndLimits": "Definition of maximal oxygen consumption only; no UVA service features attributed to Brand."
+      "supportsAndLimits": "Definition of maximal oxygen consumption only; no UVA service features attributed to Panacea."
     },
     {
       "url": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-adults",
@@ -96,55 +96,55 @@
       "url": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
       "label": "MedlinePlus — Cholesterol levels",
       "type": "Government patient education",
-      "supportsAndLimits": "total biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+      "supportsAndLimits": "total biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Panacea services."
     },
     {
       "url": "https://medlineplus.gov/ldlthebadcholesterol.html",
       "label": "MedlinePlus — LDL cholesterol",
       "type": "Government patient education",
-      "supportsAndLimits": "ldl biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+      "supportsAndLimits": "ldl biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Panacea services."
     },
     {
       "url": "https://medlineplus.gov/hdlthegoodcholesterol.html",
       "label": "MedlinePlus — HDL cholesterol",
       "type": "Government patient education",
-      "supportsAndLimits": "hdl biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+      "supportsAndLimits": "hdl biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Panacea services."
     },
     {
       "url": "https://medlineplus.gov/lab-tests/triglycerides-test/",
       "label": "MedlinePlus — Triglycerides test",
       "type": "Government patient education",
-      "supportsAndLimits": "triglycerides biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+      "supportsAndLimits": "triglycerides biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Panacea services."
     },
     {
       "url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test",
       "label": "NIDDK — The A1C test and diabetes",
       "type": "Government patient education",
-      "supportsAndLimits": "hba1c biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+      "supportsAndLimits": "hba1c biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Panacea services."
     },
     {
       "url": "https://medlineplus.gov/lab-tests/blood-glucose-test/",
       "label": "MedlinePlus — Blood glucose test",
       "type": "Government patient education",
-      "supportsAndLimits": "glucose biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+      "supportsAndLimits": "glucose biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Panacea services."
     },
     {
       "url": "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/",
       "label": "MedlinePlus — CRP and high-sensitivity CRP",
       "type": "Government patient education",
-      "supportsAndLimits": "crp biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+      "supportsAndLimits": "crp biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Panacea services."
     },
     {
       "url": "https://medlineplus.gov/lab-tests/hemoglobin-test/",
       "label": "MedlinePlus — Hemoglobin test",
       "type": "Government patient education",
-      "supportsAndLimits": "hemoglobin biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+      "supportsAndLimits": "hemoglobin biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Panacea services."
     },
     {
       "url": "https://www.aafp.org/practice-operations/practice-and-payment-models/direct-primary-care",
       "label": "AAFP — Direct primary care: What to know",
       "type": "Professional association model overview",
-      "supportsAndLimits": "Defines recurring-fee direct primary care and notes services outside the retainer. Supports general model education, not Brand service availability, provider participation, membership inclusions, or pricing."
+      "supportsAndLimits": "Defines recurring-fee direct primary care and notes services outside the retainer. Supports general model education, not Panacea service availability, provider participation, membership inclusions, or pricing."
     }
   ]
 }

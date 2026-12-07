@@ -1,6 +1,6 @@
-# Healthy-living concept
+# Panacea
 
-A responsive, public concept built around editorial education, assessments, and contextual sample results. The working wordmark is **Brand**, as specified; no permanent product name has been invented.
+A responsive, public concept built around editorial education, assessments, and contextual sample results. The company name is **Panacea**, chosen by Jason on December 7, 2026.
 
 ## Open
 
