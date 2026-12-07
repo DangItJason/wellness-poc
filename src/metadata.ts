@@ -25,9 +25,9 @@ export function metadataForPath(pathname: string) {
       description: `Explore ${MEMBER_PROFILE.name}’s member profile, assessment results, and health history. Jane is a fictional member with illustrative results.`,
     },
     "/primary-care": {
-      title: "Membership: metabolic health, fitness, and recovery",
+      title: "Membership and the direct primary care directory approach",
       description:
-        "Explore the Brand membership approach: blood biomarkers, aerobic fitness, body composition, nutrition, training, and recovery.",
+        "Understand Brand’s DPC-style directory approach, direct primary care memberships, practice fees, included services, and access to care.",
     },
   };
   if (pages[path]) return pages[path];

@@ -139,6 +139,12 @@
       "label": "MedlinePlus — Hemoglobin test",
       "type": "Government patient education",
       "supportsAndLimits": "hemoglobin biomarker guide: definition, interpretation context, and factors affecting results. Not individual targets, clinical interpretation, treatment advice, or evidence for Brand services."
+    },
+    {
+      "url": "https://www.aafp.org/practice-operations/practice-and-payment-models/direct-primary-care",
+      "label": "AAFP — Direct primary care: What to know",
+      "type": "Professional association model overview",
+      "supportsAndLimits": "Defines recurring-fee direct primary care and notes services outside the retainer. Supports general model education, not Brand service availability, provider participation, membership inclusions, or pricing."
     }
   ]
 }

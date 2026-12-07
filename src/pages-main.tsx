@@ -172,9 +172,9 @@ export function Home({ saved, toggle }: ReadingProps) {
             Fitness. Recovery.
           </h2>
           <p>
-            Our membership approach connects assessment literacy with nutrition,
-            exercise, and sleep. Read about its focus on blood biomarkers,
-            physical fitness, and recovery.
+            Our membership approach centers on a direct primary care (DPC)-style
+            directory. Understand how practice memberships work and what to
+            compare: fees, included services, and access to care.
           </p>
           <Action secondary to="/primary-care">
             Become a Member
@@ -346,17 +346,17 @@ export function PrimaryCare() {
     <>
       <section className="container service-hero primary-hero">
         <div>
-          <Eyebrow>Membership</Eyebrow>
+          <Eyebrow>Membership · DPC-style directory</Eyebrow>
           <h1>
             Metabolic health.
             <br />
             Fitness. Recovery<span className="ochre-dot">.</span>
           </h1>
           <p>
-            Our membership approach connects blood biomarkers, physical fitness,
-            and recovery with nutrition, exercise, and sleep. The focus is
-            understanding assessment data in the context of your health history
-            and habits.
+            Our membership approach centers on a direct primary care (DPC)-style
+            directory: understanding independent practices and their membership
+            models. Start with how care is delivered, what a practice includes,
+            and how its fees work.
           </p>
           <Action secondary to="/learn">
             Read health guides
@@ -372,35 +372,45 @@ export function PrimaryCare() {
         <Eyebrow>Our approach</Eyebrow>
         <div>
           <h2>
-            Assessments and
+            A directory approach
             <br />
-            health habits.
+            to primary care.
           </h2>
           <p>
-            Our focus spans lipid and glucose measurements, aerobic fitness,
-            body composition, nutrition, and sleep. Start with a specific
-            question: understanding a lab report, choosing a training focus, or
-            reviewing recovery habits.
+            DPC is a primary care model in which patients pay a practice a
+            recurring fee for a defined set of services. Our directory approach
+            focuses on the details that help you evaluate a practice: location,
+            services, membership terms, and ways to contact the care team.
           </p>
           <div className="primary-details">
             <section>
-              <h3>Biomarkers and test methods</h3>
+              <h3>Understand the membership</h3>
               <p>
-                Learn the difference between a biomarker, a laboratory reference
-                range, and an individual treatment target. Assessment guides
-                explain test methods and limitations, with questions to discuss
-                with your healthcare professional.
+                Ask about recurring fees, enrollment charges, cancellation
+                terms, and which visits or services are included. Confirm
+                whether lab work, imaging, or other assessments carry separate
+                costs.
               </p>
             </section>
             <section>
-              <h3>Nutrition, training, and sleep</h3>
+              <h3>Compare access and services</h3>
               <p>
-                Read about resistance training, aerobic activity, food choices,
-                sleep routines, and recovery. The journal is free to use, with
-                sources and related reading for each topic.
+                Ask how appointments, virtual visits, messaging, and after-hours
+                questions are handled. Discuss your priorities—routine primary
+                care, preventive care, or follow-up on results—with the practice
+                directly.
               </p>
             </section>
           </div>
+          <p>
+            <a
+              href="https://www.aafp.org/practice-operations/practice-and-payment-models/direct-primary-care"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Read the AAFP overview of direct primary care
+            </a>
+          </p>
           <Action secondary to="/assessments">
             Read assessment guides
           </Action>
@@ -411,8 +421,26 @@ export function PrimaryCare() {
         aria-labelledby="membership-questions"
       >
         <Eyebrow>Membership questions</Eyebrow>
-        <h2 id="membership-questions">Membership and site access</h2>
+        <h2 id="membership-questions">DPC and membership questions</h2>
         <div className="faq-grid">
+          <section>
+            <h3>Is a DPC membership health insurance?</h3>
+            <p>
+              No. A DPC membership is an agreement for specified primary care
+              services. Hospital care, specialist care, and other services may
+              fall outside that agreement. Review what is included with the
+              practice and consider your insurance needs separately.
+            </p>
+          </section>
+          <section>
+            <h3>Are assessments included in a practice membership?</h3>
+            <p>
+              Inclusions vary by practice. Do not assume that blood tests, VO₂
+              max testing, or a DEXA scan are included. Our assessment guides
+              explain these tests; each practice confirms its own services,
+              pricing, and clinical recommendations.
+            </p>
+          </section>
           <section>
             <h3>Who is {BRAND} for?</h3>
             <p>
