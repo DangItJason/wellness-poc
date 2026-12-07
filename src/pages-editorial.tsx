@@ -49,18 +49,20 @@ export function Learn({ saved, toggle }: ReadingProps) {
         <Eyebrow>Learn · The journal</Eyebrow>
         <div>
           <h1>
-            Health and fitness,
+            Understand more.
             <br />
-            <span className="serif-italic">explained.</span>
+            <span className="serif-italic">Live your way.</span>
           </h1>
           <p>
-            Articles on exercise, nutrition, sleep, blood biomarkers, and body composition. Filter by topic or search for a specific test or health question.
+            Clear explanations for everyday health questions.
+            <br className="desktop-only" /> Movement, recovery, measurements,
+            and life over time.
           </p>
         </div>
         <span className="edition">
-          Free education
+          A considered collection
           <br />
-          Sources included
+          No. 01 / 2026
         </span>
       </section>
       {!filtered && (
@@ -111,7 +113,7 @@ export function Learn({ saved, toggle }: ReadingProps) {
           <div>
             <Eyebrow>The collection</Eyebrow>
             <h2 id="archive-heading">
-              {filtered ? "Articles for your search" : "Browse health topics."}
+              {filtered ? "Your discoveries" : "A little more to explore."}
             </h2>
           </div>
           <label className="search">
@@ -189,7 +191,7 @@ export function Learn({ saved, toggle }: ReadingProps) {
             </h3>
             <p>
               {onlySaved && !saved.length
-                ? "Save an article to return to it in this browser. No account is needed."
+                ? "Save a story to come back to it later."
                 : "Try another search or explore a different topic."}
             </p>
             <button
@@ -428,7 +430,7 @@ export function ArticlePage({ saved, toggle }: ReadingProps) {
             {article.assessmentInvitation && (
               <div className="article-end">
                 <Eyebrow>From learning to understanding</Eyebrow>
-                <h3>Explore the assessment guides.</h3>
+                <h3>A closer look at your health.</h3>
                 <Action secondary to="/assessments">
                   Explore assessments
                 </Action>
@@ -439,11 +441,11 @@ export function ArticlePage({ saved, toggle }: ReadingProps) {
         <section className="related">
           <div className="section-heading">
             <div>
-              <Eyebrow>Related reading</Eyebrow>
-              <h2>Continue with a related question.</h2>
+              <Eyebrow>Keep your curiosity</Eyebrow>
+              <h2>A little further.</h2>
             </div>
             <Action secondary to="/learn">
-              All articles
+              All stories
             </Action>
           </div>
           <div className="article-grid">
@@ -467,7 +469,7 @@ export function NotFound() {
         <br />
         way back.
       </h1>
-      <p>This link does not lead to a page. Browse the journal or return to the homepage.</p>
+      <p>This page isn’t here. There’s still plenty to explore.</p>
       <Action to="/learn">Explore education</Action>
       <Action secondary to="/">
         Back home

@@ -10,24 +10,25 @@ export function Home({ saved, toggle }: ReadingProps) {
     <>
       <section className="home-hero container">
         <div className="home-hero-copy">
-          <Eyebrow>Biomarkers · Fitness · Body composition</Eyebrow>
+          <Eyebrow>For a life well lived</Eyebrow>
           <h1>
-            Know your
+            More life.
             <br />
-            <span className="serif-italic">health data.</span>
+            More <span className="serif-italic">you.</span>
           </h1>
           <p>
-            {BRAND} helps you understand blood biomarkers, cardiorespiratory
-            fitness, and body composition.
+            Understand your health.
+            <br />
+            Make room for what matters.
           </p>
           <p className="hero-description">
-            Learn what cholesterol and glucose tests measure, how VO₂ max
-            describes aerobic capacity, and what a DEXA scan reports.
+            A considered approach to healthy living, bringing education,
+            assessments, and the idea of continuing care together.
           </p>
-          <Action to="/learn">Read health guides</Action>
+          <Action to="/learn">Explore education</Action>
           <div className="hero-footnote">
             <span className="small-cross">✳</span>
-            <span>Free to read. No membership needed.</span>
+            <span>Curiosity is a good place to start.</span>
           </div>
         </div>
         <div className="hero-photo">
@@ -38,37 +39,31 @@ export function Home({ saved, toggle }: ReadingProps) {
           />
           <div className="hero-image-caption">
             <span>
-              Physical activity
-              <br />
-              in everyday life.
+              Everyday capability.
+              <br />A lifetime of possibility.
             </span>
-            <span>Movement & fitness</span>
+            <span>01 — A new perspective</span>
           </div>
         </div>
       </section>
       <div className="principle-strip container">
-        <span>Blood biomarkers.</span>
-        <span>VO₂ max.</span>
-        <span>DEXA scan.</span>
+        <span>Learn with curiosity.</span>
+        <span>Measure with context.</span>
+        <span>Live with intention.</span>
       </div>
       <section className="container home-journal">
         <div className="section-heading">
           <div>
             <Eyebrow>The journal</Eyebrow>
             <h2>
-              Exercise, nutrition,
-              <br />
-              and recovery.
+              A little knowledge.
+              <br />A new perspective.
             </h2>
           </div>
           <Action secondary to="/learn">
-            Browse articles
+            Explore the journal
           </Action>
         </div>
-        <p className="section-introduction">
-          Articles on strength training, sleep, nutrition, and laboratory
-          results, with sources linked throughout.
-        </p>
         <div className="home-stories">
           {articles.slice(0, 3).map((a) => (
             <Story key={a.id} article={a} saved={saved} toggle={toggle} />
@@ -79,17 +74,16 @@ export function Home({ saved, toggle }: ReadingProps) {
         <div className="container">
           <div className="section-heading">
             <div>
-              <Eyebrow>Assessment guides</Eyebrow>
+              <Eyebrow>Know a little more</Eyebrow>
               <h2>
-                Three assessments.
+                Your health,
                 <br />
-                <span className="serif-italic">Different measures.</span>
+                <span className="serif-italic">in more detail.</span>
               </h2>
             </div>
             <p>
-              Compare the methods and limitations of blood tests, VO₂ max
-              testing, and a DEXA scan. Each guide explains the measurements and
-              links to an example report.
+              Start with a clearer picture. Explore three assessments and the
+              information behind each one.
             </p>
           </div>
           <ServiceRows />
@@ -97,25 +91,24 @@ export function Home({ saved, toggle }: ReadingProps) {
       </section>
       <section className="container sample-intro">
         <div>
-          <Eyebrow>Meet {MEMBER_PROFILE.name}</Eyebrow>
+          <Eyebrow>My Health · Sample results</Eyebrow>
           <h2>
-            Results
+            See the details.
             <br />
-            over time.
+            Follow the bigger picture.
           </h2>
           <p>
-            Review Jane’s blood biomarkers, VO₂ max, and DEXA scan results
-            across three dates. Compare measurements, units, and changes from
-            the previous result.
+            Measurements become easier to explore when they’re together. Take a
+            look at a fictional health history, one result at a time.
           </p>
-          <Action to="/my-health">View Jane’s profile</Action>
+          <Action to="/my-health">View sample results</Action>
         </div>
         <div className="sample-preview">
           <div className="preview-heading">
             <span>
-              <Activity size={18} /> {MEMBER_PROFILE.name}’s health history
+              <Activity size={18} /> Your health, at a glance
             </span>
-            <span>Member profile</span>
+            <span>Sample</span>
           </div>
           <div className="preview-metric">
             <span>VO₂ max</span>
@@ -124,7 +117,7 @@ export function Home({ saved, toggle }: ReadingProps) {
             </p>
             <Sparkline
               values={vo2.values}
-              label={`${MEMBER_PROFILE.name} — ${vo2.name} history: ${vo2.values.join(", ")} ${vo2.unit}`}
+              label={`${vo2.name} sample history: ${vo2.values.join(", ")} ${vo2.unit}`}
             />
             <div className="preview-dates">
               <span>Dec 2025</span>
@@ -133,30 +126,9 @@ export function Home({ saved, toggle }: ReadingProps) {
             </div>
           </div>
           <div className="preview-footer">
-            <span>Sample values, not health targets.</span>
+            <span>One history. A clearer view.</span>
             <MoveUpRight size={18} />
           </div>
-        </div>
-      </section>
-      <section
-        className="container company-story"
-        aria-labelledby="company-heading"
-      >
-        <Eyebrow>The {BRAND} approach</Eyebrow>
-        <h2 id="company-heading">Methods. Trends. Limitations.</h2>
-        <div className="company-columns">
-          <p>
-            An HbA1c result, a VO₂ max value, and a body-fat percentage measure
-            different things. Our guides define each measurement, explain the
-            test method, and identify where professional interpretation is
-            needed.
-          </p>
-          <p>
-            Blood biomarker guides link directly to NIH resources. Reports
-            display measurement units, dates, and numerical changes; the
-            accompanying guides explain why a change does not automatically
-            establish a health outcome.
-          </p>
         </div>
       </section>
       <section className="care-band container">
@@ -165,16 +137,16 @@ export function Home({ saved, toggle }: ReadingProps) {
           alt="Two adults talking at a table in a bright room"
         />
         <div>
-          <Eyebrow>Membership</Eyebrow>
+          <Eyebrow>A continuing relationship</Eyebrow>
           <h2>
-            Metabolic health.
+            Health is personal.
             <br />
-            Fitness. Recovery.
+            Care should feel that way.
           </h2>
           <p>
-            Our membership approach centers on a direct primary care (DPC)-style
-            directory. Understand how practice memberships work and what to
-            compare: fees, included services, and access to care.
+            Discover our proposed approach to primary care: a continuing
+            relationship that has room for your life and your health
+            information.
           </p>
           <Action secondary to="/primary-care">
             Become a Member
@@ -206,14 +178,12 @@ export function Assessments() {
       <section className="page-intro">
         <Eyebrow>Assessments</Eyebrow>
         <h1>
-          Blood, fitness,
-          <br />
-          <span className="serif-italic">and body composition.</span>
+          A closer look.
+          <br />A clearer <span className="serif-italic">picture.</span>
         </h1>
         <p>
-          Read guides to blood biomarkers, cardiorespiratory fitness—the body’s
-          capacity for aerobic exercise—and DEXA body-composition measurements.
-          Explore test methods, units, and report history.
+          Explore three ways to understand your measurements, with sample
+          reports that make the details easy to see.
         </p>
       </section>
       <div className="assessment-cards">
@@ -230,7 +200,7 @@ export function Assessments() {
               <p>{s.description}</p>
               <div className="assessment-actions">
                 <Action secondary to={`/assessments/${s.id}`}>
-                  Read assessment guide
+                  Explore assessment
                 </Action>
                 <Link to={`/my-health/${s.id}`}>View Jane’s results</Link>
               </div>
@@ -260,7 +230,7 @@ export function Assessment() {
           <p>{s.detail}</p>
           <Action to={`/my-health/${s.id}`}>View Jane’s results</Action>
           <span className="service-note">
-            Explore an illustrative report. No account needed.
+            Explore a fictional example. No account needed.
           </span>
         </div>
         <Photo name={s.image} alt={s.alt} eager />
@@ -269,41 +239,40 @@ export function Assessment() {
         <div>
           <Eyebrow>The assessment</Eyebrow>
           <h2>
-            Measurement methods.
+            A view with
             <br />
-            Report details.
+            more context.
           </h2>
         </div>
         <div className="service-facts">
           <div>
             <span>01</span>
-            <h3>Measurements</h3>
+            <h3>The focus</h3>
             <p>
               {s.id === "blood-tests"
-                ? "Eight blood biomarkers: total, LDL, and HDL cholesterol; triglycerides; HbA1c; fasting glucose; high-sensitivity CRP; and hemoglobin."
+                ? "Individual biomarkers, each shown with its measurement unit."
                 : s.id === "vo2-max"
-                  ? "Maximum oxygen use during intense exercise, expressed here as milliliters of oxygen per kilogram of body weight per minute (mL/kg/min)."
+                  ? "Aerobic capacity, shown in mL/kg/min."
                   : "Body composition: fat mass, lean soft tissue, and bone mineral content."}
             </p>
           </div>
           <div>
             <span>02</span>
-            <h3>Report features</h3>
+            <h3>The sample report</h3>
             <p>
               {s.id === "blood-tests"
-                ? "Search by biomarker or category. Open each marker’s guide for definitions, interpretation context, and sources."
+                ? "Eight fictional biomarkers with a searchable list and individual histories."
                 : s.id === "vo2-max"
-                  ? "VO₂ max values in mL/kg/min, with a chart and a table comparing three report dates."
-                  : "Fat mass, lean soft-tissue mass, bone mineral content, total measured mass, and body-fat percentage across three dates."}
+                  ? "Three fictional measurements from an example treadmill assessment."
+                  : "Three fictional scans with composition totals and derived body-fat percentages."}
             </p>
           </div>
           <div>
             <span>03</span>
-            <h3>Result trends</h3>
+            <h3>A view over time</h3>
             <p>
-              Select a report date to compare values and changes from the
-              previous measurement. Jane’s fictional results are not clinical
-              targets or a recommended testing schedule.
+              Choose a sample date. Explore each result and its numerical change
+              from the previous sample.
             </p>
           </div>
         </div>
@@ -332,8 +301,8 @@ export function Assessment() {
         )}
       </section>
       <section className="container related-topic">
-        <Eyebrow>Related education</Eyebrow>
-        <h2>Read about the assessment.</h2>
+        <Eyebrow>Keep exploring</Eyebrow>
+        <h2>A little more understanding.</h2>
         <Action secondary to={`/learn?topic=${encodeURIComponent(s.topic)}`}>
           Explore {s.topic.toLowerCase()} education
         </Action>
@@ -346,20 +315,16 @@ export function PrimaryCare() {
     <>
       <section className="container service-hero primary-hero">
         <div>
-          <Eyebrow>Membership · DPC-style directory</Eyebrow>
+          <Eyebrow>Room for a relationship</Eyebrow>
           <h1>
-            Metabolic health.
-            <br />
-            Fitness. Recovery<span className="ochre-dot">.</span>
+            Primary care<span className="ochre-dot">.</span>
           </h1>
           <p>
-            Our membership approach centers on a direct primary care (DPC)-style
-            directory: understanding independent practices and their membership
-            models. Start with how care is delivered, what a practice includes,
-            and how its fees work.
+            A proposed approach to ongoing primary care, built around a
+            continuing relationship and a fuller understanding of your health.
           </p>
           <Action secondary to="/learn">
-            Read health guides
+            Start with education
           </Action>
         </div>
         <Photo

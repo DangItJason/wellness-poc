@@ -99,3 +99,8 @@ Verification: production build and both fixture checks passed. All 28 browser ch
 ## Membership directory clarification
 
 The previous membership copy named health topics but did not explain a membership model. The user approved a DPC-style directory direction. Added a homepage introduction, membership explanation, practice-comparison criteria, and FAQs on insurance and assessment inclusions. Source: AAFP, “Direct primary care: What to know,” checked December 6, 2026. The page remains informational. Practice listings, directory-search behavior, provider participation, enrollment, pricing, and included clinical services are not established by this copy decision. No blog content changed.
+
+
+## Copy restoration — December 7, 2026
+
+At Jason’s request, restored the marketing language from `7b1eae9`, including the homepage headline “More life. More you.”, its supporting copy and sections, the journal introduction, assessment introductions and descriptions, the primary-care introduction, and shared brand language. Retained Panacea, completed article content and captions, Jane Doe’s profile, all eight biomarker guides, sourced assessment context, the later DPC directory details and FAQ, and report interactions. Updated route metadata and existing navigation expectations to match.

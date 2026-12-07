@@ -1,5 +1,11 @@
 # Company messaging and editorial standard
 
+## Current copy direction — December 7, 2026
+
+Jason requested the copy from the version whose homepage led with **“More life. More you.”** The marketing copy from commit `7b1eae9` is the current reference, superseding the later homepage and assessment messaging below. Preserve Panacea as the company name, completed educational articles, sourced biomarker guides, Jane Doe’s profile, and the DPC directory information. The earlier voice is calm, personal, and curious: “Understand your health. Make room for what matters.” Technical definitions, source attribution, units, and result functionality remain intact.
+
+The sections below retain the prior editorial and factual guidance; their later marketing headlines are historical where they conflict with this restoration.
+
 Adopted for the website copy revision, December 6, 2026. Governs the POC's writing, not the approval of a clinical business. The company name is **Panacea**, chosen by Jason on December 7, 2026. Current user instructions supersede earlier audience and placeholder-copy directions. The subsequent request to present the site as a production application supersedes the earlier requirement to label the public experience as a concept or in development.
 
 ## Company and proposition

@@ -102,7 +102,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 Become a Member <ArrowUpRight />
               </Link>
             </nav>
-            <p>Biomarkers. Fitness. Body composition.</p>
+            <p>For a life well lived.</p>
           </div>
         )}
       </header>
@@ -114,9 +114,8 @@ export function Layout({ children }: { children: ReactNode }) {
             <span className="wordmark-dot">.</span>
           </Link>
           <p>
-            Blood biomarkers, aerobic fitness,
-            <br />
-            and body composition, explained.
+            A little more understanding.
+            <br />A life full of possibility.
           </p>
           <nav aria-label="Footer navigation">
             <Link to="/learn">Learn</Link>
@@ -129,8 +128,8 @@ export function Layout({ children }: { children: ReactNode }) {
           <span>
             © {new Date().getFullYear()} {BRAND}
           </span>
-          <span>Biomarkers. Fitness. Body composition.</span>
-          <span>Assessment guides & results</span>
+          <span>Healthy living, thoughtfully considered.</span>
+          <span>For a life well lived.</span>
         </div>
       </footer>
     </>

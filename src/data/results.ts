@@ -141,11 +141,11 @@ export const services = [
     id: "blood-tests",
     number: "01",
     name: "Blood tests",
-    eyebrow: "Lipids · Glucose · Inflammation",
+    eyebrow: "A closer look within",
     description:
-      "Cholesterol, triglycerides, HbA1c, fasting glucose, high-sensitivity CRP, and hemoglobin: eight biomarkers with individual guides and result histories.",
+      "Explore individual biomarkers, with measurements and history brought together in one clear view.",
     detail:
-      "Blood biomarkers are measurable characteristics in a blood sample. This report covers a lipid profile—cholesterol and triglycerides—alongside blood-glucose markers, high-sensitivity CRP, and hemoglobin.",
+      "An individual view of each measurement. The sample report brings eight biomarkers together, with dates, units, and a simple history to explore.",
     limits:
       "A laboratory reference range is a comparison interval, not an individual treatment target. Interpretation also depends on symptoms, medical history, the reason for testing, and the laboratory’s method.",
     source: {
@@ -160,11 +160,11 @@ export const services = [
     id: "vo2-max",
     number: "02",
     name: "VO₂ max",
-    eyebrow: "Cardiorespiratory fitness",
+    eyebrow: "Your capacity for movement",
     description:
-      "Maximum oxygen use during intense exercise, reported in mL/kg/min. A measure of aerobic capacity, with results charted over time.",
+      "Get to know a measure of aerobic capacity and explore how results can change over time.",
     detail:
-      "VO₂ max measures the highest rate of oxygen use during intense exercise. It describes cardiorespiratory fitness, or aerobic capacity, and is reported here in milliliters of oxygen per kilogram of body weight per minute.",
+      "A view of aerobic capacity, measured in mL/kg/min. Explore three fictional results from a consistent example treadmill assessment.",
     limits:
       "Cardiopulmonary exercise testing measures breathing and gas exchange during treadmill or cycle exercise. Test protocol, effort, and health history inform interpretation. VO₂ max does not measure strength or provide a complete assessment of health.",
     source: {
@@ -179,11 +179,11 @@ export const services = [
     id: "dexa",
     number: "03",
     name: "DEXA scan",
-    eyebrow: "Body composition",
+    eyebrow: "More than a number on a scale",
     description:
-      "Fat mass, lean soft-tissue mass, bone mineral content, and body-fat percentage, with scan results compared across dates.",
+      "Explore a body-composition report, from fat mass and lean soft tissue to bone mineral content.",
     detail:
-      "A DEXA scan uses dual-energy X-ray absorptiometry, also called DXA. A body-composition report estimates fat mass, lean soft-tissue mass, and bone mineral content, with body fat expressed as a percentage of total measured mass.",
+      "A body-composition view of fat mass, lean soft-tissue mass, and bone mineral content. See how these components add up, alongside a history of sample scans.",
     limits:
       "Lean soft-tissue mass is not a direct measurement of skeletal muscle. Bone mineral content is different from bone mineral density, which is used in bone-health assessment. Scan positioning and measurement methods matter when comparing results.",
     source: {

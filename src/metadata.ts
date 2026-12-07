@@ -6,17 +6,17 @@ export function metadataForPath(pathname: string) {
   const path = pathname.replace(/\/+$/, "") || "/";
   const pages: Record<string, { title: string; description: string }> = {
     "/": {
-      title: "Blood biomarkers, fitness, and body composition",
+      title: "More life. More you.",
       description:
-        "Understand blood biomarkers, VO₂ max, and DEXA body composition. Read assessment guides, explore result trends, and browse exercise, nutrition, and recovery articles.",
+        "Understand your health. Make room for what matters. A considered approach to healthy living, bringing education, assessments, and the idea of continuing care together.",
     },
     "/learn": {
-      title: "Exercise, nutrition, and biomarker guides",
+      title: "Understand more. Live your way.",
       description:
         "Articles on exercise, nutrition, sleep, blood biomarkers, and body composition. Browse by topic, search, and save articles to read later.",
     },
     "/assessments": {
-      title: "Blood tests, VO₂ max, and DEXA scan guides",
+      title: "A closer look. A clearer picture.",
       description:
         "Learn what blood tests, VO₂ max, and a DEXA scan measure, understand their limits, and explore sample reports with clear explanations.",
     },
