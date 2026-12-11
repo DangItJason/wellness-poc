@@ -150,7 +150,7 @@ export const stackResources: StackResource[] = [
   {
     id: "measurements:fitness",
     category: "measurements",
-    name: "Cardiorespiratory fitness",
+    name: "VO₂peak assessment",
     subtitle: "Measured treadmill VO₂peak",
     description:
       "Exercise-test results with the original method and a comparable history.",

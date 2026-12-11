@@ -793,3 +793,16 @@
     height: 540px;
   }
 }
+.p-stack-category,
+.p-stack-category-title > div,
+.p-stack-item-top > div {
+  min-width: 0;
+}
+.p-stack-item h4 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .p-stack-category-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
