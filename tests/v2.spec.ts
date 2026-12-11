@@ -235,7 +235,12 @@ test("food and ingredient discovery have useful details and honest unknown state
   await expect(
     page.getByRole("heading", { name: "Allergen information", exact: true }),
   ).toBeVisible();
-  await expect(page.getByText(/cross-contact/).first()).toBeVisible();
+  await expect(
+    page
+      .locator(".p-vendor-bottom")
+      .getByText(/cross-contact/)
+      .first(),
+  ).toBeVisible();
 });
 const screens = [
   "/v2",
@@ -393,11 +398,9 @@ test("personal stack preserves curation, routine notes and presentation across s
     page.getByRole("heading", { name: "Jo Ann’s Wellness Stack", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "My List", exact: true }).click();
-  const item = page
-    .locator(".p-stack-item")
-    .filter({
-      has: page.getByRole("heading", { name: "Mira Chen, MD", exact: true }),
-    });
+  const item = page.locator(".p-stack-item").filter({
+    has: page.getByRole("heading", { name: "Mira Chen, MD", exact: true }),
+  });
   await item.getByText("Edit your routine note", { exact: true }).click();
   await item
     .getByRole("textbox")
