@@ -822,7 +822,7 @@ function Knowledge() {
           Saved ({saved.filter((v) => !v.startsWith("care:")).length})
         </button>
       </div>
-      <div className="p-topic-chips" aria-label="Filter by topic">
+      <div className="p-topic-chips" role="group" aria-label="Filter by topic">
         {topics.map((t) => (
           <button
             key={t}
@@ -3055,7 +3055,7 @@ function FoodDetail() {
           </div>
           <p>Seasonal favorites, with the details close at hand.</p>
         </div>
-        <div className="p-topic-chips" aria-label="Filter menu">
+        <div className="p-topic-chips" role="group" aria-label="Filter menu">
           {["All dishes", "Plant-based", "Vegetarian", "Protein 20g+"].map(
             (v) => (
               <button
@@ -3169,6 +3169,7 @@ function DishCard({ dish: d }: { dish: Dish }) {
         <p>{d.description}</p>
         <div
           className="p-macro-grid"
+          role="group"
           aria-label={"Estimated nutrition for " + d.name}
         >
           {[
@@ -3224,7 +3225,7 @@ function MovementIndex() {
         title="Make room to move. And to rest."
         description="Find a setting that feels like you: a welcoming strength studio, a gentle class, or good company on a familiar trail."
       />
-      <div className="p-topic-chips" aria-label="Activity type">
+      <div className="p-topic-chips" role="group" aria-label="Activity type">
         {[
           "All activities",
           "Strength",
@@ -3510,6 +3511,7 @@ function StackPage() {
         <section className="p-neighborhood">
           <div
             className="p-neighborhood-map"
+            role="group"
             aria-label="A conceptual neighborhood view of your resources"
           >
             <div className="p-neighborhood-ground" aria-hidden="true">
@@ -3605,7 +3607,7 @@ function StackPage() {
             Add or remove resources
           </button>
         </div>
-        <div className="p-topic-chips" aria-label="Stack areas">
+        <div className="p-topic-chips" role="group" aria-label="Stack areas">
           <button
             aria-pressed={active === "all"}
             onClick={() => setActive("all")}
