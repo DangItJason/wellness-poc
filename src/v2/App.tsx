@@ -3492,12 +3492,18 @@ function StackPage() {
                 key={c.id}
                 className={"p-stack-node p-node-" + i}
                 onClick={() => jump(c.id)}
-                aria-label={c.short + ": " + count + " " + c.unit}
+                aria-label={
+                  c.short +
+                  ": " +
+                  count +
+                  " " +
+                  (count === 1 ? c.unit.replace(/s$/, "") : c.unit)
+                }
               >
                 <Icon size={24} strokeWidth={1.2} />
                 <strong>{c.short}</strong>
                 <span>
-                  {count} {c.unit}
+                  {count} {count === 1 ? c.unit.replace(/s$/, "") : c.unit}
                 </span>
               </button>
             );
