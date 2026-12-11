@@ -3,7 +3,7 @@ export const kits = [
     id: "coast",
     name: "Coast",
     mood: "Sunlit · easy · naturally active",
-    colors: ["#f7f5ee", "#dce4d9", "#31584c"],
+    colors: ["#f7f5ee", "#e4e9df", "#31584c"],
     font: "Fraunces + Manrope",
     composition: "Open landscape, generous editorial type, soft corners.",
   },
@@ -11,7 +11,7 @@ export const kits = [
     id: "garden",
     name: "Garden",
     mood: "Fresh · restorative · grounded",
-    colors: ["#f2f5eb", "#dce6cb", "#36502b"],
+    colors: ["#f2f5eb", "#dfe8d4", "#36502b"],
     font: "Georgia + Manrope",
     composition:
       "Portrait imagery, botanical greens, traditional editorial rhythm.",
@@ -20,7 +20,7 @@ export const kits = [
     id: "mineral",
     name: "Mineral",
     mood: "Tactile · architectural · composed",
-    colors: ["#f1eeea", "#ded6ce", "#51483f"],
+    colors: ["#f1eeea", "#e0d9d1", "#51483f"],
     font: "System sans + Manrope",
     composition: "Precise type, square surfaces, a wide architectural image.",
   },
@@ -524,7 +524,7 @@ export const supplements = [
     caution:
       "Discuss medical conditions and medicines before use. Product formulation and dose vary. This guide gives no personal dosing recommendation.",
     source:
-      "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+      "https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-Consumer/",
   },
   {
     id: "supplement-labels",

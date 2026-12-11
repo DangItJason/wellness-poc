@@ -172,9 +172,11 @@ function Modal({
   cb.current = close;
   useEffect(() => {
     const old = document.activeElement as HTMLElement;
-    ref.current?.showModal();
+    const dialog = ref.current!;
+    dialog.showModal();
     return () => {
-      old?.focus();
+      dialog.close();
+      if (old?.isConnected) old.focus();
     };
   }, []);
   return (
@@ -1544,11 +1546,17 @@ function Results() {
               <h3>
                 {clinical
                   ? "Clinical screening threshold"
-                  : "Report reference interval"}
+                  : kind === "blood-tests"
+                    ? "Report reference interval"
+                    : "Report reference context"}
               </h3>
               <p>
                 {clinical ||
-                  "No laboratory reference interval was supplied for this measurement. No substitute “optimal” range is assigned."}
+                  (kind === "blood-tests"
+                    ? "No laboratory reference interval was supplied for this measurement. No substitute “optimal” range is assigned."
+                    : kind === "dexa"
+                      ? "The source report’s reference database is not specified in this demo. T-scores and Z-scores are preserved as reported; no diagnostic category is calculated."
+                      : "No compatible test-specific reference data are supplied here. No percentile or fitness category is assigned.")}
               </p>
               {clinical && (
                 <p className="p-small">

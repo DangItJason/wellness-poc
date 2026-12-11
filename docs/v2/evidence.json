@@ -1,0 +1,103 @@
+{
+  "verified": "2026-12-11",
+  "review_status": "Educational prototype. Source checks are not clinical review.",
+  "synthetic_data": "Jo Ann, all laboratory values, DXA results, CPET results, providers and food vendors are fictional. No survey distribution or live provider data is shipped.",
+  "records": [
+    {
+      "feature": "Laboratory result interpretation",
+      "source": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
+      "authority": "U.S. National Library of Medicine",
+      "claim": "Reference intervals depend on the reporting laboratory and method; a single in-range or flagged result does not establish overall health or a diagnosis.",
+      "population": "General patient education",
+      "implementation": "Intervals are not supplied in the structured fixture and are displayed as unavailable. No replacement optimal range is invented."
+    },
+    {
+      "feature": "LDL-C and lipid context",
+      "source": "https://medlineplus.gov/cholesterol.html",
+      "authority": "U.S. National Library of Medicine",
+      "claim": "LDL and HDL carry cholesterol in different lipoprotein classes. Lipid results require wider cardiovascular context.",
+      "population": "General educational context",
+      "implementation": "Six blood analytes, three synthetic dates. No LDL treatment target, demographic adjustment, population percentile or risk equation."
+    },
+    {
+      "feature": "HbA1c screening",
+      "source": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test",
+      "authority": "NIDDK / ADA screening criteria as reproduced by NIDDK",
+      "values": {
+        "below_prediabetes": "<5.7%",
+        "prediabetes": "5.7% to <6.5%",
+        "diabetes_screening": "≥6.5%"
+      },
+      "population": "Nonpregnant screening context; NGSP-certified venous assay",
+      "limits": "Red-cell turnover, hemoglobin variants and other conditions can interfere. Confirmation and clinical circumstances matter; screening is separate from treatment goals.",
+      "implementation": "No ethnicity-specific cutoffs. Values are synthetic. Imported methods are preserved but not verified."
+    },
+    {
+      "feature": "Fasting plasma glucose screening",
+      "source": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+      "authority": "NIDDK / ADA screening criteria as reproduced by NIDDK",
+      "values": {
+        "below_prediabetes": "<100 mg/dL",
+        "prediabetes": "100 to <126 mg/dL",
+        "diabetes_screening": "≥126 mg/dL"
+      },
+      "population": "Nonpregnant screening context, fasting at least eight hours without calories",
+      "limits": "A single screening result is not an automatic diagnosis. The synthetic fixture assumes venous plasma and adequate fasting; imported methods require the user to verify them."
+    },
+    {
+      "feature": "DXA body composition and spine BMD",
+      "source": "https://iscd.org/official-positions-2023/",
+      "authority": "ISCD Official Adult Positions, August 2023",
+      "population": "Adults; reference applicability differs by sex, age and menopausal context",
+      "claim": "Whole-body lean soft tissue, fat and site-specific areal bone mineral density are distinct. T-scores are generally preferred after menopause; Z-scores before menopause. Reported scores must preserve their reference method.",
+      "implementation": "Whole-body fat percentage and lean mass are separate from lumbar spine L1–L4 BMD, T-score and Z-score. Menopause is unknown initially. No automated osteoporosis label or score recalculation. No least-significant-change inference is made from small changes."
+    },
+    {
+      "feature": "Cardiorespiratory fitness",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/34809986/",
+      "authority": "FRIEND updated reference standards, 2022 publication",
+      "population": "Test- and population-specific cardiopulmonary exercise testing cohorts",
+      "claim": "Fitness comparisons require compatible test mode and reference population.",
+      "implementation": "Synthetic measured treadmill CPET VO₂peak in mL/kg/min. No wearable-to-laboratory conversion, invented VO₂max label or implemented percentile."
+    },
+    {
+      "feature": "Cardiovascular risk models",
+      "source": "https://professional.heart.org/en/guidelines-and-statements/about-prevent-calculator",
+      "authority": "American Heart Association PREVENT",
+      "implementation": "No model is implemented. Missing clinical inputs are named; no individual risk percentage is shown."
+    },
+    {
+      "feature": "Supplement label education",
+      "source": "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/",
+      "authority": "NIH Office of Dietary Supplements",
+      "claim": "Quality testing is separate from evidence of individual benefit or safety. Supplements do not receive FDA premarket safety/effectiveness approval.",
+      "implementation": "Ingredient explainers only. No branded products, dose prescriptions, invented seals, commercial relationship or biomarker-triggered purchase recommendations."
+    },
+    {
+      "feature": "Vitamin D ingredient explainer",
+      "source": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/",
+      "authority": "NIH Office of Dietary Supplements",
+      "claim": "Vitamin D is relevant to calcium absorption and bone health; excessive supplemental intake can harm.",
+      "implementation": "No personal dose or deficiency diagnosis. Product-level allergens are unknown."
+    },
+    {
+      "feature": "Creatine ingredient explainer",
+      "source": "https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-Consumer/",
+      "authority": "NIH Office of Dietary Supplements",
+      "claim": "Evidence concerns particular exercise tasks, formulations and study populations; effects vary.",
+      "implementation": "No promise of benefit for every visitor and no dosage advice."
+    },
+    {
+      "feature": "Insurance and directory context",
+      "source": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/find-action-plan/changing-health-insurance",
+      "authority": "CMS",
+      "implementation": "All records are fictional, with fixture date Dec 11, 2026. Exact plan/network participation stays unknown or unverified. Accepting inquiries is separate from an actual appointment."
+    },
+    {
+      "feature": "Existing long-form library",
+      "source": "../health-sources.json",
+      "authority": "Source record preserved from V1",
+      "implementation": "Twelve complete educational articles retained, with source links and original source-check status. V2 adds three measurement explainers and a glossary. No invented clinician authorship or review status."
+    }
+  ]
+}

@@ -84,6 +84,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <Link className="membership" to="/primary-care">
             Become a Member <ArrowUpRight size={17} />
           </Link>
+          <VersionSwitch />
           <button
             ref={toggleRef}
             className="menu-toggle"
@@ -94,7 +95,6 @@ export function Layout({ children }: { children: ReactNode }) {
           >
             {open ? <X /> : <Menu />}
           </button>
-          <VersionSwitch />
         </div>
         {open && (
           <div ref={menuRef} className="mobile-menu" id="mobile-menu">

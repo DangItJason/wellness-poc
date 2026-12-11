@@ -2730,3 +2730,41 @@
     transition: none !important;
   }
 }
+/* Long measurement names must fit the flexible page introduction on small screens. */
+.p-intro > div {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 650px) {
+  .p-intro h1 {
+    font-size: clamp(34px, 10.5vw, 43px);
+  }
+}
+/* Measurement units and dates are part of the task, so keep them legible. */
+.p-measure-list > button strong {
+  font-size: 14px;
+}
+.p-measure-list small {
+  font-size: 12px;
+}
+.p-measure-list > button > span:last-child small {
+  font-size: 14px;
+}
+.p-result-provenance {
+  font-size: 14px;
+}
+.p-provider-facts {
+  font-size: 14px;
+}
+.p-trend svg text {
+  font-size: 14px;
+}
+.p-trend svg .p-chart-value {
+  font-size: 16px;
+}
+@media (max-width: 650px) {
+  .p-trend svg text,
+  .p-trend svg .p-chart-value {
+    font-size: 28px;
+  }
+}

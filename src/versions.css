@@ -24,16 +24,25 @@
   gap: 20px;
 }
 @media (max-width: 600px) {
+  .header {
+    height: 106px;
+  }
   .header-inner {
-    gap: 12px;
+    gap: 9px;
+    padding-top: 31px;
   }
-  .version-switch a {
-    padding: 5px 7px;
+  .header .version-switch {
+    position: absolute;
+    top: 5px;
+    right: 20px;
+    font-size: 10px;
+    padding: 2px;
   }
-  .header .wordmark {
-    font-size: 30px;
+  .header .version-switch a {
+    padding: 3px 7px;
+    min-width: 29px;
   }
-  .header .menu-toggle {
-    margin-left: auto;
+  .header .mobile-menu {
+    top: 106px;
   }
 }
