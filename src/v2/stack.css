@@ -806,3 +806,36 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.p-node-names {
+  display: grid;
+  gap: 3px;
+  max-width: 100%;
+  line-height: 1.35;
+}
+.p-node-names > span {
+  display: block;
+  max-width: 125px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.p-node-names > small {
+  font-size: 10px;
+}
+.p-stack-node {
+  gap: 7px;
+}
+@media (max-width: 650px) {
+  .p-stack-node {
+    height: 112px;
+    gap: 6px;
+  }
+  .p-node-names > span {
+    max-width: 88px;
+    font-size: 10px;
+  }
+  .p-node-names {
+    gap: 2px;
+  }
+}

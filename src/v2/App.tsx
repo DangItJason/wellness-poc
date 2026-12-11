@@ -3486,7 +3486,8 @@ function StackPage() {
           </div>
           {stackCategories.map((c, i) => {
             const Icon = stackIcons[c.id],
-              count = selected.filter((r) => r.category === c.id).length;
+              entries = selected.filter((r) => r.category === c.id),
+              count = entries.length;
             return (
               <button
                 key={c.id}
@@ -3497,13 +3498,36 @@ function StackPage() {
                   ": " +
                   count +
                   " " +
-                  (count === 1 ? c.unit.replace(/s$/, "") : c.unit)
+                  (count === 1 ? c.unit.replace(/s$/, "") : c.unit) +
+                  ": " +
+                  entries.map((r) => r.name).join(", ")
                 }
               >
                 <Icon size={24} strokeWidth={1.2} />
                 <strong>{c.short}</strong>
-                <span>
-                  {count} {count === 1 ? c.unit.replace(/s$/, "") : c.unit}
+                <span className="p-node-names">
+                  {entries.length ? (
+                    entries
+                      .slice(0, 2)
+                      .map((r) => (
+                        <span key={r.id}>
+                          {(
+                            {
+                              "measurements:blood": "Blood biomarkers",
+                              "measurements:dxa": "DXA scan",
+                              "measurements:fitness": "VO₂peak",
+                              "learning:strength": "Everyday strength",
+                              "learning:sleep": "An evening routine",
+                            } as Record<string, string>
+                          )[r.id] || r.name.split(",")[0]}
+                        </span>
+                      ))
+                  ) : (
+                    <span>A little room to grow</span>
+                  )}
+                  {entries.length > 2 && (
+                    <small>+{entries.length - 2} more</small>
+                  )}
                 </span>
               </button>
             );
