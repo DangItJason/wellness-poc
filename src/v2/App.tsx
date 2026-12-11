@@ -2772,6 +2772,7 @@ function TestingIndex() {
       <label className="p-field p-testing-filter">
         Assessment type
         <select
+          aria-label="Assessment type"
           value={selected}
           onChange={(e) => {
             const n = new URLSearchParams(p);
