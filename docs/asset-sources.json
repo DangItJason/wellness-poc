@@ -10,5 +10,13 @@
     "nature": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e",
     "lake": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e",
     "coast": "https://images.unsplash.com/photo-1518837695005-2083093ee35b"
+  },
+  "additionalImages": {
+    "together": {
+      "source": "https://www.pexels.com/photo/elderly-couple-walking-together-8796060/",
+      "photographer": "Anastasia Shuraeva",
+      "license": "https://www.pexels.com/license/",
+      "use": "V2 lifestyle photograph, not a patient testimonial"
+    }
   }
 }

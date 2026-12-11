@@ -425,13 +425,13 @@ export function glucoseContext(id: string, value: number) {
     return value < 5.7
       ? "Below the 5.7% prediabetes screening threshold."
       : value < 6.5
-        ? "In the 5.7–6.4% prediabetes screening band. Discuss with a clinician."
+        ? "In the 5.7% to <6.5% prediabetes screening band. Discuss with a clinician."
         : "At or above the 6.5% diabetes screening threshold. Clinical confirmation is needed.";
   if (id === "glucose")
     return value < 100
       ? "Below the 100 mg/dL prediabetes screening threshold."
       : value < 126
-        ? "In the 100–125 mg/dL prediabetes screening band. Discuss with a clinician."
+        ? "In the 100 to <126 mg/dL prediabetes screening band. Discuss with a clinician."
         : "At or above the 126 mg/dL diabetes screening threshold. Clinical confirmation is needed.";
   return "";
 }

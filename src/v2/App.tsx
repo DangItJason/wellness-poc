@@ -543,8 +543,8 @@ function Home() {
       <section className="p-editorial-band">
         <div className="p-container p-split">
           <img
-            src={asset("walking")}
-            alt="Two people walking together on a mountain trail"
+            src={asset("together")}
+            alt="An older couple holding hands while walking outdoors"
             loading="lazy"
             width="900"
             height="1000"
@@ -1973,7 +1973,7 @@ function ImportPage() {
                   setDraft({
                     ...sampleReport(kind),
                     source: "Manually entered fictional report",
-                    method: "Enter the original report method",
+                    method: "Unknown — manually entered fictional result",
                     rows: [
                       {
                         id: measures.find((m) => m.kind === kind)!.id,
@@ -2442,7 +2442,7 @@ function CareDetail() {
               before care.
             </p>
             <a
-              href="https://www.cms.gov/medical-bill-rights/help/plan/insurance"
+              href="https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/find-action-plan/changing-health-insurance"
               className="p-text-link"
               target="_blank"
               rel="noreferrer"
