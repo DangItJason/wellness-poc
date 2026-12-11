@@ -5,6 +5,7 @@ import { articles } from "../src/data/articles.ts";
 // Explicit static entry points let GitHub Pages serve known deep links with HTTP 200.
 const routes = [
   "v2",
+  "v2/stack",
   ...[
     "learn",
     "learn/glossary",
@@ -23,6 +24,10 @@ const routes = [
     "find-care/mira-chen",
     "find-care/elena-rivera",
     "resources",
+    "resources/movement",
+    "resources/movement/north-shore-strength",
+    "resources/movement/the-slow-room",
+    "resources/movement/trailside-movement",
     "resources/supplements",
     "resources/supplements/vitamin-d",
     "resources/supplements/creatine",

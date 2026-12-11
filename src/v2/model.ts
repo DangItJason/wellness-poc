@@ -69,21 +69,22 @@ export const initialProfile: Profile = {
   name: "Jo Ann",
   birthdate: "1974-08-18",
   location: "Burlington, Vermont",
-  sex: "Unknown",
+  sex: "Female",
   ancestry: "",
-  menopause: "Unknown",
+  menopause: "Perimenopausal",
   diagnoses: "Unknown",
   medicines: "Unknown",
   family: "Unknown",
-  smoking: "Unknown",
-  bp: "",
-  height: "",
-  weight: "",
+  smoking: "Never",
+  bp: "118/76 mmHg · December 3, 2026",
+  height: "165 cm",
+  weight: "64 kg",
   goals: "Stay strong for hiking and everyday life",
   diet: "No preference",
   allergies: "",
-  sleep: "",
-  activity: "",
+  sleep: "Usually 10:30 pm–6 am; working on a more consistent bedtime",
+  activity:
+    "Lakeside walks four mornings a week, strength training twice a week, and weekend hikes",
   insurance: "",
 };
 export function ageAt(birth: string, date: string) {
@@ -435,71 +436,7 @@ export function glucoseContext(id: string, value: number) {
         : "At or above the 126 mg/dL diabetes screening threshold. Clinical confirmation is needed.";
   return "";
 }
-export const providerRecords = [
-  {
-    id: "lake-primary",
-    name: "Lake House Primary Care",
-    role: "Primary care practice",
-    type: "Primary care",
-    place: "Burlington",
-    format: "In person & video",
-    patients: "Accepting inquiries",
-    network: "Unknown",
-    languages: "English",
-    initials: "LH",
-    services:
-      "Preventive visits, ongoing primary care, and review of outside test results.",
-    description:
-      "A fictional independent primary care practice used to demonstrate how a family could compare care options. No clinicians, insurance contracts or appointment inventory are represented.",
-  },
-  {
-    id: "green-mountain-pt",
-    name: "Green Mountain Movement",
-    role: "Physical therapy practice",
-    type: "Physical therapy",
-    place: "Burlington",
-    format: "In person",
-    patients: "Not accepting new patients",
-    network: "Unknown",
-    languages: "English",
-    initials: "GM",
-    services:
-      "Movement assessment, rehabilitation, and strength and balance support.",
-    description:
-      "A fictional physical therapy service location. Use the shortlist to compare practical questions, including referral requirements and visit costs.",
-  },
-  {
-    id: "mira-chen",
-    name: "Mira Chen, MD",
-    role: "Family medicine physician",
-    type: "Primary care",
-    place: "South Burlington",
-    format: "In person & video",
-    patients: "Accepting inquiries",
-    network: "Not verified",
-    languages: "English, Mandarin (sample)",
-    initials: "MC",
-    services:
-      "Adult preventive care, longitudinal care, and discussion of cardiovascular risk.",
-    description:
-      "A fictional clinician at the fictional Birch Family Practice, South Burlington service location. This sample does not represent an actual license or affiliation.",
-  },
-  {
-    id: "elena-rivera",
-    name: "Elena Rivera, PT, DPT",
-    role: "Physical therapist",
-    type: "Physical therapy",
-    place: "South Burlington",
-    format: "In person",
-    patients: "Unknown",
-    network: "Unknown",
-    languages: "English, Spanish (sample)",
-    initials: "ER",
-    services: "Individual rehabilitation and return to everyday movement.",
-    description:
-      "A fictional clinician at the fictional Everyday Motion practice. New-patient status is unknown and does not indicate an available appointment.",
-  },
-];
+export { providerRecords, foods } from "./profiles.ts";
 export const supplements = [
   {
     id: "vitamin-d",
@@ -536,45 +473,5 @@ export const supplements = [
     caution:
       "Supplements are not FDA-approved for safety and effectiveness before sale. Allergens and cross-contact require product-specific confirmation.",
     source: "https://ods.od.nih.gov/factsheets/WYNTK-Consumer/",
-  },
-];
-export const foods = [
-  {
-    id: "intervale-market",
-    name: "Intervale Table",
-    category: "Farm market",
-    place: "Burlington",
-    delivery: "Pickup",
-    diet: "Produce & pantry",
-    summary:
-      "Seasonal vegetables, fruit and pantry staples in a fictional neighborhood market.",
-    allergens: "Not verified. Ask the vendor about handling and cross-contact.",
-    image: "food",
-  },
-  {
-    id: "everyday-kitchen",
-    name: "Everyday Kitchen",
-    category: "Prepared meals",
-    place: "Burlington",
-    delivery: "Delivery",
-    diet: "Vegetarian options",
-    summary:
-      "Prepared meals with a rotating menu. A sample listing for comparing everyday food support.",
-    allergens:
-      "Ingredients and allergen handling are not verified. A dietary label is not a safety assurance.",
-    image: "conversation",
-  },
-  {
-    id: "orchard-pantry",
-    name: "Orchard & Pantry",
-    category: "Grocer",
-    place: "South Burlington",
-    delivery: "Pickup & delivery",
-    diet: "Produce & pantry",
-    summary:
-      "A fictional grocer with produce, grains and convenient kitchen basics.",
-    allergens:
-      "No product-level allergen information. Confirm each item directly.",
-    image: "food",
   },
 ];

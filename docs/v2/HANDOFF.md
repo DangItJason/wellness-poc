@@ -74,3 +74,15 @@ The TypeScript/Vite build and eight fixture/model checks pass. All 43 Playwright
 Visible browser checks also inspected the published V1 baseline, the five visual directions, report context and import, plus 75 mobile and 35 desktop page/kit combinations. A narrow-screen fitness heading overflow, V1 header crowding and dialog focus-return issues discovered in the first run were fixed. Task-critical units, dates and mobile chart labels were enlarged. The production build was served under `/wellness-poc/` to verify static deep links, version switching and dialog focus with the deployment basename. The Mac sandbox prevents launching the automated test browser locally; the full suite therefore ran in GitHub’s Linux runner.
 
 The repository’s existing `Verify and deploy` workflow publishes the merged result to [the existing site](https://dangitjason.com/wellness-poc/). V1 stays the default entry. The V2 entry is `/wellness-poc/v2/?kit=coast`; the comparison entry is `/wellness-poc/v2/compare/?kit=coast`. Deployment status must be checked in GitHub Actions before treating the newest revision as published.
+
+## Profile and Wellness Stack expansion — December 11
+
+The primary groups now use noun phrases: Wellness Stack, Health Library, Health Biomarkers, Care Directory and Wellness Resources. Existing route paths remain stable. Repeated fictional-profile labels are removed from the interface; the footer retains a compact product-preview identity.
+
+The three food vendors now have founding stories, philosophies, hours, pickup/delivery details, FAQs and nine full menu entries. Meals include photography, ingredients, recipe allergens, portion sizes, prices, estimated calories, protein, carbohydrates, fat and fiber. Calories use the general 4/4/9 macronutrient convention; these are illustrative recipe estimates, not laboratory-tested nutritional analysis. Shared-kitchen handling remains explicit. Four care profiles now include biographies, approaches, areas of focus, visit expectations, practice details and FAQs. Jo Ann has a fuller routine and profile.
+
+Movement & Recovery adds three local-resource profiles with session formats, prices, origin stories, access information and FAQs. These records remain prototype fixtures in the source data; no booking integration is introduced.
+
+`/v2/stack` brings selected resources into one personal page. Around Me is a person-centered orbit; My List provides all resource summaries and editable routine notes; Near Home provides a schematic neighborhood with approximate planning distances. The map is not geocoded, live routing, or directions. All three views share the same session-persisted selections and notes. Profile pages can add or remove their resource from the stack. Supplement entries are saved references with dose/timing left unentered, not individualized regimens.
+
+New pure content sources: `profiles.ts`, `movement.ts`, `stack.ts`. All are scoped to V2, and the five appearances share the same records and state.

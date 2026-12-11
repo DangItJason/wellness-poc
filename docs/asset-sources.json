@@ -17,6 +17,26 @@
       "photographer": "Anastasia Shuraeva",
       "license": "https://www.pexels.com/license/",
       "use": "V2 lifestyle photograph, not a patient testimonial"
+    },
+    "menu-salad": {
+      "source": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd",
+      "license": "https://unsplash.com/license"
+    },
+    "menu-salmon-bowl": {
+      "source": "https://images.unsplash.com/photo-1547592180-85f173990554",
+      "license": "https://unsplash.com/license"
+    },
+    "menu-oats": {
+      "source": "https://images.unsplash.com/photo-1517673400267-0251440c45dc",
+      "license": "https://unsplash.com/license"
+    },
+    "menu-soup": {
+      "source": "https://www.pexels.com/photo/photo-of-soup-in-white-bowl-9027516/",
+      "license": "https://www.pexels.com/license/"
+    },
+    "menu-beans": {
+      "source": "https://www.pexels.com/photo/vegetable-salad-on-white-ceramic-bowl-5713738/",
+      "license": "https://www.pexels.com/license/"
     }
   }
 }
