@@ -87,13 +87,11 @@ for (const type of ["blood-tests", "dexa", "vo2-max"] as const)
     report.rows[0].value =
       type === "blood-tests" ? "123.45" : type === "dexa" ? "33.7" : "32.4";
     report.source = "Distinct synthetic file";
-    await page
-      .getByLabel("Choose JSON report")
-      .setInputFiles({
-        name: "own-synthetic-report.json",
-        mimeType: "application/json",
-        buffer: Buffer.from(JSON.stringify(report)),
-      });
+    await page.getByLabel("Choose JSON report").setInputFiles({
+      name: "own-synthetic-report.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(report)),
+    });
     await expect(page.getByLabel("Result 1", { exact: true })).toHaveValue(
       report.rows[0].value,
     );
@@ -119,24 +117,20 @@ test("invalid file never becomes an unrelated demo report", async ({
   await page
     .getByRole("button", { name: "Review sample report", exact: true })
     .click();
-  await page
-    .getByLabel("Choose JSON report")
-    .setInputFiles({
-      name: "not-supported.pdf",
-      mimeType: "application/pdf",
-      buffer: Buffer.from("fictional test pdf"),
-    });
+  await page.getByLabel("Choose JSON report").setInputFiles({
+    name: "not-supported.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("fictional test pdf"),
+  });
   await expect(page.getByRole("alert")).toContainText(
     "PDF and image extraction are not implemented",
   );
   await expect(page.locator(".p-import-review")).toHaveCount(0);
-  await page
-    .getByLabel("Choose JSON report")
-    .setInputFiles({
-      name: "broken.json",
-      mimeType: "application/json",
-      buffer: Buffer.from("{broken"),
-    });
+  await page.getByLabel("Choose JSON report").setInputFiles({
+    name: "broken.json",
+    mimeType: "application/json",
+    buffer: Buffer.from("{broken"),
+  });
   await expect(page.getByRole("alert")).toContainText("not valid JSON");
 });
 test("knowledge search recognizes synonyms and retains a useful return path", async ({
@@ -171,7 +165,7 @@ test("profile changes supported context and never alters measured values", async
   page,
 }) => {
   await page.goto("/v2/my-health/profile");
-  await page.getByLabel("Sample name", { exact: true }).fill("Jo Ann Example");
+  await page.getByLabel("Name", { exact: true }).fill("Jo Ann Example");
   await page
     .getByLabel("Menopausal context", { exact: false })
     .selectOption("Postmenopausal");
@@ -215,7 +209,9 @@ test("care filters, shortlist and precise insurance states survive a style chang
   await expect(
     page.getByRole("heading", { name: "Insurance: unknown", exact: true }),
   ).toBeVisible();
-  await expect(page.getByText(/not appointment availability/)).toBeVisible();
+  await expect(
+    page.getByText(/confirm current appointment availability/),
+  ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Saved to shortlist", exact: true }),
   ).toBeVisible();
@@ -239,10 +235,11 @@ test("food and ingredient discovery have useful details and honest unknown state
   await expect(
     page.getByRole("heading", { name: "Allergen information", exact: true }),
   ).toBeVisible();
-  await expect(page.getByText(/not verified/).first()).toBeVisible();
+  await expect(page.getByText(/cross-contact/).first()).toBeVisible();
 });
 const screens = [
   "/v2",
+  "/v2/stack",
   "/v2/learn",
   "/v2/learn/numeri-narrant",
   "/v2/my-health",
@@ -255,7 +252,12 @@ const screens = [
   "/v2/find-care/mira-chen",
   "/v2/resources",
   "/v2/resources/supplements",
+  "/v2/resources/movement",
+  "/v2/resources/movement/the-slow-room",
   "/v2/resources/food",
+  "/v2/resources/food/intervale-market",
+  "/v2/resources/food/everyday-kitchen",
+  "/v2/resources/food/orchard-pantry",
   "/v2/compare",
 ];
 for (const kit of kits)
@@ -321,3 +323,117 @@ for (const kit of kits)
     ).toBeFocused();
     expect(errors).toEqual([]);
   });
+
+test("vendor menu has complete dish details and preserves filters across appearances", async ({
+  page,
+}) => {
+  await page.goto("/v2/resources/food/everyday-kitchen?kit=coast");
+  await expect(
+    page.getByRole("heading", { name: "On the menu.", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".p-dish-card")).toHaveCount(3);
+  await page.locator(".p-dish-details summary").first().click();
+  await expect(page.locator(".p-dish-details").first()).toContainText(
+    "Pine nuts",
+  );
+  await expect(page.locator(".p-macro-grid").first()).toContainText("Protein");
+  await setStyle(page, "Garden");
+  await expect(page.locator(".p-dish-details").first()).toHaveAttribute(
+    "open",
+    "",
+  );
+  await page.getByRole("button", { name: "Plant-based", exact: true }).click();
+  await expect(page.locator(".p-dish-card")).toHaveCount(1);
+  await setStyle(page, "Stillwater");
+  await expect(page.locator(".p-dish-card")).toHaveCount(1);
+  await expect(
+    page.getByRole("button", { name: "Plant-based", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("main")).not.toContainText(
+    /fictional|synthetic fixture/i,
+  );
+});
+
+test("navigation uses cohesive group names and movement resources have useful detail pages", async ({
+  page,
+}) => {
+  await page.goto("/v2");
+  const nav = page.getByRole("navigation", {
+    name: "Main navigation",
+    exact: true,
+  });
+  for (const name of [
+    "Health Library",
+    "Health Biomarkers",
+    "Care Directory",
+    "Wellness Resources",
+  ])
+    await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();
+  await nav
+    .getByRole("link", { name: "Health Biomarkers", exact: true })
+    .click();
+  await expect(page.locator("h1")).toHaveText("Health Biomarkers");
+  await page.goto("/v2/resources/movement");
+  await page
+    .getByRole("button", { name: "Rest & mobility", exact: true })
+    .click();
+  await expect(page.locator(".p-food-card")).toHaveCount(1);
+  await page.locator(".p-food-card").click();
+  await expect(
+    page.getByRole("heading", { name: "The Slow Room", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("June Park", { exact: true })).toBeVisible();
+});
+
+test("personal stack preserves curation, routine notes and presentation across styles", async ({
+  page,
+}) => {
+  await page.goto("/v2/stack?kit=coast");
+  await expect(
+    page.getByRole("heading", { name: "Jo Ann’s Wellness Stack", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "My List", exact: true }).click();
+  const item = page
+    .locator(".p-stack-item")
+    .filter({
+      has: page.getByRole("heading", { name: "Mira Chen, MD", exact: true }),
+    });
+  await item.getByText("Edit your routine note", { exact: true }).click();
+  await item
+    .getByRole("textbox")
+    .fill("Bring the December report and ask about follow-up.");
+  await setStyle(page, "Garden");
+  await expect(item.getByRole("textbox")).toHaveValue(
+    "Bring the December report and ask about follow-up.",
+  );
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "My List", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(item).toContainText("Bring the December report");
+  await page
+    .getByRole("button", { name: "Curate your stack", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog", {
+    name: "Make this stack yours",
+    exact: true,
+  });
+  await dialog.getByRole("checkbox", { name: /Trailside Movement/ }).check();
+  await dialog
+    .getByRole("button", { name: "Return to your stack", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Near Home", exact: true }).click();
+  await page
+    .getByRole("button", { name: /Trailside Movement, 14 min/ })
+    .click();
+  await expect(page.locator(".p-neighborhood-inspector")).toContainText(
+    "Trailside Movement",
+  );
+  await expect(page.locator(".p-neighborhood-inspector")).toContainText(
+    "About 14 min",
+  );
+  const audit = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(audit.violations).toEqual([]);
+});

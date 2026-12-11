@@ -72,3 +72,43 @@ test("screening boundaries do not introduce demographic adjustments", () => {
   assert.match(glucoseContext("glucose", 126), /confirmation/);
   assert.equal(glucoseContext("ldl", 120), "");
 });
+
+test("vendor menus have complete, internally consistent nutrition and ingredient records", async () => {
+  const { foods, calories } = await import("../src/v2/profiles.ts");
+  const { existsSync } = await import("node:fs");
+  const ids = new Set();
+  for (const vendor of foods) {
+    assert.equal(vendor.menu.length, 3);
+    assert.ok(vendor.story.join(" ").length > 350);
+    for (const dish of vendor.menu) {
+      assert.ok(!ids.has(dish.id));
+      ids.add(dish.id);
+      assert.ok(dish.ingredients.length >= 8);
+      assert.ok(dish.fiber <= dish.carbs);
+      assert.ok(calories(dish) > 250 && calories(dish) < 900);
+      assert.ok(
+        existsSync(
+          new URL("../public/images/" + dish.image + ".jpg", import.meta.url),
+        ),
+      );
+    }
+  }
+  assert.equal(ids.size, 9);
+});
+
+test("personal stack starts with resolvable resources in all six areas", async () => {
+  const { initialStack, stackResources, stackCategories } =
+    await import("../src/v2/stack.ts");
+  assert.equal(
+    new Set(stackResources.map((r) => r.id)).size,
+    stackResources.length,
+  );
+  for (const id of initialStack)
+    assert.ok(stackResources.some((r) => r.id === id));
+  for (const category of stackCategories)
+    assert.ok(
+      stackResources.some(
+        (r) => r.category === category.id && initialStack.includes(r.id),
+      ),
+    );
+});

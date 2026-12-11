@@ -59,6 +59,16 @@ import {
   type Report,
 } from "./model";
 import "./styles.css";
+import "./profiles.css";
+import { calories, type Dish } from "./profiles";
+import { movementResources } from "./movement";
+import {
+  initialStack,
+  stackCategories,
+  stackResources,
+  type StackCategory,
+} from "./stack";
+import "./stack.css";
 function safeGet<T>(key: string, fallback: T, session = false): T {
   try {
     const value = (session ? sessionStorage : localStorage).getItem(key);
@@ -90,6 +100,10 @@ const Context = createContext<null | {
   toggleSave: (s: string) => void;
   reports: Report[];
   setReports: (r: Report[]) => void;
+  stackIds: string[];
+  toggleStack: (id: string) => void;
+  stackNotes: Record<string, string>;
+  setStackNotes: (notes: Record<string, string>) => void;
   draft: Report | null;
   setDraft: (r: Report | null) => void;
 }>(null);
@@ -221,6 +235,21 @@ export function V2App() {
     initialProfile,
     true,
   );
+  const [stackIds, setStackIds] = useStored<string[]>(
+    "panacea-wellness-stack",
+    initialStack,
+    true,
+  );
+  const [stackNotes, setStackNotes] = useStored<Record<string, string>>(
+    "panacea-stack-notes",
+    {},
+    true,
+  );
+  function toggleStack(id: string) {
+    setStackIds((prev) =>
+      prev.includes(id) ? prev.filter((v) => v !== id) : [...prev, id],
+    );
+  }
   const [saved, setSaved] = useStored<string[]>("panacea-saved", []);
   const [reports, setReports] = useStored<Report[]>(
     "panacea-sample-reports",
@@ -245,7 +274,14 @@ export function V2App() {
     window.scrollTo(0, 0);
     const title =
       location.pathname.split("/").filter(Boolean).at(-1) || "Welcome";
-    document.title = `${title === "v2" ? "More life. More you." : title.replaceAll("-", " ")} — Panacea`;
+    const groupTitles: Record<string, string> = {
+      "/v2/learn": "Health Library",
+      "/v2/my-health": "Health Biomarkers",
+      "/v2/find-care": "Care Directory",
+      "/v2/resources": "Wellness Resources",
+      "/v2/stack": "Wellness Stack",
+    };
+    document.title = `${groupTitles[location.pathname.replace(/\/$/, "")] || (title === "v2" ? "More life. More you." : title.replaceAll("-", " "))} — Panacea`;
   }, [location.pathname]);
   function setKit(value: Kit) {
     setRemembered(value);
@@ -264,6 +300,10 @@ export function V2App() {
     setNotice(exists ? "Removed from saved items." : "Added to saved items.");
   }
   const value = {
+    stackIds,
+    toggleStack,
+    stackNotes,
+    setStackNotes,
     kit,
     setKit,
     profile,
@@ -276,9 +316,10 @@ export function V2App() {
     setDraft,
   };
   const nav = [
-    ["Learn", "/learn"],
-    ["My Health", "/my-health"],
-    ["Find Care", "/find-care"],
+    ["Wellness Stack", "/stack"],
+    ["Health Library", "/learn"],
+    ["Health Biomarkers", "/my-health"],
+    ["Care Directory", "/find-care"],
     ["Wellness Resources", "/resources"],
   ];
   return (
@@ -354,6 +395,7 @@ export function V2App() {
         <main id="p-main">
           <Routes>
             <Route path="/v2" element={<Home />} />
+            <Route path="/v2/stack" element={<StackPage />} />
             <Route path="/v2/learn" element={<Knowledge />} />
             <Route path="/v2/learn/glossary" element={<Glossary />} />
             <Route path="/v2/learn/:slug" element={<Guide />} />
@@ -364,6 +406,11 @@ export function V2App() {
             <Route path="/v2/find-care" element={<Care />} />
             <Route path="/v2/find-care/:id" element={<CareDetail />} />
             <Route path="/v2/resources" element={<Resources />} />
+            <Route path="/v2/resources/movement" element={<MovementIndex />} />
+            <Route
+              path="/v2/resources/movement/:id"
+              element={<MovementDetail />}
+            />
             <Route
               path="/v2/resources/supplements"
               element={<SupplementIndex />}
@@ -407,10 +454,7 @@ export function V2App() {
           </div>
           <div className="p-footer-base">
             <span>© 2026 Panacea · V2 prototype</span>
-            <span>
-              Educational demonstration. Fictional health and directory data. No
-              clinical review, booking, or purchases.
-            </span>
+            <span>Panacea product preview · For a life well lived.</span>
           </div>
         </footer>
         {styleOpen && (
@@ -736,9 +780,9 @@ function Knowledge() {
   }
   return (
     <div className="p-container p-page">
-      <Breadcrumb items={[{ label: "Learn" }]} />
+      <Breadcrumb items={[{ label: "Health Library" }]} />
       <Intro
-        eyebrow="The knowledge library"
+        eyebrow="Health Library"
         title="Understand more. Live well."
         description="Follow a question. Get to know a measurement. Find something useful for your everyday life."
         action={
@@ -858,7 +902,10 @@ function Guide() {
   return (
     <div className="p-container p-page">
       <Breadcrumb
-        items={[{ label: "Learn", to: "/learn" }, { label: topicFor(a.slug) }]}
+        items={[
+          { label: "Health Library", to: "/learn" },
+          { label: topicFor(a.slug) },
+        ]}
       />
       <div className="p-guide-title">
         <Label>
@@ -999,7 +1046,7 @@ function MeasurementGuide({
   return (
     <div className="p-container p-page">
       <Breadcrumb
-        items={[{ label: "Learn", to: "/learn" }, { label: g.topic }]}
+        items={[{ label: "Health Library", to: "/learn" }, { label: g.topic }]}
       />
       <div className="p-guide-title">
         <Label>Measurement explainer</Label>
@@ -1085,7 +1132,7 @@ function MeasurementGuide({
           </section>
           <div className="p-next">
             <Label>See it in context</Label>
-            <h3>Explore a fictional report.</h3>
+            <h3>See the full report.</h3>
             <ButtonLink
               to={"/my-health/" + list[0].kind + "?metric=" + list[0].id}
             >
@@ -1104,12 +1151,15 @@ function Glossary() {
   return (
     <div className="p-container p-page">
       <Breadcrumb
-        items={[{ label: "Learn", to: "/learn" }, { label: "Glossary" }]}
+        items={[
+          { label: "Health Library", to: "/learn" },
+          { label: "Glossary" },
+        ]}
       />
       <Intro
         eyebrow="Plain-language glossary"
         title="A little clarity, close at hand."
-        description="Useful definitions for the measurements you will meet in My Health."
+        description="Useful definitions for the measurements you will meet in Health Biomarkers."
       />
       <div className="p-glossary">
         {measures.map((m) => (
@@ -1132,7 +1182,7 @@ function SampleNote() {
   return (
     <div className="p-sample-note">
       <UserRound size={16} />
-      <span>Fictional sample profile · Explore freely. No account needed.</span>
+      <span>Your health, with a little more context.</span>
       <PLink to="/my-health/profile">Edit profile</PLink>
     </div>
   );
@@ -1147,12 +1197,12 @@ function Health() {
   const age = ageAt(profile.birthdate, "2026-12-11");
   return (
     <div className="p-container p-page">
-      <Breadcrumb items={[{ label: "My Health" }]} />
+      <Breadcrumb items={[{ label: "Health Biomarkers" }]} />
       <SampleNote />
       <Intro
-        eyebrow="My Health"
-        title={`A little more context, ${profile.name}.`}
-        description={`${age === null ? "Age unknown" : age + " years"} · ${profile.location || "Location not provided"}. Your sample measurements, with room for the details that matter.`}
+        eyebrow="Your measurements, in context"
+        title="Health Biomarkers"
+        description={`${age === null ? "Age unknown" : age + " years"} · ${profile.location || "Location not provided"}. Your measurements, with room for the details that matter.`}
         action={
           <ButtonLink secondary to="/my-health/import">
             <Upload size={17} />
@@ -1267,10 +1317,10 @@ function Health() {
       <details className="p-data-details">
         <summary>Demo data & reset</summary>
         <p>
-          Your fictional profile and report imports remain in this browser tab’s
-          session storage. They are not uploaded to a health record system.
-          Appearance and saved-item preferences are stored separately. Use
-          synthetic reports only.
+          Your profile and report imports remain in this browser tab’s session
+          storage. They are not uploaded to a health record system. Appearance
+          and saved-item preferences are stored separately. Use synthetic
+          reports only.
         </p>
         <button
           className="p-button p-secondary"
@@ -1416,8 +1466,7 @@ function Results() {
   const val = imported
     ? Number(imported.rows.find((r) => r.id === m.id && !r.excluded)!.value)
     : m.values[di];
-  const source =
-    imported?.source || "Panacea fictional sample laboratory / assessment";
+  const source = imported?.source || "Panacea assessment report";
   const method = imported?.method || m.method;
   const precision = imported
     ? Math.min(8, (String(val).split(".")[1] || "").length)
@@ -1436,7 +1485,7 @@ function Results() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "My Health", to: "/my-health" },
+          { label: "Health Biomarkers", to: "/my-health" },
           { label: kindNames[kind] },
         ]}
       />
@@ -1508,7 +1557,7 @@ function Results() {
             <div className="p-section-row">
               <Label>{m.group}</Label>
               <span className="p-tag">
-                {imported ? "Imported demo data" : "Synthetic result"}
+                {imported ? "Imported demo data" : "Recorded result"}
               </span>
             </div>
             <h2>{m.name}</h2>
@@ -1708,26 +1757,58 @@ function ProfilePage() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "My Health", to: "/my-health" },
-          { label: "Sample profile" },
+          { label: "Health Biomarkers", to: "/my-health" },
+          { label: "Your profile" },
         ]}
       />
       <Intro
-        eyebrow="Fictional sample profile"
+        eyebrow="Your profile"
         title="A little about Jo Ann."
-        description="Explore how context can make a result more useful. Use fictional information only; fields are saved in this tab’s session."
+        description="The routines, goals and everyday details that make health personal. Your edits stay in this browser tab."
       />
+      <section className="p-surface p-member-story">
+        <div>
+          <Label>The life around the numbers</Label>
+          <h2>A few things worth protecting.</h2>
+          <p>
+            {profile.name} wants health to support a full life: unhurried walks
+            by the lake, dinners with friends, and enough strength and
+            confidence for the next trail. The goal is to understand the
+            measurements without letting them become the whole story.
+          </p>
+        </div>
+        <div className="p-member-routine">
+          <div>
+            <strong>What matters most</strong>
+            <p>{profile.goals}</p>
+          </div>
+          <div>
+            <strong>Movement in an ordinary week</strong>
+            <p>
+              {profile.activity ||
+                "Lakeside walks, a little strength training, and a weekend trail when there is time."}
+            </p>
+          </div>
+          <div>
+            <strong>Making room for rest</strong>
+            <p>
+              {profile.sleep ||
+                "A consistent bedtime, a quieter evening, and enough energy for tomorrow."}
+            </p>
+          </div>
+        </div>
+      </section>
       <form
         className="p-profile"
         onSubmit={(e) => {
           e.preventDefault();
-          setStatus("Sample profile saved in this browser tab.");
+          setStatus("Profile saved in this browser tab.");
         }}
       >
         <section className="p-surface">
           <h2>The basics</h2>
           <div className="p-form-grid">
-            {field("name", "Sample name")}
+            {field("name", "Name")}
             {field(
               "birthdate",
               "Date of birth",
@@ -1839,10 +1920,10 @@ function ProfilePage() {
         </details>
         <div className="p-actions">
           <button className="p-button" type="submit">
-            Save sample profile
+            Save profile
           </button>
           <ButtonLink secondary to="/my-health">
-            Return to My Health
+            Return to Health Biomarkers
           </ButtonLink>
           <span role="status">{status}</span>
         </div>
@@ -1903,14 +1984,14 @@ function ImportPage() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "My Health", to: "/my-health" },
+          { label: "Health Biomarkers", to: "/my-health" },
           { label: "Import report" },
         ]}
       />
       <Intro
         eyebrow="Bring the details together"
         title="A report, reviewed by you."
-        description="Choose a fictional structured report, check its measurements, then add it to the sample dashboard."
+        description="Choose a structured report, review its measurements, then add it to your dashboard."
       />
       <div className="p-import-layout">
         <div>
@@ -1959,7 +2040,7 @@ function ImportPage() {
                 className="p-button p-secondary"
                 onClick={() => {
                   setError("");
-                  setFilename("Supplied fictional sample");
+                  setFilename("Supplied example report");
                   setDraft(sampleReport(kind));
                 }}
               >
@@ -1972,8 +2053,8 @@ function ImportPage() {
                   setFilename("Manual entry");
                   setDraft({
                     ...sampleReport(kind),
-                    source: "Manually entered fictional report",
-                    method: "Unknown — manually entered fictional result",
+                    source: "Manually entered report",
+                    method: "Unknown — manually entered result",
                     rows: [
                       {
                         id: measures.find((m) => m.kind === kind)!.id,
@@ -2213,19 +2294,18 @@ function Care() {
   );
   return (
     <div className="p-container p-page">
-      <Breadcrumb items={[{ label: "Find Care" }]} />
+      <Breadcrumb items={[{ label: "Care Directory" }]} />
       <Intro
-        eyebrow="Find Care · Vermont sample directory"
+        eyebrow="Care Directory · Vermont"
         title="Good care starts with a good fit."
         description="Compare the practical details. Keep a shortlist. Know what to ask before taking the next step."
       />
       <div className="p-directory-callout">
         <MapPin size={22} />
         <p>
-          All listings are fictional and demonstrate care discovery around
-          Burlington, Vermont. Your profile location:{" "}
-          {profile.location || "not provided"}. No live appointment or
-          plan-network matching is connected.
+          Care around Burlington and South Burlington, Vermont. Your profile
+          location: {profile.location || "not provided"}. Compare specialties,
+          approach and the practical details that make a good fit.
         </p>
       </div>
       <div className="p-directory-layout">
@@ -2302,7 +2382,7 @@ function Care() {
         </aside>
         <div>
           <div className="p-results-count">
-            <p>{records.length} sample care options</p>
+            <p>{records.length} care options</p>
           </div>
           <div className="p-directory-cards">
             {records.map((r) => (
@@ -2311,10 +2391,10 @@ function Care() {
           </div>
           {!records.length && (
             <div className="p-empty">
-              <h2>No matches in this sample.</h2>
+              <h2>No matches just yet.</h2>
               <p>
-                Try removing a filter. The demonstration is limited to four
-                fictional Vermont records.
+                Try another location or type of care, or remove a filter to see
+                more options.
               </p>
             </div>
           )}
@@ -2336,7 +2416,7 @@ function ProviderCard({
           {r.initials}
         </div>
         <div>
-          <Label>Fictional sample</Label>
+          <Label>{r.type}</Label>
           <h2>
             <PLink to={"/find-care/" + r.id}>{r.name}</PLink>
           </h2>
@@ -2379,14 +2459,14 @@ function CareDetail() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Find Care", to: "/find-care" },
-          { label: r?.name || "" },
+          { label: "Care Directory", to: "/find-care" },
+          { label: r.name },
         ]}
       />
       <Intro
-        eyebrow="Fictional sample · No live service"
+        eyebrow={r.role}
         title={r.name}
-        description={`${r.role} · ${r.place}, Vermont`}
+        description={r.description}
         action={
           <button
             className="p-button p-secondary"
@@ -2399,74 +2479,133 @@ function CareDetail() {
           </button>
         }
       />
-      <div className="p-detail-grid">
-        <article className="p-surface p-prose">
-          <h2>About this care option</h2>
-          <p>{r.description}</p>
-          <h3>Services</h3>
-          <p>{r.services}</p>
-          <h3>Practice & service location</h3>
-          <p>
-            {r.id === "mira-chen"
-              ? "Birch Family Practice · South Burlington sample location"
-              : r.id === "elena-rivera"
-                ? "Everyday Motion · South Burlington sample location"
-                : r.name + " · " + r.place + " sample location"}
-            . No real street address or contact is provided for this fictional
-            record.
-          </p>
-          <h3>Languages & visits</h3>
-          <p>
-            {r.languages} · {r.format}
-          </p>
-          <h3>New-patient status</h3>
-          <p>
-            {r.patients}. This is sample status, not appointment availability.
-            No booking calendar is connected.
-          </p>
+      <div className="p-stack-profile-action">
+        <StackButton id={"care:" + r.id} />
+      </div>
+      <div className="p-profile-facts">
+        <span>
+          <MapPin size={17} />
+          {r.neighborhood}
+        </span>
+        <span>{r.format}</span>
+        <span>{r.languages}</span>
+      </div>
+      <div className="p-detail-grid p-care-profile">
+        <article className="p-prose">
+          <section className="p-surface">
+            <Label>The story behind the care</Label>
+            <h2>
+              {r.role.includes("practice")
+                ? "A practice with a purpose."
+                : "A little about " + r.name.split(",")[0] + "."}
+            </h2>
+            <p>{r.story}</p>
+            <div className="p-founder-line">
+              <span className="p-avatar" aria-hidden="true">
+                {r.initials}
+              </span>
+              <div>
+                <strong>{r.founder}</strong>
+                <span>{r.since}</span>
+              </div>
+            </div>
+          </section>
+          <section className="p-surface">
+            <Label>How care feels here</Label>
+            <h2>A thoughtful, practical approach.</h2>
+            <p>{r.approach}</p>
+            <h3>Areas of focus</h3>
+            <ul>
+              {r.specialties.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </section>
+          <section className="p-surface">
+            <Label>Your first visit</Label>
+            <h2>Room to get to know you.</h2>
+            <p>{r.visit}</p>
+            <h3>The people around your care</h3>
+            <ul>
+              {r.team.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <PLink className="p-text-link" to="/learn/novum-iter">
+              Prepare for a useful health conversation
+            </PLink>
+          </section>
+          <section className="p-surface p-faq">
+            <h2>A few things you might wonder.</h2>
+            {r.faq.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </section>
         </article>
         <aside>
+          <div className="p-surface p-prose">
+            <Label>The practical details</Label>
+            <h2>{r.practice}</h2>
+            <dl className="p-practical-list">
+              <div>
+                <dt>Location</dt>
+                <dd>{r.neighborhood}</dd>
+              </div>
+              <div>
+                <dt>Office hours</dt>
+                <dd>{r.hours}</dd>
+              </div>
+              <div>
+                <dt>Visit format</dt>
+                <dd>{r.format}</dd>
+              </div>
+              <div>
+                <dt>Languages</dt>
+                <dd>{r.languages}</dd>
+              </div>
+              <div>
+                <dt>New patients</dt>
+                <dd>{r.patients}</dd>
+              </div>
+            </dl>
+            <p className="p-small">
+              Contact the practice to confirm current appointment availability.
+            </p>
+          </div>
           <div className="p-surface p-prose">
             <Label>Plan details matter</Label>
             <h2>Insurance: {r.network.toLowerCase()}</h2>
             <p>
               {profile.insurance
                 ? `Your entered plan: ${profile.insurance}.`
-                : "No exact plan and network are entered in your sample profile."}{" "}
+                : "Add your exact plan and network to your profile to keep them close at hand."}{" "}
               An insurer name alone does not establish participation in a
               particular network.
             </p>
             <p>
-              For a real practice, check the plan directory, then confirm the
-              clinician, service location, and exact plan with the practice
-              before care.
+              Check the plan directory, then confirm the clinician, service
+              location and exact plan with the practice before care.
             </p>
             <a
-              href="https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/find-action-plan/changing-health-insurance"
               className="p-text-link"
+              href="https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/find-action-plan/changing-health-insurance"
               target="_blank"
               rel="noreferrer"
             >
               CMS · Health insurance help
             </a>
-            <p className="p-small">
-              Source for this listing: Panacea synthetic fixture · Created Dec
-              11, 2026 · No real-world verification.
-            </p>
           </div>
           <div className="p-next">
-            <Label>Your next step in this demo</Label>
-            <h3>Build a care checklist.</h3>
+            <Label>Keep your questions together</Label>
+            <h3>A good fit is in the details.</h3>
             <ul>
-              <li>Confirm your exact plan and network.</li>
-              <li>Ask about referrals, fees and visit format.</li>
-              <li>
-                Ask whether new patients are accepted and how scheduling works.
-              </li>
-              <li>
-                If there is a membership fee, confirm its own agreement and
-                inclusions.
-              </li>
+              <li>Confirm your plan, referral requirements and visit fees.</li>
+              <li>Ask how follow-up questions and test results are handled.</li>
+              <li>Bring your medicine list and any outside reports.</li>
+              <li>Ask what a membership includes if the practice uses one.</li>
             </ul>
             <PLink className="p-text-link" to="/find-care?saved=1">
               Review your saved shortlist
@@ -2512,10 +2651,27 @@ function Resources() {
             <Label>Make everyday life easier</Label>
             <h2>Food, closer to home.</h2>
             <p>
-              Compare sample markets, grocers, and meal services around
-              Burlington, Vermont.
+              Discover markets, grocers, and meal services around Burlington,
+              Vermont.
             </p>
             <span className="p-text-link">Explore food resources</span>
+          </div>
+        </PLink>
+        <PLink className="p-resource-tile" to="/resources/movement">
+          <img
+            src={asset("strength")}
+            alt="A person practicing strength training"
+            width="800"
+            height="500"
+          />
+          <div>
+            <Label>Move, recover, repeat</Label>
+            <h2>Movement & Recovery.</h2>
+            <p>
+              Explore welcoming studios, gentle classes, and outdoor groups that
+              fit the way you want to move.
+            </p>
+            <span className="p-text-link">Explore movement & recovery</span>
           </div>
         </PLink>
       </div>
@@ -2637,6 +2793,11 @@ function SupplementDetail() {
         title={s.name}
         description={s.summary}
       />
+      {s.id !== "supplement-labels" && (
+        <div className="p-stack-profile-action">
+          <StackButton id={"supplements:" + s.id} />
+        </div>
+      )}
       <div className="p-detail-grid">
         <article className="p-surface p-prose">
           <h2>What to understand</h2>
@@ -2712,9 +2873,9 @@ function FoodIndex() {
         ]}
       />
       <Intro
-        eyebrow="Food & local resources · Sample directory"
+        eyebrow="Food & local resources"
         title="Everyday food. A little easier."
-        description="Compare fictional Vermont markets, grocers, and meal providers by the details that make them useful."
+        description="Meet the people feeding your neighborhood. Explore their menus, ingredients, and the stories behind the food."
       />
       <div className="p-search-row">
         {[
@@ -2757,9 +2918,9 @@ function FoodIndex() {
       </div>
       {profile.allergies && (
         <div className="p-note">
-          Your sample allergy note: {profile.allergies}. These listings have no
-          verified allergen handling. Confirm ingredients and cross-contact
-          directly; a dietary filter is not a safety filter.
+          Your allergy note: {profile.allergies}. Review each kitchen’s
+          ingredient and preparation details, and confirm cross-contact before
+          choosing.
         </div>
       )}
       <div className="p-card-grid">
@@ -2771,32 +2932,40 @@ function FoodIndex() {
           >
             <img
               src={asset(f.image)}
-              alt="Illustrative lifestyle photo; not the sample business"
+              alt={f.imageAlt}
               width="600"
               height="400"
             />
             <div>
-              <Label>Fictional {f.category.toLowerCase()}</Label>
+              <Label>{f.category}</Label>
               <h2>{f.name}</h2>
               <p>
                 {f.place}, VT · {f.delivery}
               </p>
               <p>{f.summary}</p>
-              <span className="p-text-link">View food resource details</span>
+              <div className="p-food-preview">
+                <span>{f.menu.length} menu favorites</span>
+                <span>
+                  From ${Math.min(...f.menu.map((d) => d.price)).toFixed(2)}
+                </span>
+              </div>
+              <p className="p-small">{f.tagline}</p>
+              <span className="p-text-link">
+                Meet the kitchen & explore the menu
+              </span>
             </div>
           </PLink>
         ))}
       </div>
       {!records.length && (
         <div className="p-empty">
-          <h2>No matches in this sample.</h2>
+          <h2>No matches just yet.</h2>
           <p>Choose a broader location, food preference, or delivery option.</p>
         </div>
       )}
       <p className="p-note">
-        Your profile location: {profile.location || "not provided"}. This sample
-        covers Burlington and South Burlington only. All businesses are
-        fictional. No ordering or verified allergen information is available.
+        Your profile location: {profile.location || "not provided"}. Currently
+        exploring Burlington and South Burlington.
       </p>
     </div>
   );
@@ -2804,7 +2973,14 @@ function FoodIndex() {
 function FoodDetail() {
   const { id } = useParams(),
     f = foods.find((f) => f.id === id);
+  const [filter, setFilter] = useState("All dishes");
   if (!f) return <Missing />;
+  const visible = f.menu.filter(
+    (d) =>
+      filter === "All dishes" ||
+      (filter === "Protein 20g+" && d.protein >= 20) ||
+      d.tags.includes(filter),
+  );
   return (
     <div className="p-container p-page">
       <Breadcrumb
@@ -2815,44 +2991,785 @@ function FoodDetail() {
         ]}
       />
       <Intro
-        eyebrow="Fictional food resource · Vermont sample"
+        eyebrow={f.category + " · " + f.place + ", Vermont"}
         title={f.name}
         description={f.summary}
+        action={
+          <a className="p-button" href="#vendor-menu">
+            Explore the menu
+          </a>
+        }
       />
-      <div className="p-detail-grid">
+      <div className="p-stack-profile-action">
+        <StackButton id={"food:" + f.id} />
+      </div>
+      <figure className="p-vendor-cover">
         <img
-          className="p-detail-photo"
           src={asset(f.image)}
-          alt="Illustrative food and lifestyle photography; not an actual vendor"
-          width="800"
-          height="650"
+          alt={f.imageAlt}
+          width="1400"
+          height="720"
+          fetchPriority="high"
         />
+        <figcaption>{f.tagline}</figcaption>
+      </figure>
+      <nav className="p-profile-jumps" aria-label="Vendor sections">
+        <a href="#vendor-story">Our story</a>
+        <a href="#vendor-menu">On the menu</a>
+        <a href="#vendor-details">Pickup & delivery</a>
+        <a href="#vendor-questions">Common questions</a>
+      </nav>
+      <section className="p-vendor-story" id="vendor-story">
+        <div>
+          <Label>Meet the people behind your food</Label>
+          <h2>{f.tagline}</h2>
+          <div className="p-founder-line">
+            <span className="p-founder-monogram" aria-hidden="true">
+              {f.name.charAt(0)}
+            </span>
+            <div>
+              <strong>{f.founder}</strong>
+              <span>
+                Founded {f.founded} · {f.place}, Vermont
+              </span>
+            </div>
+          </div>
+        </div>
+        <div>
+          {f.story.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <p className="p-vendor-philosophy">{f.philosophy}</p>
+          <div className="p-profile-tags">
+            {f.specialties.map((s) => (
+              <span key={s}>{s}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="vendor-menu" className="p-vendor-menu">
+        <div className="p-section-row">
+          <div>
+            <Label>Made for everyday life</Label>
+            <h2>On the menu.</h2>
+          </div>
+          <p>Seasonal favorites, with the details close at hand.</p>
+        </div>
+        <div className="p-topic-chips" aria-label="Filter menu">
+          {["All dishes", "Plant-based", "Vegetarian", "Protein 20g+"].map(
+            (v) => (
+              <button
+                key={v}
+                aria-pressed={filter === v}
+                onClick={() => setFilter(v)}
+              >
+                {v}
+              </button>
+            ),
+          )}
+        </div>
+        <p className="p-small p-nutrition-note">
+          Nutrition is estimated per listed serving and varies with ingredients
+          and portion size.
+        </p>
+        <div className="p-menu-grid">
+          {visible.map((d) => (
+            <DishCard key={d.id} dish={d} />
+          ))}
+        </div>
+        {!visible.length && (
+          <div className="p-empty">
+            <h3>No dishes match this filter.</h3>
+            <p>Choose another option to explore the rest of the menu.</p>
+          </div>
+        )}
+      </section>
+      <div className="p-detail-grid p-vendor-bottom" id="vendor-details">
         <article className="p-surface p-prose">
-          <h2>The practical details</h2>
+          <Label>The practical details</Label>
+          <h2>A little easier to plan.</h2>
+          <dl className="p-practical-list">
+            <div>
+              <dt>Find us</dt>
+              <dd>{f.neighborhood}</dd>
+            </div>
+            <div>
+              <dt>Opening hours</dt>
+              <dd>{f.hours}</dd>
+            </div>
+            <div>
+              <dt>How to order</dt>
+              <dd>{f.ordering}</dd>
+            </div>
+            <div>
+              <dt>Service area</dt>
+              <dd>{f.serviceArea}</dd>
+            </div>
+            <div>
+              <dt>Pickup & delivery fees</dt>
+              <dd>{f.deliveryFee}</dd>
+            </div>
+            <div>
+              <dt>Minimum order</dt>
+              <dd>{f.minimum}</dd>
+            </div>
+            <div>
+              <dt>Storage & reheating</dt>
+              <dd>{f.storage}</dd>
+            </div>
+          </dl>
+        </article>
+        <aside>
+          <section className="p-surface p-prose">
+            <Label>Ingredients & preparation</Label>
+            <h2>Allergen information</h2>
+            <p>{f.allergens}</p>
+            <p>
+              Ingredient lists describe the recipe. A dietary preference or
+              omitted ingredient does not establish freedom from cross-contact.
+            </p>
+          </section>
+          <section className="p-surface p-faq" id="vendor-questions">
+            <h2>Good questions.</h2>
+            {f.faq.map((q) => (
+              <details key={q.q}>
+                <summary>{q.q}</summary>
+                <p>{q.a}</p>
+              </details>
+            ))}
+          </section>
+        </aside>
+      </div>
+      <PLink className="p-text-link" to="/resources/food">
+        Compare other food resources
+      </PLink>
+    </div>
+  );
+}
+function DishCard({ dish: d }: { dish: Dish }) {
+  return (
+    <article className="p-dish-card p-surface">
+      <img
+        src={asset(d.image)}
+        alt={d.imageAlt}
+        width="800"
+        height="600"
+        loading="lazy"
+      />
+      <div className="p-dish-content">
+        <div className="p-profile-tags">
+          {d.tags.map((t) => (
+            <span key={t}>{t}</span>
+          ))}
+        </div>
+        <div className="p-dish-heading">
+          <h3>{d.name}</h3>
+          <span className="p-dish-price">${d.price.toFixed(2)}</span>
+        </div>
+        <p>{d.description}</p>
+        <div
+          className="p-macro-grid"
+          aria-label={"Estimated nutrition for " + d.name}
+        >
+          {[
+            [calories(d), "kcal"],
+            [d.protein + " g", "Protein"],
+            [d.carbs + " g", "Carbs"],
+            [d.fat + " g", "Fat"],
+          ].map(([v, l]) => (
+            <div key={l}>
+              <strong>{v}</strong>
+              <span>{l}</span>
+            </div>
+          ))}
+        </div>
+        <p className="p-small p-serving">
+          {d.serving} · {d.fiber} g fiber
+        </p>
+        <details className="p-dish-details">
+          <summary>Ingredients & allergens</summary>
+          <h4>Full ingredients</h4>
+          <p>{d.ingredients.join(", ")}.</p>
+          <h4>Recipe allergens</h4>
           <p>
-            {f.category} · {f.place}, Vermont
-          </p>
-          <p>
-            Service: {f.delivery}. Food types: {f.diet}.
-          </p>
-          <h3>Allergen information</h3>
-          <p>{f.allergens}</p>
-          <h3>What to confirm</h3>
-          <p>
-            For a real vendor, check the current menu or inventory, service
-            area, pickup times, delivery cost, and ingredient and cross-contact
-            information before choosing.
+            {d.allergens.length
+              ? d.allergens.join(", ")
+              : "No major allergens listed in the recipe. Shared-kitchen handling still applies."}
           </p>
           <p className="p-small">
-            Panacea synthetic fixture · Created Dec 11, 2026 · No real-world
-            verification. No contact or purchase flow exists for this fictional
-            business.
+            Confirm ingredients and cross-contact before choosing if you have a
+            food allergy.
           </p>
-          <PLink className="p-text-link" to="/resources/food">
-            Compare other food resources
-          </PLink>
-        </article>
+        </details>
       </div>
+    </article>
+  );
+}
+function MovementIndex() {
+  const [p, setP] = useSearchParams();
+  const category = p.get("category") || "All activities";
+  const visible = movementResources.filter(
+    (r) => category === "All activities" || r.category === category,
+  );
+  return (
+    <div className="p-container p-page">
+      <Breadcrumb
+        items={[
+          { label: "Wellness Resources", to: "/resources" },
+          { label: "Movement & Recovery" },
+        ]}
+      />
+      <Intro
+        eyebrow="Movement & Recovery"
+        title="Make room to move. And to rest."
+        description="Find a setting that feels like you: a welcoming strength studio, a gentle class, or good company on a familiar trail."
+      />
+      <div className="p-topic-chips" aria-label="Activity type">
+        {[
+          "All activities",
+          "Strength",
+          "Rest & mobility",
+          "Outdoor movement",
+        ].map((c) => (
+          <button
+            key={c}
+            aria-pressed={category === c}
+            onClick={() => {
+              const next = new URLSearchParams(p);
+              next.set("category", c);
+              setP(next, { replace: true });
+            }}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+      <div className="p-card-grid">
+        {visible.map((r) => (
+          <PLink
+            to={"/resources/movement/" + r.id}
+            key={r.id}
+            className="p-food-card p-surface"
+          >
+            <img
+              src={asset(r.image)}
+              alt={r.imageAlt}
+              width="700"
+              height="470"
+            />
+            <div>
+              <Label>
+                {r.category} · {r.place}
+              </Label>
+              <h2>{r.name}</h2>
+              <p>{r.summary}</p>
+              <p className="p-small">
+                {r.format} · From {r.offers[0].price}
+              </p>
+              <span className="p-text-link">
+                Meet the studio & explore sessions
+              </span>
+            </div>
+          </PLink>
+        ))}
+      </div>
+    </div>
+  );
+}
+function MovementDetail() {
+  const { id } = useParams(),
+    r = movementResources.find((r) => r.id === id);
+  if (!r) return <Missing />;
+  return (
+    <div className="p-container p-page">
+      <Breadcrumb
+        items={[
+          { label: "Wellness Resources", to: "/resources" },
+          { label: "Movement & Recovery", to: "/resources/movement" },
+          { label: r.name },
+        ]}
+      />
+      <Intro
+        eyebrow={r.category + " · " + r.place + ", Vermont"}
+        title={r.name}
+        description={r.summary}
+      />
+      <div className="p-stack-profile-action">
+        <StackButton id={"movement:" + r.id} />
+      </div>
+      <figure className="p-vendor-cover">
+        <img src={asset(r.image)} alt={r.imageAlt} width="1400" height="720" />
+        <figcaption>{r.tagline}</figcaption>
+      </figure>
+      <section className="p-vendor-story">
+        <div>
+          <Label>The people behind the practice</Label>
+          <h2>{r.tagline}</h2>
+          <div className="p-founder-line">
+            <div>
+              <strong>{r.founder}</strong>
+              <span>Founded {r.since}</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p>{r.story}</p>
+          <p className="p-vendor-philosophy">{r.approach}</p>
+        </div>
+      </section>
+      <section className="p-section">
+        <Label>Find your starting point</Label>
+        <h2>Ways to join in.</h2>
+        <div className="p-movement-offers">
+          {r.offers.map((o) => (
+            <article className="p-surface" key={o.name}>
+              <Label>{o.length}</Label>
+              <h3>{o.name}</h3>
+              <p>{o.description}</p>
+              <strong>{o.price}</strong>
+            </article>
+          ))}
+        </div>
+      </section>
+      <div className="p-detail-grid">
+        <section className="p-surface">
+          <Label>The practical details</Label>
+          <h2>Before your first visit.</h2>
+          <dl className="p-practical-list">
+            {[
+              ["Usual schedule", r.schedule],
+              ["What to bring", r.bring],
+              ["Format", r.format],
+              ["Access & options", r.access],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="p-small">
+            Confirm current sessions, prices and suitability with the organizer
+            before planning a visit.
+          </p>
+        </section>
+        <section className="p-surface p-faq">
+          <h2>A few good questions.</h2>
+          {r.faq.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </section>
+      </div>
+    </div>
+  );
+}
+const stackIcons = {
+  care: Heart,
+  food: Leaf,
+  movement: Activity,
+  measurements: Activity,
+  supplements: Bookmark,
+  learning: BookOpen,
+};
+function StackButton({ id }: { id: string }) {
+  const { stackIds, toggleStack } = useApp();
+  const active = stackIds.includes(id);
+  return (
+    <button
+      className="p-button p-secondary"
+      aria-pressed={active}
+      onClick={() => toggleStack(id)}
+    >
+      {active ? <Check size={17} /> : <Bookmark size={17} />}{" "}
+      {active ? "In your Wellness Stack" : "Add to Wellness Stack"}
+    </button>
+  );
+}
+function StackPage() {
+  const { profile, stackIds, toggleStack, stackNotes, setStackNotes, kit } =
+    useApp();
+  const [params, setParams] = useSearchParams();
+  const requested = params.get("view"),
+    view =
+      requested === "list" || requested === "neighborhood"
+        ? requested
+        : "orbit";
+  const [curating, setCurating] = useState(false),
+    [active, setActive] = useState<StackCategory | "all">("all"),
+    [mapSelected, setMapSelected] = useState("care:mira-chen");
+  const selected = stackResources.filter((r) => stackIds.includes(r.id));
+  const pins = selected.filter((r) => r.x !== undefined);
+  const focus = pins.find((r) => r.id === mapSelected) || pins[0];
+  function setView(next: string) {
+    const p = new URLSearchParams(params);
+    p.set("view", next);
+    setParams(p, { preventScrollReset: true });
+  }
+  function jump(category: StackCategory) {
+    setActive(category);
+    document.getElementById("stack-details")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  }
+  return (
+    <div className="p-container p-page p-stack-page">
+      <Breadcrumb items={[{ label: "Wellness Stack" }]} />
+      <Intro
+        eyebrow="Your life, connected"
+        title={`${profile.name}’s Wellness Stack`}
+        description="The people, places, food, and everyday practices that support the life you want to live. All together, with you at the center."
+        action={
+          <button
+            className="p-button p-secondary"
+            onClick={() => setCurating(true)}
+          >
+            <SlidersHorizontal size={17} />
+            Curate your stack
+          </button>
+        }
+      />
+      <div
+        className="p-stack-view-controls"
+        role="group"
+        aria-label="Stack presentation"
+      >
+        {[
+          ["orbit", "Around Me"],
+          ["list", "My List"],
+          ["neighborhood", "Near Home"],
+        ].map(([id, name]) => (
+          <button
+            key={id}
+            aria-pressed={view === id}
+            onClick={() => setView(id)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      {view === "orbit" && (
+        <section
+          className="p-stack-orbit"
+          aria-label="Your wellness resources arranged around you"
+        >
+          <svg
+            className="p-orbit-lines"
+            viewBox="0 0 1000 700"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <ellipse cx="500" cy="350" rx="300" ry="266" />
+            {[
+              [500, 84],
+              [800, 210],
+              [800, 490],
+              [500, 616],
+              [200, 490],
+              [200, 210],
+            ].map(([x, y], i) => (
+              <path key={i} d={`M500 350 Q${(500 + x) / 2} ${y} ${x} ${y}`} />
+            ))}
+          </svg>
+          <div className="p-stack-person">
+            <div className="p-person-halo">
+              <UserRound size={94} strokeWidth={0.8} />
+            </div>
+            <h2>{profile.name}</h2>
+            <p>{profile.goals}</p>
+            <PLink to="/my-health/profile">Your profile</PLink>
+          </div>
+          {stackCategories.map((c, i) => {
+            const Icon = stackIcons[c.id],
+              count = selected.filter((r) => r.category === c.id).length;
+            return (
+              <button
+                key={c.id}
+                className={"p-stack-node p-node-" + i}
+                onClick={() => jump(c.id)}
+                aria-label={c.short + ": " + count + " " + c.unit}
+              >
+                <Icon size={24} strokeWidth={1.2} />
+                <strong>{c.short}</strong>
+                <span>
+                  {count} {c.unit}
+                </span>
+              </button>
+            );
+          })}
+          <span className="p-orbit-caption">
+            A full life has more than one kind of support.
+          </span>
+        </section>
+      )}
+      {view === "neighborhood" && (
+        <section className="p-neighborhood">
+          <div
+            className="p-neighborhood-map"
+            aria-label="A conceptual neighborhood view of your resources"
+          >
+            <div className="p-neighborhood-ground" aria-hidden="true">
+              <span className="p-lake-shape" />
+              <span className="p-map-road p-road-a" />
+              <span className="p-map-road p-road-b" />
+              <span className="p-map-road p-road-c" />
+              <span className="p-map-park" />
+            </div>
+            <div className="p-map-home">
+              <UserRound size={24} />
+              <strong>Home</strong>
+              <span>{profile.name}</span>
+            </div>
+            {pins.map((r) => {
+              const Icon = stackIcons[r.category];
+              return (
+                <button
+                  className={
+                    "p-map-pin" +
+                    (focus?.id === r.id ? " p-map-pin-active" : "")
+                  }
+                  key={r.id}
+                  style={{ left: r.x + "%", top: r.y + "%" }}
+                  onClick={() => setMapSelected(r.id)}
+                  aria-label={r.name + ", " + r.time}
+                >
+                  <Icon size={17} />
+                  <span>{r.name}</span>
+                </button>
+              );
+            })}
+            <div className="p-map-key">
+              <span>Care</span>
+              <span>Food</span>
+              <span>Movement</span>
+            </div>
+          </div>
+          <aside className="p-neighborhood-inspector">
+            {focus ? (
+              <>
+                <Label>Around your home</Label>
+                <h2>{focus.name}</h2>
+                <p>{focus.subtitle}</p>
+                <div className="p-travel-time">
+                  <MapPin size={20} />
+                  <strong>
+                    {focus.time === "To your door"
+                      ? focus.time
+                      : "About " + focus.time}
+                  </strong>
+                </div>
+                <p>{focus.place}</p>
+                <p>{stackNotes[focus.id] || focus.routine}</p>
+                <PLink className="p-text-link" to={focus.route}>
+                  Explore this resource
+                </PLink>
+              </>
+            ) : (
+              <>
+                <h2>A place for your people.</h2>
+                <p>
+                  Add a care practice, kitchen, or movement resource to see it
+                  around home.
+                </p>
+                <button className="p-button" onClick={() => setCurating(true)}>
+                  Add a resource
+                </button>
+              </>
+            )}
+            <p className="p-small">
+              Burlington-area planning view. Relative positions and travel times
+              are illustrative, rather than live routes or directions.
+            </p>
+          </aside>
+        </section>
+      )}
+      <section className="p-stack-details" id="stack-details">
+        <div className="p-section-row">
+          <div>
+            <Label>
+              {view === "list"
+                ? "The complete picture"
+                : "The details, close at hand"}
+            </Label>
+            <h2>
+              {view === "list"
+                ? "Your stack, simply listed."
+                : "What surrounds you."}
+            </h2>
+          </div>
+          <button className="p-text-link" onClick={() => setCurating(true)}>
+            Add or remove resources
+          </button>
+        </div>
+        <div className="p-topic-chips" aria-label="Stack areas">
+          <button
+            aria-pressed={active === "all"}
+            onClick={() => setActive("all")}
+          >
+            All six areas
+          </button>
+          {stackCategories.map((c) => (
+            <button
+              key={c.id}
+              aria-pressed={active === c.id}
+              onClick={() => setActive(c.id)}
+            >
+              {c.short}
+            </button>
+          ))}
+        </div>
+        {!selected.length && (
+          <div className="p-empty">
+            <h3>Your stack can start small.</h3>
+            <p>
+              Add one person, place, or practice that makes everyday life a
+              little better.
+            </p>
+            <button className="p-button" onClick={() => setCurating(true)}>
+              Choose a resource
+            </button>
+          </div>
+        )}
+        <div className="p-stack-category-grid">
+          {stackCategories
+            .filter((c) => active === "all" || c.id === active)
+            .map((c) => {
+              const entries = selected.filter((r) => r.category === c.id),
+                Icon = stackIcons[c.id];
+              return (
+                <section className="p-stack-category" key={c.id}>
+                  <div className="p-stack-category-title">
+                    <Icon size={22} strokeWidth={1.2} />
+                    <div>
+                      <h3>{c.name}</h3>
+                      <p>{c.line}</p>
+                    </div>
+                  </div>
+                  {entries.length ? (
+                    entries.map((r) => (
+                      <article className="p-stack-item p-surface" key={r.id}>
+                        <div className="p-stack-item-top">
+                          <div>
+                            <Label>{r.subtitle}</Label>
+                            <h4>
+                              <PLink to={r.route}>{r.name}</PLink>
+                            </h4>
+                          </div>
+                          <button
+                            className="p-icon-button"
+                            aria-label={"Remove " + r.name + " from stack"}
+                            onClick={() => toggleStack(r.id)}
+                          >
+                            <X size={17} />
+                          </button>
+                        </div>
+                        <p>{r.description}</p>
+                        <p className="p-small">{r.detail}</p>
+                        <div className="p-stack-routine">
+                          <strong>Your rhythm</strong>
+                          <p>{stackNotes[r.id] || r.routine}</p>
+                        </div>
+                        {r.category === "food" && (
+                          <div className="p-stack-food-rotation">
+                            <strong>On the menu</strong>
+                            {foods
+                              .find((f) => "food:" + f.id === r.id)
+                              ?.menu.slice(0, 2)
+                              .map((d) => (
+                                <div key={d.id}>
+                                  <img
+                                    src={asset(d.image)}
+                                    alt={d.imageAlt}
+                                    width="100"
+                                    height="100"
+                                    loading="lazy"
+                                  />
+                                  <div>
+                                    <span>{d.name}</span>
+                                    <small>
+                                      {calories(d)} kcal · {d.protein} g protein
+                                      · {d.carbs} g carbs · {d.fat} g fat
+                                    </small>
+                                  </div>
+                                </div>
+                              ))}
+                          </div>
+                        )}
+                        <details className="p-stack-note-editor">
+                          <summary>Edit your routine note</summary>
+                          <label className="p-field">
+                            What belongs in your everyday rhythm?
+                            <textarea
+                              value={stackNotes[r.id] ?? r.routine}
+                              maxLength={350}
+                              onChange={(e) =>
+                                setStackNotes({
+                                  ...stackNotes,
+                                  [r.id]: e.target.value,
+                                })
+                              }
+                            />
+                          </label>
+                          <p className="p-small">Saved in this browser tab.</p>
+                        </details>
+                        <PLink className="p-text-link" to={r.route}>
+                          View the full details
+                        </PLink>
+                      </article>
+                    ))
+                  ) : (
+                    <div className="p-stack-empty-area">
+                      <p>Nothing here yet. A little room to grow.</p>
+                      <button
+                        className="p-text-link"
+                        onClick={() => setCurating(true)}
+                      >
+                        Choose a resource
+                      </button>
+                    </div>
+                  )}
+                </section>
+              );
+            })}
+        </div>
+      </section>
+      {curating && (
+        <Modal title="Make this stack yours" close={() => setCurating(false)}>
+          <p>
+            Keep the people, places and references that belong in your everyday
+            life. Add or remove a resource at any time.
+          </p>
+          <div className="p-stack-curator">
+            {stackCategories.map((c) => (
+              <fieldset key={c.id}>
+                <legend>{c.short}</legend>
+                {stackResources
+                  .filter((r) => r.category === c.id)
+                  .map((r) => (
+                    <label className="p-checkbox" key={r.id}>
+                      <input
+                        type="checkbox"
+                        checked={stackIds.includes(r.id)}
+                        onChange={() => toggleStack(r.id)}
+                      />
+                      <span>
+                        <strong>{r.name}</strong>
+                        <small>{r.subtitle}</small>
+                      </span>
+                    </label>
+                  ))}
+              </fieldset>
+            ))}
+          </div>
+          <button className="p-button" onClick={() => setCurating(false)}>
+            Return to your stack
+          </button>
+        </Modal>
+      )}
     </div>
   );
 }
