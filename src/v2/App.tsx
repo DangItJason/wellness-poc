@@ -1699,7 +1699,7 @@ function Results() {
                   part of a bigger story.{" "}
                   {Math.abs(sinceFirst) < 0.00001
                     ? "This is the first measurement in the displayed sample history."
-                    : `Compared with ${displayDate(points[0].date)}, your ${m.name.toLowerCase()} is ${Math.abs(sinceFirst).toFixed(m.precision ?? 0)} ${m.unit} ${sinceFirst > 0 ? "higher" : "lower"}.`}
+                    : `Compared with ${displayDate(points[0].date)}, your ${m.name} is ${Math.abs(sinceFirst).toFixed(m.precision ?? 0)} ${m.unit} ${sinceFirst > 0 ? "higher" : "lower"}.`}
                 </p>
                 <p>{peer.meaning}</p>
                 <div className="p-personal-facts">
