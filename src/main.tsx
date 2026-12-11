@@ -15,6 +15,17 @@ import {
   HealthOverview,
 } from "./pages-main";
 import { Results } from "./pages-results";
+import { V2App } from "./v2/App";
+import { useLocation } from "react-router-dom";
+import "./versions.css";
+function VersionedApp() {
+  const { pathname } = useLocation();
+  return pathname === "/v2" || pathname.startsWith("/v2/") ? (
+    <V2App />
+  ) : (
+    <App />
+  );
+}
 function App() {
   const [saved, setSaved] = useState<string[]>(() => {
     try {
@@ -69,7 +80,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <BrowserRouter basename={base || "/"}>
-      <App />
+      <VersionedApp />
     </BrowserRouter>
   </React.StrictMode>,
 );

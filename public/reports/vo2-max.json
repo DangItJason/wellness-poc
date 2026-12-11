@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "type": "vo2-max",
+  "date": "2026-12-10",
+  "source": "Panacea fictional demonstration report",
+  "method": "Synthetic treadmill CPET",
+  "rows": [
+    {
+      "id": "vo2",
+      "value": "31.1",
+      "unit": "mL/kg/min"
+    }
+  ]
+}

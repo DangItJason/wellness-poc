@@ -1,0 +1,31 @@
+name: Verify V1 and V2
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:fixtures
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: npm run build
+        env:
+          BASE_PATH: /wellness-poc/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: panacea-v2-verification
+          path: |
+            playwright-report/
+            test-results/
+            dist/
+          retention-days: 14

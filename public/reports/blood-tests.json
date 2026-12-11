@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "type": "blood-tests",
+  "date": "2026-12-10",
+  "source": "Panacea fictional demonstration report",
+  "method": "Synthetic laboratory; each analyte uses its sample method",
+  "rows": [
+    {
+      "id": "ldl",
+      "value": "118",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "total",
+      "value": "202",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "hdl",
+      "value": "64",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "triglycerides",
+      "value": "100",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "hba1c",
+      "value": "5.4",
+      "unit": "%"
+    },
+    {
+      "id": "glucose",
+      "value": "92",
+      "unit": "mg/dL"
+    }
+  ]
+}

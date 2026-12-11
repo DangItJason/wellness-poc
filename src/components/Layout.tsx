@@ -8,6 +8,7 @@ import {
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BRAND } from "../config";
 import { metadataForPath } from "../metadata";
+import { VersionSwitch } from "../VersionSwitch";
 export function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -93,6 +94,7 @@ export function Layout({ children }: { children: ReactNode }) {
           >
             {open ? <X /> : <Menu />}
           </button>
+          <VersionSwitch />
         </div>
         {open && (
           <div ref={menuRef} className="mobile-menu" id="mobile-menu">
