@@ -1189,6 +1189,7 @@
   font-size: 14px;
 }
 .p-context-grid {
+  align-items: start;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
@@ -1231,6 +1232,130 @@
 }
 .p-personal-context .p-actions {
   margin-top: 22px;
+}
+.p-peer-stats,
+.p-personal-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 24px 0;
+}
+.p-peer-stats span {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.p-peer-stats strong {
+  display: block;
+  font-size: clamp(22px, 3vw, 34px);
+  overflow-wrap: anywhere;
+}
+.p-peer-stats small {
+  font-size: 12px;
+  font-weight: 400;
+}
+.p-peer-position {
+  font-weight: 700;
+}
+.p-assessment-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--p-soft);
+  border: 1px solid var(--p-line);
+  border-radius: var(--p-radius);
+  padding: 24px;
+  margin: 28px 0;
+}
+.p-assessment-link > svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.p-assessment-link strong {
+  display: block;
+  font-size: 17px;
+}
+.p-assessment-link p {
+  font-size: 14px;
+  margin: 8px 0 14px;
+}
+.p-assessment-compact {
+  padding: 18px;
+  margin: 22px 0;
+}
+.p-assessment-link .p-text-link {
+  font-size: 14px;
+}
+.p-testing-filter {
+  max-width: 350px;
+  margin: 28px 0;
+}
+.p-testing-cards {
+  display: grid;
+  gap: 24px;
+  margin: 24px 0;
+}
+.p-testing-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  padding: 32px;
+}
+.p-testing-card h2 {
+  font-size: 30px;
+  margin: 16px 0;
+}
+.p-testing-card h3 {
+  font-size: 23px;
+  margin-bottom: 16px;
+}
+.p-testing-card p,
+.p-testing-card li {
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+.p-testing-card h4 {
+  margin: 18px 0 10px;
+}
+.p-testing-card ul {
+  padding-left: 22px;
+}
+.p-testing-card details {
+  margin-top: 24px;
+}
+.p-testing-card .p-actions {
+  margin-top: 24px;
+}
+.p-testing-directory-link {
+  display: inline-block;
+  margin-bottom: 28px;
+}
+@media (max-width: 768px) {
+  .p-testing-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 24px;
+  }
+}
+.p-illustrative-note {
+  border-top: 1px solid var(--p-line);
+  padding-top: 16px;
+}
+.p-personal-facts > div {
+  border-top: 1px solid var(--p-line);
+  padding-top: 16px;
+}
+.p-personal-facts strong {
+  font-size: 13px;
+}
+.p-personal-facts p {
+  margin-top: 8px;
+}
+@media (max-width: 600px) {
+  .p-personal-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .p-field {
   display: flex;

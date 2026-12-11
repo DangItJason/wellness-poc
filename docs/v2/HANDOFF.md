@@ -86,3 +86,9 @@ Movement & Recovery adds three local-resource profiles with session formats, pri
 `/v2/stack` brings selected resources into one personal page. Around Me is a person-centered orbit; My List provides all resource summaries and editable routine notes; Near Home provides a schematic neighborhood with approximate planning distances. The map is not geocoded, live routing, or directions. All three views share the same session-persisted selections and notes. Profile pages can add or remove their resource from the stack. Supplement entries are saved references with dose/timing left unentered, not individualized regimens.
 
 New pure content sources: `profiles.ts`, `movement.ts`, `stack.ts`. All are scoped to V2, and the five appearances share the same records and state.
+
+### Personal context and testing discovery · December 11
+
+- All 12 sample measurements now have explicit invented peer medians and middle-50% bands for women ages 50–54, plus personal explanations, trends, routines, and measurement-specific questions. `illustrativeContext.ts` contains design fixtures, not sourced medical statistics. The visible note explains this and what a future validated dataset must provide. No percentile, clinical target, or ancestry adjustment is calculated. Imported reports and unmatched profiles do not receive these invented comparisons.
+- Default Jo Ann profile now includes self-described White / European ancestry; existing session profiles remain intact. Ancestry is displayed as context only. Menopause wording no longer contradicts the profile.
+- Result-adjacent update cards lead directly to an assessment-filtered `/v2/resources/testing` directory. Matching article links and a Care Directory cross-link connect education, results, testing, and care. Testing has three prototype practice profiles, sample fees, visit details, method questions, and Wellness Stack saves. No appointment request or live availability is represented.

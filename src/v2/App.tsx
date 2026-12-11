@@ -58,10 +58,12 @@ import {
   type Profile,
   type Report,
 } from "./model";
+import { illustrativeNote, illustrativePeer } from "./illustrativeContext";
 import "./styles.css";
 import "./profiles.css";
 import { calories, type Dish } from "./profiles";
 import { movementResources } from "./movement";
+import { testingTypes, testingResources } from "./testing";
 import {
   initialStack,
   stackCategories,
@@ -280,6 +282,7 @@ export function V2App() {
       "/v2/find-care": "Care Directory",
       "/v2/resources": "Wellness Resources",
       "/v2/stack": "Wellness Stack",
+      "/v2/resources/testing": "Local Health Testing",
     };
     document.title = `${groupTitles[location.pathname.replace(/\/$/, "")] || (title === "v2" ? "More life. More you." : title.replaceAll("-", " "))} — Panacea`;
   }, [location.pathname]);
@@ -406,6 +409,7 @@ export function V2App() {
             <Route path="/v2/find-care" element={<Care />} />
             <Route path="/v2/find-care/:id" element={<CareDetail />} />
             <Route path="/v2/resources" element={<Resources />} />
+            <Route path="/v2/resources/testing" element={<TestingIndex />} />
             <Route path="/v2/resources/movement" element={<MovementIndex />} />
             <Route
               path="/v2/resources/movement/:id"
@@ -1007,6 +1011,11 @@ function Guide() {
               </p>
             ))}
           </section>
+          {["numeri-narrant", "inter-omnia"].includes(a.slug) && (
+            <AssessmentLink
+              kind={a.slug === "numeri-narrant" ? "dexa" : "blood-tests"}
+            />
+          )}
           <div className="p-next">
             <Label>A useful next step</Label>
             <h3>
@@ -1088,9 +1097,10 @@ function MeasurementGuide({
               <p>
                 Laboratory reference intervals, screening thresholds, and
                 population percentiles answer different questions. None is
-                automatically your treatment goal. This prototype shows missing
-                comparison data openly rather than estimating an unsupported
-                demographic percentile.
+                automatically your treatment goal. The sample result pages
+                include clearly labeled, invented peer comparisons to
+                demonstrate the experience. These are separate from sourced
+                clinical guidance.
               </p>
               {glucoseContext(m.id, m.values[2]) && (
                 <blockquote>
@@ -1130,6 +1140,7 @@ function MeasurementGuide({
               clinical reviewer or individual care recommendation is implied.
             </p>
           </section>
+          <AssessmentLink kind={list[0].kind} />
           <div className="p-next">
             <Label>See it in context</Label>
             <h3>See the full report.</h3>
@@ -1476,6 +1487,9 @@ function Results() {
     : dates.map((date, i) => ({ date, value: m.values[i] }));
   const age = ageAt(profile.birthdate, date);
   const clinical = glucoseContext(m.id, val);
+  const peer = illustrativePeer(m.id, age, profile.sex, !!imported);
+  const delta = peer ? val - peer.median : 0;
+  const sinceFirst = val - points[0].value;
   function update(key: string, value: string) {
     const next = new URLSearchParams(p);
     next.set(key, value);
@@ -1566,6 +1580,7 @@ function Results() {
               <small>{m.unit}</small>
             </div>
             <p>{m.definition}</p>
+            <AssessmentLink kind={kind} compact />
             <button
               className="p-text-link p-explain"
               onClick={() => setExplain(true)}
@@ -1616,22 +1631,95 @@ function Results() {
               )}
             </article>
             <article className="p-surface">
-              <Label>Population context</Label>
-              <h3>A comparison worth trusting.</h3>
-              <p>
-                No compatible, verified population comparison is implemented for
-                this result. No age-, sex-, or ancestry-specific percentile is
-                estimated.
-              </p>
-              <p className="p-small">
-                A population median would describe a group. It would not
-                establish your personal goal.
-              </p>
+              <Label>Illustrative peer comparison</Label>
+              <h3>
+                {peer
+                  ? "Your number, in company."
+                  : "Choose a compatible comparison."}
+              </h3>
+              {peer ? (
+                <>
+                  <p>
+                    Invented comparison group: women ages 50–54. Age at this
+                    measurement: {age}.
+                  </p>
+                  <div className="p-peer-stats">
+                    <div>
+                      <span>Your result</span>
+                      <strong>
+                        {val.toFixed(precision)} <small>{m.unit}</small>
+                      </strong>
+                    </div>
+                    <div>
+                      <span>Made-up peer median</span>
+                      <strong>
+                        {peer.median.toFixed(m.precision ?? 0)}{" "}
+                        <small>{m.unit}</small>
+                      </strong>
+                    </div>
+                  </div>
+                  <p className="p-peer-position">
+                    {Math.abs(delta) < 0.00001
+                      ? "At the invented peer median."
+                      : `${Math.abs(delta).toFixed(m.precision ?? 0)} ${m.unit} ${delta > 0 ? "above" : "below"} the invented peer median.`}
+                  </p>
+                  <p>
+                    Invented middle 50% of peers: {peer.band[0]}–{peer.band[1]}{" "}
+                    {m.unit}.{" "}
+                    {val < peer.band[0]
+                      ? "Your result sits below this illustrative band."
+                      : val > peer.band[1]
+                        ? "Your result sits above this illustrative band."
+                        : "Your result sits within this illustrative band."}{" "}
+                    Higher or lower does not automatically mean healthier.
+                  </p>
+                </>
+              ) : (
+                <p>
+                  {imported
+                    ? "Invented peer figures are not applied to imported reports."
+                    : "This design example covers women ages 50–54 only. An applicable comparison would need a sourced dataset for this profile."}
+                </p>
+              )}
+              <p className="p-small p-illustrative-note">{illustrativeNote}</p>
             </article>
           </section>
           <section className="p-personal-context">
-            <Label>What matters for {profile.name}</Label>
-            <h3>The details around the number.</h3>
+            <Label>Your personal context</Label>
+            <h3>What this means for you, {profile.name}.</h3>
+            {peer && (
+              <div className="p-personal-story">
+                <p className="p-small">
+                  <strong>
+                    Illustrative explanation · sample reports and profile
+                  </strong>
+                </p>
+                <p>
+                  At {age}, with a goal to “{profile.goals},” your result is one
+                  part of a bigger story.{" "}
+                  {Math.abs(sinceFirst) < 0.00001
+                    ? "This is the first measurement in the displayed sample history."
+                    : `Compared with ${displayDate(points[0].date)}, your ${m.name.toLowerCase()} is ${Math.abs(sinceFirst).toFixed(m.precision ?? 0)} ${m.unit} ${sinceFirst > 0 ? "higher" : "lower"}.`}
+                </p>
+                <p>{peer.meaning}</p>
+                <div className="p-personal-facts">
+                  <div>
+                    <strong>Your movement</strong>
+                    <p>{profile.activity}</p>
+                  </div>
+                  <div>
+                    <strong>Your recovery</strong>
+                    <p>{profile.sleep}</p>
+                  </div>
+                </div>
+                <p className="p-small">
+                  Self-described ancestry: {profile.ancestry || "not entered"}.
+                  The invented comparison is matched on age and sex only.
+                  Ancestry does not adjust your result or set a health target
+                  here.
+                </p>
+              </div>
+            )}
             <p>{m.limits}</p>
             {kind === "dexa" && ["tscore", "zscore", "bmd"].includes(m.id) && (
               <p>
@@ -1657,8 +1745,10 @@ function Results() {
             <div className="p-question">
               <strong>A question to bring</strong>
               <p>
-                “What other information would help us interpret this result, and
-                is there a reason to repeat or follow up on it?”
+                “
+                {peer?.question ||
+                  "What other information would help us interpret this result, and is there a reason to repeat or follow up on it?"}
+                ”
               </p>
             </div>
             <div className="p-actions">
@@ -1855,7 +1945,7 @@ function ProfilePage() {
             {field(
               "ancestry",
               "Self-described ancestry (optional)",
-              "No ancestry-matched comparison is implemented. Leave blank or enter “prefer not to say”.",
+              "Optional profile context. The illustrative peer comparison uses age and sex, without an ancestry adjustment.",
             )}
             {field(
               "diagnoses",
@@ -2308,6 +2398,12 @@ function Care() {
           approach and the practical details that make a good fit.
         </p>
       </div>
+      <PLink
+        className="p-text-link p-testing-directory-link"
+        to="/resources/testing"
+      >
+        Looking for a test? Explore local VO₂, DXA, and blood-work services
+      </PLink>
       <div className="p-directory-layout">
         <aside className="p-filter-panel">
           <div className="p-section-row">
@@ -2616,6 +2712,156 @@ function CareDetail() {
     </div>
   );
 }
+function AssessmentLink({
+  kind,
+  compact = false,
+}: {
+  kind: Kind;
+  compact?: boolean;
+}) {
+  const offer = testingTypes[kind];
+  return (
+    <aside
+      className={"p-assessment-link" + (compact ? " p-assessment-compact" : "")}
+      aria-label="Update this measurement"
+    >
+      <Activity size={22} aria-hidden="true" />
+      <div>
+        <strong>{offer.prompt}</strong>
+        <p>{offer.description}</p>
+        <PLink
+          className="p-text-link"
+          to={"/resources/testing?assessment=" + kind}
+        >
+          Find local {kind === "blood-tests" ? "blood work" : offer.name}{" "}
+          <span aria-hidden="true">→</span>
+        </PLink>
+      </div>
+    </aside>
+  );
+}
+function TestingIndex() {
+  const [p, setP] = useSearchParams();
+  const { profile } = useApp();
+  const selection = p.get("assessment") || "all";
+  const selected = selection in testingTypes ? (selection as Kind) : "all";
+  const visible = testingResources.filter(
+    (r) => selected === "all" || r.type === selected,
+  );
+  return (
+    <div className="p-container p-page">
+      <Breadcrumb
+        items={[
+          { label: "Wellness Resources", to: "/resources" },
+          { label: "Local Health Testing" },
+        ]}
+      />
+      <Intro
+        eyebrow="A fresh measurement, a clearer conversation"
+        title="Health testing, close to home."
+        description="Find a place for your next assessment. Compare what is measured, how the visit works, and the questions to ask before you book."
+      />
+      <div className="p-directory-callout">
+        <MapPin size={22} />
+        <p>
+          Burlington & South Burlington, Vermont · Your profile:{" "}
+          {profile.location || "location not entered"}. This preview uses a
+          fixed local directory.
+        </p>
+      </div>
+      <label className="p-field p-testing-filter">
+        Assessment type
+        <select
+          value={selected}
+          onChange={(e) => {
+            const n = new URLSearchParams(p);
+            n.set("assessment", e.target.value);
+            setP(n, { preventScrollReset: true });
+          }}
+        >
+          <option value="all">All assessments</option>
+          {Object.entries(testingTypes).map(([key, t]) => (
+            <option key={key} value={key}>
+              {t.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p className="p-small">
+        {visible.length}{" "}
+        {visible.length === 1 ? "local option" : "local options"} · Preview fees
+        below; confirm current pricing, suitability, and availability before a
+        visit.
+      </p>
+      <div className="p-testing-cards">
+        {visible.map((r) => (
+          <article className="p-surface p-testing-card" key={r.id} id={r.id}>
+            <div>
+              <Label>{r.category}</Label>
+              <h2>{r.name}</h2>
+              <p>
+                <MapPin size={16} aria-hidden="true" /> {r.place}
+              </p>
+              <p>{r.summary}</p>
+              <dl className="p-practical-list">
+                <div>
+                  <dt>Assessment</dt>
+                  <dd>{r.format}</dd>
+                </div>
+                <div>
+                  <dt>Visit length</dt>
+                  <dd>{r.duration}</dd>
+                </div>
+                <div>
+                  <dt>Sample fee</dt>
+                  <dd>{r.price}</dd>
+                </div>
+              </dl>
+              <StackButton id={"testing:" + r.id} />
+            </div>
+            <div>
+              <h3>A little about the practice</h3>
+              <p>{r.story}</p>
+              <details>
+                <summary>Visit details & questions to ask</summary>
+                <h4>What the visit includes</h4>
+                <ul>
+                  {r.includes.map((i) => (
+                    <li key={i}>{i}</li>
+                  ))}
+                </ul>
+                <h4>Before you go</h4>
+                <p>{r.preparation}</p>
+                <p>{r.confirm}</p>
+                <p>
+                  Contact the practice to confirm availability, exact service,
+                  total fees, and any ordering or referral requirements.
+                  Appointment requests are not enabled in this preview.
+                </p>
+              </details>
+              <div className="p-actions">
+                <PLink className="p-text-link" to={"/my-health/" + r.type}>
+                  Review your current report
+                </PLink>
+                <PLink
+                  className="p-text-link"
+                  to="/find-care?type=Primary%20care"
+                >
+                  Discuss timing with a care provider
+                </PLink>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="p-note">
+        A comparison starts with a clear question. Peer position alone does not
+        determine whether another test is needed. Confirm the purpose and timing
+        with your care team.
+      </div>
+    </div>
+  );
+}
 function Resources() {
   return (
     <div className="p-container p-page">
@@ -2623,7 +2869,7 @@ function Resources() {
       <Intro
         eyebrow="Wellness in everyday life"
         title="Useful things, thoughtfully considered."
-        description="A place for ingredient education and practical food discovery, with evidence, ingredients, and the details that matter kept separate."
+        description="Local testing, everyday food, movement, and ingredient education—with the practical details close at hand."
       />
       <div className="p-resource-grid">
         <PLink className="p-resource-tile" to="/resources/supplements">
@@ -2655,6 +2901,20 @@ function Resources() {
               Vermont.
             </p>
             <span className="p-text-link">Explore food resources</span>
+          </div>
+        </PLink>
+        <PLink className="p-resource-tile" to="/resources/testing">
+          <div className="p-ingredient-visual" aria-hidden="true">
+            <Activity size={100} strokeWidth={0.6} />
+          </div>
+          <div>
+            <Label>A fresh starting point</Label>
+            <h2>Health testing, close to home.</h2>
+            <p>
+              Explore local VO₂ assessments, DXA scans, and blood-work
+              collection. Compare methods, visit details, and sample fees.
+            </p>
+            <span className="p-text-link">Find local health testing</span>
           </div>
         </PLink>
         <PLink className="p-resource-tile" to="/resources/movement">
@@ -3507,21 +3767,19 @@ function StackPage() {
                 <strong>{c.short}</strong>
                 <span className="p-node-names">
                   {entries.length ? (
-                    entries
-                      .slice(0, 2)
-                      .map((r) => (
-                        <span key={r.id}>
-                          {(
-                            {
-                              "measurements:blood": "Blood biomarkers",
-                              "measurements:dxa": "DXA scan",
-                              "measurements:fitness": "VO₂peak",
-                              "learning:strength": "Everyday strength",
-                              "learning:sleep": "An evening routine",
-                            } as Record<string, string>
-                          )[r.id] || r.name.split(",")[0]}
-                        </span>
-                      ))
+                    entries.slice(0, 2).map((r) => (
+                      <span key={r.id}>
+                        {(
+                          {
+                            "measurements:blood": "Blood biomarkers",
+                            "measurements:dxa": "DXA scan",
+                            "measurements:fitness": "VO₂peak",
+                            "learning:strength": "Everyday strength",
+                            "learning:sleep": "An evening routine",
+                          } as Record<string, string>
+                        )[r.id] || r.name.split(",")[0]}
+                      </span>
+                    ))
                   ) : (
                     <span>A little room to grow</span>
                   )}

@@ -112,3 +112,20 @@ test("personal stack starts with resolvable resources in all six areas", async (
       ),
     );
 });
+
+test("invented peer comparisons cover every sample metric and never apply to imports or unmatched ages", async () => {
+  const { illustrativePeer, illustrativePeers, illustrativeNote } =
+    await import("../src/v2/illustrativeContext.ts");
+  const { measures } = await import("../src/v2/model.ts");
+  assert.match(illustrativeNote, /made up/);
+  for (const metric of measures) {
+    const peer = illustrativePeer(metric.id, 52, "Female", false);
+    assert.ok(peer);
+    assert.ok(peer.band[0] <= peer.median && peer.median <= peer.band[1]);
+    assert.equal(illustrativePeer(metric.id, 52, "Female", true), undefined);
+    assert.equal(illustrativePeer(metric.id, 64, "Female", false), undefined);
+    assert.equal(illustrativePeer(metric.id, null, "Female", false), undefined);
+    assert.equal(illustrativePeer(metric.id, 52, "Male", false), undefined);
+  }
+  assert.equal(Object.keys(illustrativePeers).length, measures.length);
+});

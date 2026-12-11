@@ -24,6 +24,7 @@ const routes = [
     "find-care/mira-chen",
     "find-care/elena-rivera",
     "resources",
+    "resources/testing",
     "resources/movement",
     "resources/movement/north-shore-strength",
     "resources/movement/the-slow-room",
