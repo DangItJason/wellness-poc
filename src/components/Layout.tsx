@@ -8,6 +8,7 @@ import {
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BRAND } from "../config";
 import { metadataForPath } from "../metadata";
+import { VersionSwitch } from "../VersionSwitch";
 export function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -83,6 +84,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <Link className="membership" to="/primary-care">
             Become a Member <ArrowUpRight size={17} />
           </Link>
+          <VersionSwitch />
           <button
             ref={toggleRef}
             className="menu-toggle"

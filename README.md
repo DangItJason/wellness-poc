@@ -4,7 +4,19 @@ A responsive, public concept built around editorial education, assessments, and 
 
 ## Open
 
-Live: https://dangitjason.com/wellness-poc/
+Live V1 (default): https://dangitjason.com/wellness-poc/
+
+V2: https://dangitjason.com/wellness-poc/v2/?kit=coast
+
+Appearance comparison: https://dangitjason.com/wellness-poc/v2/compare/?kit=coast
+
+## Version 2
+
+V2 adds a topic-based knowledge library, Jo Ann’s editable fictional health profile, contextual blood/DXA/fitness reports, structured JSON import with review and removal, and sample care and food directories. Five complete appearance kits share the same data, routes and working state. V1 remains available at all existing URLs.
+
+See [the V2 handoff](docs/v2/HANDOFF.md) for architecture, theme tokens, actual versus simulated capabilities, evidence and verification. [The evidence record](docs/v2/evidence.json) separates reference guidance from synthetic patient data. Sample report formats are in `public/reports/`.
+
+The sections below describe the preserved V1 features.
 
 ## Run locally
 
@@ -28,17 +40,17 @@ Open http://localhost:5173. Build with `npm run build`; serve the build with `np
 
 ## Editing
 
-| Change | File |
-| --- | --- |
-| Brand name | `src/config.ts` (`BRAND`) |
-| Palette, spacing, type, responsive styles | `src/styles.css` |
+| Change                                      | File                                                       |
+| ------------------------------------------- | ---------------------------------------------------------- |
+| Brand name                                  | `src/config.ts` (`BRAND`)                                  |
+| Palette, spacing, type, responsive styles   | `src/styles.css`                                           |
 | Article metadata, content blocks, relations | `src/data/articles.ts` and `src/data/editorial-posts.json` |
-| Assessment definitions and sample results | `src/data/results.ts` |
-| Shared article renderer and discovery | `src/pages-editorial.tsx` |
-| Results and chart renderer | `src/pages-results.tsx` |
-| Homepage, assessments, primary care | `src/pages-main.tsx` |
+| Assessment definitions and sample results   | `src/data/results.ts`                                      |
+| Shared article renderer and discovery       | `src/pages-editorial.tsx`                                  |
+| Results and chart renderer                  | `src/pages-results.tsx`                                    |
+| Homepage, assessments, primary care         | `src/pages-main.tsx`                                       |
 
-Article reading time is computed from actual content at **220 words per minute**, rounded up. Content blocks are separate from the reusable renderer. The dates are demonstration observations, not a testing schedule. All health measurements are fictional; no interpretation thresholds or treatment advice are supplied.
+Article reading time is computed from actual content at **220 words per minute**, rounded up. Content blocks are separate from the reusable renderer. The dates are demonstration observations, not a testing schedule. All V1 health measurements are fictional; V1 does not supply interpretation thresholds or treatment advice. V2 separately labels sourced screening thresholds and does not calculate a personal treatment goal.
 
 ## Checks and deployment
 

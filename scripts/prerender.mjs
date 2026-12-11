@@ -4,6 +4,36 @@ import { BRAND } from "../src/config.ts";
 import { articles } from "../src/data/articles.ts";
 // Explicit static entry points let GitHub Pages serve known deep links with HTTP 200.
 const routes = [
+  "v2",
+  ...[
+    "learn",
+    "learn/glossary",
+    "learn/ldl-cholesterol",
+    "learn/a1c-and-glucose",
+    "learn/vo2-peak",
+    "my-health",
+    "my-health/profile",
+    "my-health/import",
+    "my-health/blood-tests",
+    "my-health/dexa",
+    "my-health/vo2-max",
+    "find-care",
+    "find-care/lake-primary",
+    "find-care/green-mountain-pt",
+    "find-care/mira-chen",
+    "find-care/elena-rivera",
+    "resources",
+    "resources/supplements",
+    "resources/supplements/vitamin-d",
+    "resources/supplements/creatine",
+    "resources/supplements/supplement-labels",
+    "resources/food",
+    "resources/food/intervale-market",
+    "resources/food/everyday-kitchen",
+    "resources/food/orchard-pantry",
+    "compare",
+    ...articles.map((a) => `learn/${a.slug}`),
+  ].map((p) => `v2/${p}`),
   "learn",
   "assessments",
   "assessments/blood-tests",
@@ -17,11 +47,32 @@ const routes = [
   ...articles.map((a) => `learn/${a.slug}`),
 ];
 const html = await readFile("dist/index.html", "utf8");
-const escape = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const escape = (value) =>
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
 function pageHtml(path) {
-  const meta = metadataForPath(path);
-  return html.replace(/<title>.*?<\/title>/s, `<title>${escape(meta.title)} — ${BRAND}</title>`)
-    .replace(/(<meta\s+name="description"\s+content=")[^"]*("\s*\/>)/s, `$1${escape(meta.description)}$2`);
+  const meta = path.startsWith("/v2")
+    ? {
+        title:
+          path === "/v2"
+            ? "More life. More you."
+            : "Wellness, thoughtfully considered",
+        description:
+          "Education, personal health context, care discovery, and everyday wellness resources. Explore Panacea V2.",
+      }
+    : metadataForPath(path);
+  return html
+    .replace(
+      /<title>.*?<\/title>/s,
+      `<title>${escape(meta.title)} — ${BRAND}</title>`,
+    )
+    .replace(
+      /(<meta\s+name="description"\s+content=")[^"]*("\s*\/>)/s,
+      `$1${escape(meta.description)}$2`,
+    );
 }
 await writeFile("dist/index.html", pageHtml("/"));
 for (const route of routes) {

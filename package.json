@@ -12,7 +12,7 @@
     "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "playwright test",
-    "test:fixtures": "node --test tests/fixtures.test.mjs"
+    "test:fixtures": "node --test tests/*.test.mjs"
   },
   "keywords": [],
   "author": "",
