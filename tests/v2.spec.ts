@@ -257,6 +257,7 @@ const screens = [
   "/v2/find-care/mira-chen",
   "/v2/resources",
   "/v2/resources/supplements",
+  "/v2/resources/testing",
   "/v2/resources/movement",
   "/v2/resources/movement/the-slow-room",
   "/v2/resources/food",
@@ -308,6 +309,7 @@ for (const kit of kits)
       "/v2",
       "/v2/my-health/blood-tests",
       "/v2/find-care",
+      "/v2/resources/testing",
       "/v2/my-health/import",
     ]) {
       await page.goto(`${route}?kit=${kit.id}`);
@@ -439,4 +441,98 @@ test("personal stack preserves curation, routine notes and presentation across s
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
   expect(audit.violations).toEqual([]);
+});
+
+test("Jo Ann gets clearly invented peer context that follows the selected measurement", async ({
+  page,
+}) => {
+  await page.goto("/v2/my-health/blood-tests?metric=ldl&kit=coast");
+  await expect(
+    page.getByRole("heading", { name: "What this means for you, Jo Ann." }),
+  ).toBeVisible();
+  await expect(page.locator(".p-peer-position")).toHaveText(
+    "7 mg/dL below the invented peer median.",
+  );
+  await expect(page.locator(".p-illustrative-note")).toContainText(
+    "made up for this preview",
+  );
+  await expect(page.locator(".p-personal-story")).toContainText(
+    "14 mg/dL lower",
+  );
+  await page.getByRole("button", { name: /HbA1c/ }).click();
+  await expect(page.locator(".p-peer-position")).toHaveText(
+    "0.1 % below the invented peer median.",
+  );
+  await setStyle(page, "Garden");
+  await expect(page.locator(".p-peer-position")).toContainText("0.1 % below");
+  await page.goto("/v2/my-health/vo2-max");
+  await expect(page.locator(".p-peer-position")).toHaveText(
+    "3.1 mL/kg/min above the invented peer median.",
+  );
+  await expect(page.locator(".p-personal-story")).toContainText("hiking");
+  await page.goto("/v2/my-health/import");
+  await page
+    .getByRole("button", { name: "Review sample report", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Confirm import", exact: true })
+    .click();
+  await expect(page.locator(".p-peer-position")).toHaveCount(0);
+  await expect(
+    page.getByText(
+      "Invented peer figures are not applied to imported reports.",
+    ),
+  ).toBeVisible();
+});
+
+test("measurement and article links lead to matching local testing and back to care", async ({
+  page,
+}) => {
+  for (const [kind, name] of [
+    ["vo2-max", "Lakeview Performance Lab"],
+    ["dexa", "Green Mountain Imaging Studio"],
+    ["blood-tests", "Birch Community Collection Room"],
+  ]) {
+    await page.goto("/v2/my-health/" + kind + "?kit=coast");
+    await page.locator(".p-assessment-link").getByRole("link").click();
+    await expect(
+      page.getByLabel("Assessment type", { exact: true }),
+    ).toHaveValue(kind);
+    await expect(page.locator(".p-testing-card")).toHaveCount(1);
+    await expect(
+      page.getByRole("heading", { name, exact: true }),
+    ).toBeVisible();
+  }
+  await page.getByLabel("Assessment type", { exact: true }).selectOption("all");
+  await expect(page.locator(".p-testing-card")).toHaveCount(3);
+  await page
+    .getByLabel("Assessment type", { exact: true })
+    .selectOption("vo2-max");
+  await page
+    .getByRole("button", { name: "Add to Wellness Stack", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "In your Wellness Stack", exact: true }),
+  ).toBeVisible();
+  await setStyle(page, "Daylight");
+  await expect(page.getByLabel("Assessment type", { exact: true })).toHaveValue(
+    "vo2-max",
+  );
+  await page
+    .getByRole("link", { name: "Discuss timing with a care provider" })
+    .click();
+  await expect(page.getByLabel("Type of care", { exact: true })).toHaveValue(
+    "Primary care",
+  );
+  for (const [slug, kind] of [
+    ["vo2-peak", "vo2-max"],
+    ["numeri-narrant", "dexa"],
+    ["ldl-cholesterol", "blood-tests"],
+  ]) {
+    await page.goto("/v2/learn/" + slug);
+    await page.locator(".p-assessment-link").getByRole("link").click();
+    await expect(
+      page.getByLabel("Assessment type", { exact: true }),
+    ).toHaveValue(kind);
+  }
 });

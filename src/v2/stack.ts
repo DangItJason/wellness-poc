@@ -1,5 +1,6 @@
 import { foods, providerRecords } from "./profiles.ts";
 import { movementResources } from "./movement.ts";
+import { testingResources } from "./testing.ts";
 export type StackCategory =
   "care" | "food" | "movement" | "measurements" | "supplements" | "learning";
 export const stackCategories: {
@@ -124,6 +125,16 @@ export const stackResources: StackResource[] = [
     time: [10, 6, 14][i] + " min",
     x: [29, 73, 43][i],
     y: [61, 47, 77][i],
+  })),
+  ...testingResources.map((r) => ({
+    id: "testing:" + r.id,
+    category: "measurements" as const,
+    name: r.name,
+    subtitle: r.category,
+    description: r.summary,
+    route: "/resources/testing?assessment=" + r.type,
+    detail: r.place + " · " + r.format,
+    routine: "Saved testing option · discuss timing before booking",
   })),
   {
     id: "measurements:blood",

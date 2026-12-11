@@ -70,7 +70,7 @@ export const initialProfile: Profile = {
   birthdate: "1974-08-18",
   location: "Burlington, Vermont",
   sex: "Female",
-  ancestry: "",
+  ancestry: "White / European ancestry",
   menopause: "Perimenopausal",
   diagnoses: "Unknown",
   medicines: "Unknown",
@@ -267,7 +267,7 @@ export const measures: Measure[] = [
     definition:
       "The reported difference from a young-adult reference mean, expressed in standard deviations.",
     limits:
-      "T-score classification is generally used in postmenopausal women and men age 50 or older. Jo Ann’s menopausal context is unknown, so this demo does not apply a diagnostic label.",
+      "T-score classification is generally used in postmenopausal women and men age 50 or older. Menopausal context matters; this demo does not apply a diagnostic label.",
     source: "https://iscd.org/official-positions-2023/",
     sourceName: "ISCD · Official adult positions (2023)",
     method: "PA spine DXA · report reference database",
