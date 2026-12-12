@@ -6,10 +6,10 @@ export const testingTypes = {
       "Find a local assessment and compare the test method with your previous report.",
   },
   dexa: {
-    name: "DXA scans",
-    prompt: "Ready for an updated DXA scan?",
+    name: "Body composition testing",
+    prompt: "Want updated body composition results?",
     description:
-      "Explore local body-composition and bone-density services, with the scan type kept clear.",
+      "Explore local body composition testing and compare methods, including DXA.",
   },
   "blood-tests": {
     name: "Blood work",

@@ -337,8 +337,8 @@
   position: relative;
   padding: 8px 0;
 }
-.p-desktop-nav a:hover:after,
-.p-desktop-nav a[aria-current]:after {
+.p-desktop-nav .p-nav-item > a:hover:after,
+.p-desktop-nav .p-nav-item > a[aria-current]:after {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -346,6 +346,59 @@
   content: "";
   height: 1px;
   background: var(--p-accent);
+}
+.p-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+.p-nav-item > a {
+  white-space: nowrap;
+}
+.p-resource-menu summary {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 34px;
+  cursor: pointer;
+  list-style: none;
+}
+.p-resource-menu summary::-webkit-details-marker {
+  display: none;
+}
+.p-resource-menu[open] summary svg {
+  transform: rotate(180deg);
+}
+.p-resource-menu ul {
+  padding: 8px;
+  margin: 0;
+  list-style: none;
+}
+.p-resource-menu li a {
+  display: block;
+  padding: 8px 12px;
+}
+.p-resource-menu li a:hover {
+  background: var(--p-soft);
+}
+.p-desktop-nav .p-resource-menu ul {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 160px;
+  border: 1px solid var(--p-line);
+  border-radius: var(--p-radius);
+  background: var(--p-bg);
+}
+.p-header-tools .p-membership {
+  padding: 8px 14px;
+  min-height: 40px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.p-membership-short {
+  display: none;
 }
 .p-header-tools {
   display: flex;
@@ -377,10 +430,52 @@
   display: none;
 }
 .p-mobile-nav {
-  display: grid;
+  display: none;
   padding: 20px 32px;
   gap: 12px;
   border-top: 1px solid var(--p-line);
+}
+.p-mobile-nav .p-nav-item {
+  display: block;
+}
+.p-mobile-nav .p-resource-menu {
+  display: inline;
+  vertical-align: middle;
+}
+.p-mobile-nav .p-resource-menu summary {
+  display: inline-grid;
+}
+.p-mobile-nav .p-resource-menu ul {
+  padding: 4px 0 0 12px;
+}
+@media (max-width: 960px) {
+  .p-mobile-nav {
+    display: grid;
+  }
+}
+@media (max-width: 420px) {
+  .p-header .p-header-inner {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .p-header .p-header-tools {
+    gap: 6px;
+  }
+  .p-header .p-membership {
+    padding-inline: 10px;
+  }
+  .p-membership-full,
+  .p-header .p-style-button > span:not(.p-style-swatch) {
+    display: none;
+  }
+  .p-membership-short {
+    display: inline;
+  }
+  .p-header .p-style-button {
+    justify-content: center;
+    min-width: 29px;
+    min-height: 34px;
+  }
 }
 .p-skip {
   position: absolute;

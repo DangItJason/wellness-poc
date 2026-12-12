@@ -1,3 +1,4 @@
+import { biomarkerLabels } from "./labels.ts";
 import { foods, providerRecords } from "./profiles.ts";
 import { movementResources } from "./movement.ts";
 import { testingResources } from "./testing.ts";
@@ -139,18 +140,18 @@ export const stackResources: StackResource[] = [
   {
     id: "measurements:blood",
     category: "measurements",
-    name: "Blood biomarkers",
+    name: biomarkerLabels["blood-tests"],
     subtitle: "Your blood-test report",
     description:
       "Lipids and glucose-related measurements, with dates, methods, and useful context.",
     route: "/my-health/blood-tests",
-    detail: "Six measurements · latest report in Health Biomarkers",
+    detail: "Six measurements · latest report in Your Biomarkers",
     routine: "Bring the full report to the next care conversation",
   },
   {
     id: "measurements:dxa",
     category: "measurements",
-    name: "DXA & body composition",
+    name: biomarkerLabels.dexa,
     subtitle: "Body composition and bone density",
     description:
       "Lean soft tissue, body-fat percentage, and site-specific lumbar spine findings.",
@@ -161,7 +162,7 @@ export const stackResources: StackResource[] = [
   {
     id: "measurements:fitness",
     category: "measurements",
-    name: "VO₂peak assessment",
+    name: biomarkerLabels["vo2-max"],
     subtitle: "Measured treadmill VO₂peak",
     description:
       "Exercise-test results with the original method and a comparable history.",
