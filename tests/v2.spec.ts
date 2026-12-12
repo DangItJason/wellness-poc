@@ -150,7 +150,7 @@ test("knowledge search recognizes synonyms and retains a useful return path", as
   await page
     .getByRole("link", { name: "View sample DXA results", exact: true })
     .click();
-  await expect(page.locator("h1")).toHaveText("DXA & body composition");
+  await expect(page.locator("h1")).toHaveText("Physical markers (Body Composition)");
   await page.goBack();
   await page.goBack();
   await expect(
@@ -361,25 +361,70 @@ test("vendor menu has complete dish details and preserves filters across appeara
   );
 });
 
-test("navigation uses cohesive group names and movement resources have useful detail pages", async ({
+test("desktop and mobile navigation show three primary links, a resources submenu, and membership", async ({
   page,
 }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/v2?kit=garden");
+    const mobile = width === 390;
+    if (mobile)
+      await page.getByRole("button", { name: "Navigation menu" }).click();
+    const nav = page.getByRole("navigation", {
+      name: mobile ? "Mobile navigation" : "Main navigation",
+      exact: true,
+    });
+    const submenu = nav.getByLabel("Healthy Living Resources submenu");
+    await expect(nav.getByRole("link")).toHaveText([
+      "Your Pillars of Health",
+      "Your Biomarkers",
+      "Healthy Living Resources",
+    ]);
+    await submenu.focus();
+    await submenu.press("Enter");
+    const library = nav.getByRole("link", { name: "Health Library", exact: true });
+    const directory = nav.getByRole("link", { name: "Care Directory", exact: true });
+    await expect(library).toHaveAttribute("href", "/v2/learn?kit=garden");
+    await expect(directory).toHaveAttribute("href", "/v2/find-care?kit=garden");
+    await directory.focus();
+    await directory.press("Escape");
+    await expect(submenu).toBeFocused();
+    await expect(directory).toBeHidden();
+    await submenu.click();
+    await library.click();
+    await expect(page).toHaveURL(/\/v2\/learn\?kit=garden/);
+    await page.locator(".p-header").getByRole("link", {
+      name: mobile ? "Join" : "Become a Member",
+      exact: true,
+    }).click();
+    await expect(page).toHaveURL(/\/primary-care$/);
+    await expect(page.getByRole("heading", { name: "DPC and membership questions" })).toBeVisible();
+  }
+});
+
+test("biomarker categories open their existing reports under the new labels", async ({ page }) => {
   await page.goto("/v2");
-  const nav = page.getByRole("navigation", {
-    name: "Main navigation",
-    exact: true,
-  });
-  for (const name of [
-    "Health Library",
-    "Health Biomarkers",
-    "Care Directory",
-    "Wellness Resources",
-  ])
-    await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();
-  await nav
-    .getByRole("link", { name: "Health Biomarkers", exact: true })
+  await page.getByRole("navigation", { name: "Main navigation", exact: true })
+    .getByRole("link", { name: "Your Biomarkers", exact: true })
     .click();
-  await expect(page.locator("h1")).toHaveText("Health Biomarkers");
+  await expect(page.locator("h1")).toHaveText("Your Biomarkers");
+  const categories = [
+    ["Biochemical markers", "blood-tests"],
+    ["Physical markers (Body Composition)", "dexa"],
+    ["Functional markers (VO2Max)", "vo2-max"],
+  ];
+  for (const [name, route] of categories) {
+    await page.locator(".p-health-card").filter({
+      has: page.getByRole("heading", { name, exact: true }),
+    }).click();
+    await expect(page).toHaveURL(new RegExp("/v2/my-health/" + route + "([?]|$)"));
+    await expect(page.locator("h1")).toHaveText(name);
+    await page.getByRole("navigation", { name: "Breadcrumb" })
+      .getByRole("link", { name: "Your Biomarkers", exact: true }).click();
+  }
+});
+
+test("movement resources have useful detail pages", async ({ page }) => {
   await page.goto("/v2/resources/movement");
   await page
     .getByRole("button", { name: "Rest & mobility", exact: true })
@@ -397,7 +442,7 @@ test("personal stack preserves curation, routine notes and presentation across s
 }) => {
   await page.goto("/v2/stack?kit=coast");
   await expect(
-    page.getByRole("heading", { name: "Jo Ann’s Wellness Stack", exact: true }),
+    page.getByRole("heading", { name: "Your Pillars of Health", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "My List", exact: true }).click();
   const item = page.locator(".p-stack-item").filter({
@@ -417,15 +462,15 @@ test("personal stack preserves curation, routine notes and presentation across s
   ).toHaveAttribute("aria-pressed", "true");
   await expect(item).toContainText("Bring the December report");
   await page
-    .getByRole("button", { name: "Curate your stack", exact: true })
+    .getByRole("button", { name: "Curate your pillars", exact: true })
     .click();
   const dialog = page.getByRole("dialog", {
-    name: "Make this stack yours",
+    name: "Choose what goes in your pillars",
     exact: true,
   });
   await dialog.getByRole("checkbox", { name: /Trailside Movement/ }).check();
   await dialog
-    .getByRole("button", { name: "Return to your stack", exact: true })
+    .getByRole("button", { name: "Return to your pillars", exact: true })
     .click();
   await page.getByRole("button", { name: "Near Home", exact: true }).click();
   await page
@@ -509,10 +554,10 @@ test("measurement and article links lead to matching local testing and back to c
     .getByLabel("Assessment type", { exact: true })
     .selectOption("vo2-max");
   await page
-    .getByRole("button", { name: "Add to Wellness Stack", exact: true })
+    .getByRole("button", { name: "Add to your pillars", exact: true })
     .click();
   await expect(
-    page.getByRole("button", { name: "In your Wellness Stack", exact: true }),
+    page.getByRole("button", { name: "In your pillars", exact: true }),
   ).toBeVisible();
   await setStyle(page, "Daylight");
   await expect(page.getByLabel("Assessment type", { exact: true })).toHaveValue(

@@ -58,6 +58,7 @@ import {
   type Profile,
   type Report,
 } from "./model";
+import { biomarkerLabels, v2GroupTitles } from "./labels";
 import { illustrativeNote, illustrativePeer } from "./illustrativeContext";
 import "./styles.css";
 import "./profiles.css";
@@ -145,7 +146,7 @@ function Intro({
   description,
   action,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   action?: ReactNode;
@@ -153,7 +154,7 @@ function Intro({
   return (
     <div className="p-intro">
       <div>
-        <Label>{eyebrow}</Label>
+        {eyebrow && <Label>{eyebrow}</Label>}
         <h1>{title}</h1>
         <p>{description}</p>
       </div>
@@ -276,15 +277,7 @@ export function V2App() {
     window.scrollTo(0, 0);
     const title =
       location.pathname.split("/").filter(Boolean).at(-1) || "Welcome";
-    const groupTitles: Record<string, string> = {
-      "/v2/learn": "Health Library",
-      "/v2/my-health": "Health Biomarkers",
-      "/v2/find-care": "Care Directory",
-      "/v2/resources": "Wellness Resources",
-      "/v2/stack": "Wellness Stack",
-      "/v2/resources/testing": "Local Health Testing",
-    };
-    document.title = `${groupTitles[location.pathname.replace(/\/$/, "")] || (title === "v2" ? "More life. More you." : title.replaceAll("-", " "))} — Panacea`;
+    document.title = `${v2GroupTitles[location.pathname.replace(/\/$/, "")] || (title === "v2" ? "More life. More you." : title.replaceAll("-", " "))} — Panacea`;
   }, [location.pathname]);
   function setKit(value: Kit) {
     setRemembered(value);
@@ -318,13 +311,61 @@ export function V2App() {
     draft,
     setDraft,
   };
-  const nav = [
-    ["Wellness Stack", "/stack"],
-    ["Health Library", "/learn"],
-    ["Health Biomarkers", "/my-health"],
-    ["Care Directory", "/find-care"],
-    ["Wellness Resources", "/resources"],
+  const primaryNav = [
+    [v2GroupTitles["/v2/stack"], "/stack"],
+    [v2GroupTitles["/v2/my-health"], "/my-health"],
+    [v2GroupTitles["/v2/resources"], "/resources"],
   ];
+  const resourceNav = [
+    [v2GroupTitles["/v2/learn"], "/learn"],
+    [v2GroupTitles["/v2/find-care"], "/find-care"],
+  ];
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const navLinks = primaryNav.map(([label, to]) => (
+    <div className="p-nav-item" key={to}>
+      <PLink
+        to={to}
+        onClick={() => setMenu(false)}
+        aria-current={
+          location.pathname.replace(/\/$/, "") === "/v2" + to
+            ? "page"
+            : undefined
+        }
+      >
+        {label}
+      </PLink>
+      {to === "/resources" && (
+        <details
+          key={location.key}
+          className="p-resource-menu"
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget))
+              e.currentTarget.open = false;
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape" && e.currentTarget.open) {
+              e.stopPropagation();
+              e.currentTarget.open = false;
+              e.currentTarget.querySelector("summary")?.focus();
+            }
+          }}
+        >
+          <summary aria-label="Healthy Living Resources submenu">
+            <ChevronDown size={16} aria-hidden="true" />
+          </summary>
+          <ul>
+            {resourceNav.map(([resourceLabel, resourcePath]) => (
+              <li key={resourcePath}>
+                <PLink to={resourcePath} onClick={() => setMenu(false)}>
+                  {resourceLabel}
+                </PLink>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </div>
+  ));
   return (
     <Context.Provider value={value}>
       <div className="panacea-v2" data-kit={kit}>
@@ -340,24 +381,13 @@ export function V2App() {
               panacea
             </PLink>
             <nav className="p-desktop-nav" aria-label="Main navigation">
-              {nav.map(([label, to]) => (
-                <PLink
-                  key={to}
-                  to={to}
-                  aria-current={
-                    location.pathname.startsWith("/v2" + to)
-                      ? "page"
-                      : undefined
-                  }
-                >
-                  {label}
-                </PLink>
-              ))}
+              {navLinks}
             </nav>
             <div className="p-header-tools">
               <button
                 className="p-style-button"
                 aria-haspopup="dialog"
+                aria-label="Style"
                 onClick={() => setStyleOpen(true)}
               >
                 <span className="p-style-swatch" /> <span>Style</span>
@@ -366,6 +396,7 @@ export function V2App() {
               <VersionSwitch />
               <button
                 className="p-icon-button p-menu"
+                ref={menuButton}
                 aria-expanded={menu}
                 aria-controls="p-mobile-nav"
                 aria-label="Navigation menu"
@@ -373,6 +404,10 @@ export function V2App() {
               >
                 {menu ? <X /> : <Menu />}
               </button>
+              <Link className="p-button p-membership" to="/primary-care">
+                <span className="p-membership-full">Become a Member</span>
+                <span className="p-membership-short">Join</span>
+              </Link>
             </div>
           </div>
           {menu && (
@@ -381,14 +416,13 @@ export function V2App() {
               className="p-mobile-nav"
               aria-label="Mobile navigation"
               onKeyDown={(e) => {
-                if (e.key === "Escape") setMenu(false);
+                if (e.key === "Escape") {
+                  setMenu(false);
+                  menuButton.current?.focus();
+                }
               }}
             >
-              {nav.map(([label, to]) => (
-                <PLink to={to} key={to}>
-                  {label}
-                </PLink>
-              ))}
+              {navLinks}
             </nav>
           )}
         </header>
@@ -442,7 +476,7 @@ export function V2App() {
           </div>
           <div>
             <Label>Find your way</Label>
-            {nav.map(([label, to]) => (
+            {[...primaryNav, ...resourceNav].map(([label, to]) => (
               <PLink key={to} to={to}>
                 {label}
               </PLink>
@@ -653,7 +687,7 @@ function Home() {
           </p>
         </div>
         <ButtonLink secondary to="/resources">
-          Explore wellness resources
+          Explore healthy living resources
         </ButtonLink>
       </section>
     </>
@@ -1170,7 +1204,7 @@ function Glossary() {
       <Intro
         eyebrow="Plain-language glossary"
         title="A little clarity, close at hand."
-        description="Useful definitions for the measurements you will meet in Health Biomarkers."
+        description="Useful definitions for the measurements you will meet in your biomarker results."
       />
       <div className="p-glossary">
         {measures.map((m) => (
@@ -1198,21 +1232,16 @@ function SampleNote() {
     </div>
   );
 }
-const kindNames: Record<Kind, string> = {
-  "blood-tests": "Blood biomarkers",
-  dexa: "DXA & body composition",
-  "vo2-max": "Cardiorespiratory fitness",
-};
 function Health() {
   const { profile, reports, setReports, setProfile, setDraft } = useApp();
   const age = ageAt(profile.birthdate, "2026-12-11");
   return (
     <div className="p-container p-page">
-      <Breadcrumb items={[{ label: "Health Biomarkers" }]} />
+      <Breadcrumb items={[{ label: "Your Biomarkers" }]} />
       <SampleNote />
       <Intro
         eyebrow="Your measurements, in context"
-        title="Health Biomarkers"
+        title="Your Biomarkers"
         description={`${age === null ? "Age unknown" : age + " years"} · ${profile.location || "Location not provided"}. Your measurements, with room for the details that matter.`}
         action={
           <ButtonLink secondary to="/my-health/import">
@@ -1285,7 +1314,7 @@ function Health() {
                 <c.icon strokeWidth={1.4} size={24} />
                 <Label>{imported ? "Report added" : c.label}</Label>
               </div>
-              <h2>{kindNames[c.kind]}</h2>
+              <h2>{biomarkerLabels[c.kind]}</h2>
               {imported ? (
                 <>
                   <p className="p-result-number">
@@ -1305,9 +1334,7 @@ function Health() {
                   <p>{c.name} · Dec 3, 2026</p>
                 </>
               )}
-              <span className="p-text-link">
-                Open {kindNames[c.kind].toLowerCase()}
-              </span>
+              <span className="p-text-link">View results</span>
             </PLink>
           );
         })}
@@ -1499,8 +1526,8 @@ function Results() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Health Biomarkers", to: "/my-health" },
-          { label: kindNames[kind] },
+          { label: "Your Biomarkers", to: "/my-health" },
+          { label: biomarkerLabels[kind] },
         ]}
       />
       <SampleNote />
@@ -1512,7 +1539,7 @@ function Results() {
               ? "Your sample imaging report"
               : "Your sample exercise-test report"
         }
-        title={kindNames[kind]}
+        title={biomarkerLabels[kind]}
         description={
           kind === "blood-tests"
             ? "A clear view of what was measured, with interpretation kept in context."
@@ -1539,9 +1566,7 @@ function Results() {
       />
       <div className="p-report-layout">
         <aside className="p-measure-list">
-          <Label>
-            {kind === "blood-tests" ? "Blood biomarkers" : "Measurements"}
-          </Label>
+          <Label>Measurements</Label>
           {all.map((v) => (
             <button
               key={v.id}
@@ -1847,7 +1872,7 @@ function ProfilePage() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Health Biomarkers", to: "/my-health" },
+          { label: "Your Biomarkers", to: "/my-health" },
           { label: "Your profile" },
         ]}
       />
@@ -2013,7 +2038,7 @@ function ProfilePage() {
             Save profile
           </button>
           <ButtonLink secondary to="/my-health">
-            Return to Health Biomarkers
+            Return to Your Biomarkers
           </ButtonLink>
           <span role="status">{status}</span>
         </div>
@@ -2074,7 +2099,7 @@ function ImportPage() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Health Biomarkers", to: "/my-health" },
+          { label: "Your Biomarkers", to: "/my-health" },
           { label: "Import report" },
         ]}
       />
@@ -2089,7 +2114,7 @@ function ImportPage() {
             <Upload size={30} strokeWidth={1.3} />
             <h2>Choose a report</h2>
             <p>
-              JSON reports, up to 1 MB. Blood biomarkers, DXA, and fitness
+              JSON reports, up to 1 MB. Blood work, body composition, and fitness
               results are supported.
             </p>
             <label className="p-button p-file-input">
@@ -2118,7 +2143,7 @@ function ImportPage() {
                 value={kind}
                 onChange={(e) => setKind(e.target.value as Kind)}
               >
-                {Object.entries(kindNames).map(([k, v]) => (
+                {Object.entries(biomarkerLabels).map(([k, v]) => (
                   <option key={k} value={k}>
                     {v}
                   </option>
@@ -2189,7 +2214,7 @@ function ImportPage() {
           ) : (
             <section className="p-surface p-import-review">
               <Label>Review recognized fields</Label>
-              <h2>{kindNames[draft.type]}</h2>
+              <h2>{biomarkerLabels[draft.type]}</h2>
               <p className="p-small">
                 The selected file’s own values appear below. Confirm units
                 against the original; changing a unit label does not convert a
@@ -2345,7 +2370,7 @@ function ImportPage() {
           {reports.map((r, i) => (
             <div className="p-section-row p-imported-record" key={i}>
               <p>
-                {kindNames[r.type]} · {displayDate(r.date)} · {r.source}
+                {biomarkerLabels[r.type]} · {displayDate(r.date)} · {r.source}
               </p>
               <button
                 className="p-text-link"
@@ -2752,7 +2777,7 @@ function TestingIndex() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Wellness Resources", to: "/resources" },
+          { label: "Healthy Living Resources", to: "/resources" },
           { label: "Local Health Testing" },
         ]}
       />
@@ -2866,11 +2891,15 @@ function TestingIndex() {
 function Resources() {
   return (
     <div className="p-container p-page">
-      <Breadcrumb items={[{ label: "Wellness Resources" }]} />
+      <Breadcrumb items={[{ label: "Healthy Living Resources" }]} />
       <Intro
-        eyebrow="Wellness in everyday life"
-        title="Useful things, thoughtfully considered."
-        description="Local testing, everyday food, movement, and ingredient education—with the practical details close at hand."
+        title="Healthy Living Resources"
+        description="Find resources for balanced meals, nutrition, exercise, mobility, restorative sleep, and preventive care."
+        action={
+          <ButtonLink secondary to="/learn?topic=Sleep+%26+rest">
+            Read sleep guides
+          </ButtonLink>
+        }
       />
       <div className="p-resource-grid">
         <PLink className="p-resource-tile" to="/resources/supplements">
@@ -2912,8 +2941,8 @@ function Resources() {
             <Label>A fresh starting point</Label>
             <h2>Health testing, close to home.</h2>
             <p>
-              Explore local VO₂ assessments, DXA scans, and blood-work
-              collection. Compare methods, visit details, and sample fees.
+              Explore local fitness, body composition, and blood testing.
+              Compare methods, visit details, and sample fees.
             </p>
             <span className="p-text-link">Find local health testing</span>
           </div>
@@ -2957,7 +2986,7 @@ function SupplementIndex() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Wellness Resources", to: "/resources" },
+          { label: "Healthy Living Resources", to: "/resources" },
           { label: "Supplements" },
         ]}
       />
@@ -3044,7 +3073,7 @@ function SupplementDetail() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Wellness Resources", to: "/resources" },
+          { label: "Healthy Living Resources", to: "/resources" },
           { label: "Supplements", to: "/resources/supplements" },
           { label: s.name },
         ]}
@@ -3129,7 +3158,7 @@ function FoodIndex() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Wellness Resources", to: "/resources" },
+          { label: "Healthy Living Resources", to: "/resources" },
           { label: "Food & local resources" },
         ]}
       />
@@ -3246,7 +3275,7 @@ function FoodDetail() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Wellness Resources", to: "/resources" },
+          { label: "Healthy Living Resources", to: "/resources" },
           { label: "Food", to: "/resources/food" },
           { label: f.name },
         ]}
@@ -3477,7 +3506,7 @@ function MovementIndex() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Wellness Resources", to: "/resources" },
+          { label: "Healthy Living Resources", to: "/resources" },
           { label: "Movement & Recovery" },
         ]}
       />
@@ -3546,7 +3575,7 @@ function MovementDetail() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Wellness Resources", to: "/resources" },
+          { label: "Healthy Living Resources", to: "/resources" },
           { label: "Movement & Recovery", to: "/resources/movement" },
           { label: r.name },
         ]}
@@ -3646,7 +3675,7 @@ function StackButton({ id }: { id: string }) {
       onClick={() => toggleStack(id)}
     >
       {active ? <Check size={17} /> : <Bookmark size={17} />}{" "}
-      {active ? "In your Wellness Stack" : "Add to Wellness Stack"}
+      {active ? "In your pillars" : "Add to your pillars"}
     </button>
   );
 }
@@ -3680,10 +3709,10 @@ function StackPage() {
   }
   return (
     <div className="p-container p-page p-stack-page">
-      <Breadcrumb items={[{ label: "Wellness Stack" }]} />
+      <Breadcrumb items={[{ label: "Your Pillars of Health" }]} />
       <Intro
         eyebrow="Your life, connected"
-        title={`${profile.name}’s Wellness Stack`}
+        title="Your Pillars of Health"
         description="The people, places, food, and everyday practices that support the life you want to live. All together, with you at the center."
         action={
           <button
@@ -3691,14 +3720,14 @@ function StackPage() {
             onClick={() => setCurating(true)}
           >
             <SlidersHorizontal size={17} />
-            Curate your stack
+            Curate your pillars
           </button>
         }
       />
       <div
         className="p-stack-view-controls"
         role="group"
-        aria-label="Stack presentation"
+        aria-label="Pillars of Health view"
       >
         {[
           ["orbit", "Around Me"],
@@ -3717,7 +3746,7 @@ function StackPage() {
       {view === "orbit" && (
         <section
           className="p-stack-orbit"
-          aria-label="Your wellness resources arranged around you"
+          aria-label="Your health resources arranged around you"
         >
           <svg
             className="p-orbit-lines"
@@ -3772,8 +3801,8 @@ function StackPage() {
                       <span key={r.id}>
                         {(
                           {
-                            "measurements:blood": "Blood biomarkers",
-                            "measurements:dxa": "DXA scan",
+                            "measurements:blood": "Biochemical markers",
+                            "measurements:dxa": "Body composition",
                             "measurements:fitness": "VO₂peak",
                             "learning:strength": "Everyday strength",
                             "learning:sleep": "An evening routine",
@@ -3888,7 +3917,7 @@ function StackPage() {
             </Label>
             <h2>
               {view === "list"
-                ? "Your stack, simply listed."
+                ? "Your pillars at a glance."
                 : "What surrounds you."}
             </h2>
           </div>
@@ -3896,7 +3925,7 @@ function StackPage() {
             Add or remove resources
           </button>
         </div>
-        <div className="p-topic-chips" role="group" aria-label="Stack areas">
+        <div className="p-topic-chips" role="group" aria-label="Health pillars">
           <button
             aria-pressed={active === "all"}
             onClick={() => setActive("all")}
@@ -3915,7 +3944,7 @@ function StackPage() {
         </div>
         {!selected.length && (
           <div className="p-empty">
-            <h3>Your stack can start small.</h3>
+            <h3>Your pillars can start small.</h3>
             <p>
               Add one person, place, or practice that makes everyday life a
               little better.
@@ -3952,7 +3981,7 @@ function StackPage() {
                           </div>
                           <button
                             className="p-icon-button"
-                            aria-label={"Remove " + r.name + " from stack"}
+                            aria-label={"Remove " + r.name + " from your pillars"}
                             onClick={() => toggleStack(r.id)}
                           >
                             <X size={17} />
@@ -4029,7 +4058,7 @@ function StackPage() {
         </div>
       </section>
       {curating && (
-        <Modal title="Make this stack yours" close={() => setCurating(false)}>
+        <Modal title="Choose what goes in your pillars" close={() => setCurating(false)}>
           <p>
             Keep the people, places and references that belong in your everyday
             life. Add or remove a resource at any time.
@@ -4057,7 +4086,7 @@ function StackPage() {
             ))}
           </div>
           <button className="p-button" onClick={() => setCurating(false)}>
-            Return to your stack
+            Return to your pillars
           </button>
         </Modal>
       )}

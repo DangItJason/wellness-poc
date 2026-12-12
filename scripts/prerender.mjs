@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { metadataForPath } from "../src/metadata.ts";
+import { v2GroupTitles } from "../src/v2/labels.ts";
 import { BRAND } from "../src/config.ts";
 import { articles } from "../src/data/articles.ts";
 // Explicit static entry points let GitHub Pages serve known deep links with HTTP 200.
@@ -65,9 +66,9 @@ function pageHtml(path) {
         title:
           path === "/v2"
             ? "More life. More you."
-            : "Wellness, thoughtfully considered",
+            : v2GroupTitles[path] || "Healthy living, thoughtfully considered",
         description:
-          "Education, personal health context, care discovery, and everyday wellness resources. Explore Panacea V2.",
+          "Education, personal health context, care discovery, and everyday healthy living resources. Explore Panacea V2.",
       }
     : metadataForPath(path);
   return html
