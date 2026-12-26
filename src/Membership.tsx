@@ -1,16 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight,
+  ArrowDown,
   ArrowUpRight,
-  Check,
   ChevronDown,
   Droplets,
   HeartPulse,
   ScanLine,
   Stethoscope,
-  X,
 } from "lucide-react";
+import { asset } from "./config";
+import { blood, dexa, vo2 } from "./data/results";
+import { measures } from "./v2/model";
 import { labGroups } from "./membership-panels";
 import "./membership.css";
 
@@ -20,209 +21,97 @@ const benefits = [
     icon: Droplets,
     label: "Blood work",
     frequency: "2 comprehensive panels",
-    title: "What’s in your blood work?",
+    title: "Track changes you can’t feel.",
     detail:
-      "Both rounds include the core and extended panels. Your clinician can also request A1c, TSH and urinalysis when appropriate.",
+      "Track your cholesterol, blood sugar and iron stores over time. See which numbers have changed so you know what to ask your doctor.",
+    summary: "Both rounds include the core and extended panels.",
     path: "/my-health/blood-tests",
-    link: "See a sample blood report",
+    link: "See sample lab results",
   },
   {
     icon: HeartPulse,
     label: "VO₂ max",
     frequency: "2 fitness tests",
-    title: "How much oxygen can you use?",
+    title: "Is your training paying off?",
     detail:
-      "VO₂ max measures how much oxygen your body can use during intense exercise. It gives you a way to track aerobic fitness beyond pace or distance.",
+      "Your aerobic fitness can improve even when your pace stays the same. Compare both tests to see if your training is working for you.",
+    summary:
+      "VO₂ max measures how much oxygen your body can use at peak effort.",
+    image: "running",
     path: "/my-health/vo2-max",
-    link: "See a sample fitness report",
+    link: "See sample fitness results",
   },
   {
     icon: ScanLine,
     label: "DEXA",
     frequency: "2 body composition scans",
-    title: "What can the scale miss?",
+    title: "See what the scale misses.",
     detail:
-      "A whole-body DEXA scan uses low-dose X-rays to estimate fat mass, lean tissue and bone mineral content. These can change even when your weight stays the same.",
+      "Find out if you’re losing fat while holding on to lean mass. You can see progress even when your weight stays the same.",
+    summary:
+      "A DEXA scan estimates fat, lean tissue and bone mineral content across your body.",
+    image: "strength",
     path: "/my-health/dexa",
-    link: "See a sample DEXA report",
+    link: "See sample DEXA results",
   },
   {
     icon: Stethoscope,
     label: "Care directory",
     frequency: "Year-round access",
-    title: "Who will you turn to?",
+    title: "Spend less time calling around.",
     detail:
-      "Our team curates a members-only directory of independent direct primary care (DPC) practices. Compare how practices work before you decide whom to call.",
+      "Find a doctor who makes time to review your results. Compare visit lengths, check for video visits and see who’s accepting new patients before you call.",
+    summary:
+      "Our team handpicks direct primary care practices for this members-only directory.",
+    image: "conversation",
     path: "/find-care",
-    link: "Preview the care directory",
+    link: "Explore the directory",
   },
 ];
-const notes = [
-  [],
-  [
-    [
-      "During the test",
-      "You wear a mask that measures the air you breathe as the treadmill or bike gets progressively harder. The testing team checks whether maximal exercise is appropriate for you.",
-    ],
-    [
-      "At the second visit",
-      "Compare results in mL/kg/min using the same type of exercise when possible. That number is relative to body weight, so weight changes can affect it too.",
-    ],
-  ],
-  [
-    [
-      "During the scan",
-      "You lie still on a table while a scanner passes over you. The report breaks down body composition by region, including your arms, legs and trunk.",
-    ],
-    [
-      "At the second visit",
-      "Compare fat and lean tissue under similar conditions, ideally on the same scanner. Lean tissue includes water and organs as well as muscle.",
-    ],
-    [
-      "What the scan covers",
-      "A body composition scan is different from the dedicated hip and spine bone density exam used to evaluate osteoporosis.",
-    ],
-  ],
-  [
-    [
-      "What to compare",
-      "Look at monthly fees, what visits include, how to reach the practice between visits and whether the practice is taking new patients.",
-    ],
-    [
-      "What you pay separately",
-      "Your Panacea membership includes the directory. Each practice sets its own fees and availability. You arrange visits and any DPC membership directly with the practice.",
-    ],
-    [
-      "Already have a doctor?",
-      "Keep your current clinician. You can bring both sets of results to your next visit. Panacea is not health insurance.",
-    ],
-  ],
-];
 
-function Signup({ close }: { close: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [start, setStart] = useState(1);
-  const [review, setReview] = useState(false);
-  const [today] = useState(() => new Date());
-  const month = (offset: number) =>
-    new Date(
-      today.getFullYear(),
-      today.getMonth() + offset,
-      1,
-    ).toLocaleDateString("en-US", { month: "long", year: "numeric" });
-  useEffect(() => {
-    const element = dialog.current!;
-    const previous = document.body.style.overflow;
-    const trigger = document.activeElement;
-    document.body.style.overflow = "hidden";
-    element.showModal();
-    return () => {
-      element.close();
-      document.body.style.overflow = previous;
-      if (trigger instanceof HTMLElement && trigger.isConnected)
-        trigger.focus();
-    };
-  }, []);
+function SampleComparison({ v2 }: { v2: boolean }) {
+  const reports = v2 ? measures : [...blood, vo2, ...dexa];
+  const rows = [
+    ["ldl", "LDL cholesterol"],
+    ["vo2", v2 ? "VO₂peak" : "VO₂ max"],
+    [v2 ? "fat" : "body-fat", "Body fat"],
+    ["lean", "Lean mass"],
+  ];
   return (
-    <dialog
-      ref={dialog}
-      className="p-modal mem-dialog"
-      aria-labelledby="signup-title"
-      onCancel={close}
-    >
-      <div className="mem-head">
-        <span className="p-label">
-          Signup preview · {review ? "2" : "1"} of 2
-        </span>
-        <button
-          aria-label="Close preview"
-          className="p-icon-button"
-          onClick={close}
-        >
-          <X size={20} />
-        </button>
-      </div>
-      <h2 id="signup-title" aria-live="polite">
-        {review ? "Review your year" : "Choose a starting month"}
-      </h2>
-      <p className="p-small">
-        {review
-          ? "Your sample schedule for one year of membership."
-          : "Choose a month to see your two testing windows. You won’t be enrolled or charged."}
-      </p>
-      {!review && (
-        <label>
-          Start membership
-          <select
-            value={start}
-            onChange={(e) => setStart(Number(e.target.value))}
-          >
-            {Array.from({ length: 12 }, (_, i) => (
-              <option key={i} value={i + 1}>
-                {month(i + 1)}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      <div className="mem-plan" aria-live="polite">
-        <div>
-          <span>First round</span>
-          <strong>{month(start)}</strong>
-        </div>
-        <div>
-          <span>Second round</span>
-          <strong>{month(start + 6)}</strong>
-        </div>
-        <p>
-          Both rounds include blood work, a VO₂ max test and a DEXA scan when
-          appropriate for you.
-        </p>
-        <div>
-          <span>Care directory</span>
-          <strong>12 months</strong>
-        </div>
-        <div>
-          <span>Proposed annual price</span>
-          <strong>${annualPrice}</strong>
-        </div>
-      </div>
-      {review && (
-        <p className="p-small">
-          Practice fees and visits are separate. This preview won’t create an
-          account, book a visit or charge you.
-        </p>
-      )}
-      <div className="p-actions">
-        {review && (
-          <button
-            className="p-button p-secondary"
-            onClick={() => setReview(false)}
-          >
-            Back
-          </button>
-        )}
-        <button
-          className="p-button"
-          onClick={
-            review
-              ? close
-              : () => {
-                  setReview(true);
-                  dialog.current?.scrollTo(0, 0);
-                }
-          }
-        >
-          {review ? "Finish preview" : "Review membership"}
-          {review ? <Check size={17} /> : <ArrowRight size={17} />}
-        </button>
-      </div>
-    </dialog>
+    <table className="mem-compare">
+      <caption className="p-label">Sample results</caption>
+      <thead>
+        <tr>
+          <th scope="col">Biomarker</th>
+          <th scope="col">Round 1</th>
+          <th scope="col">Round 2</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([id, label]) => {
+          const metric = reports.find((item) => item.id === id);
+          if (!metric) return null;
+          return (
+            <tr key={id}>
+              <th scope="row">
+                {label}
+                {metric.unit !== "%" && <small>{metric.unit}</small>}
+              </th>
+              {metric.values.slice(-2).map((value, index) => (
+                <td key={index}>
+                  {value.toFixed(metric.precision ?? 0)}
+                  {metric.unit === "%" && "%"}
+                </td>
+              ))}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }
 
 export function Membership({ kit }: { kit?: string }) {
-  const [preview, setPreview] = useState(false);
   const [selected, setSelected] = useState(0);
   const section = useRef<HTMLDivElement>(null);
   const benefit = benefits[selected];
@@ -235,15 +124,14 @@ export function Membership({ kit }: { kit?: string }) {
     : selected === 3
       ? "/primary-care"
       : benefit.path;
-  const action = (
-    <button
-      className="p-button mem-action"
-      onClick={() => setPreview(true)}
-      aria-haspopup="dialog"
-    >
-      Preview signup <ArrowRight size={18} />
-    </button>
-  );
+  function showBenefits() {
+    section.current?.scrollIntoView({
+      block: "start",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
   return (
     <div className="mem-page">
       <section className="mem-hero">
@@ -251,25 +139,37 @@ export function Membership({ kit }: { kit?: string }) {
           src={import.meta.env.BASE_URL + "images/membership.webp"}
           alt=""
           fetchPriority="high"
-          width="1984"
-          height="792"
+          width="1983"
+          height="793"
         />
         <div className="p-container">
           <span className="p-label mem-kicker">Panacea membership</span>
           <h1>
-            Know your body.
-            <br />
-            <em>See what changes.</em>
+            Blood work is <br />
+            <em>just the start.</em>
           </h1>
           <p>
-            Get comprehensive blood work, a VO₂ max test and a DEXA scan twice a
-            year. Explore our members-only primary care directory anytime.
+            Get two rounds of comprehensive blood work, VO₂ max testing and DEXA
+            scans every year. Plus access to our members-only direct primary
+            care directory.
           </p>
           <div className="mem-offer">
-            {action}
+            <button
+              className="p-button mem-action"
+              onClick={() => {
+                showBenefits();
+                section.current
+                  ?.querySelector<HTMLButtonElement>(
+                    'button[aria-pressed="true"]',
+                  )
+                  ?.focus({ preventScroll: true });
+              }}
+            >
+              See what’s included <ArrowDown size={17} />
+            </button>
             <div>
-              <strong>${annualPrice}</strong> / year{" "}
-              <small>Proposed price</small>
+              <strong>${annualPrice}</strong> / year
+              <small>${annualPrice / 12} a month, billed annually</small>
             </div>
           </div>
         </div>
@@ -289,14 +189,7 @@ export function Membership({ kit }: { kit?: string }) {
                 aria-controls="benefit-detail"
                 onClick={() => {
                   setSelected(i);
-                  section.current?.scrollIntoView({
-                    block: "start",
-                    behavior: window.matchMedia(
-                      "(prefers-reduced-motion: reduce)",
-                    ).matches
-                      ? "instant"
-                      : "smooth",
-                  });
+                  showBenefits();
                 }}
               >
                 <Icon size={32} strokeWidth={1.35} />
@@ -315,9 +208,10 @@ export function Membership({ kit }: { kit?: string }) {
           key={selected}
         >
           <div>
-            <span className="p-label">Included in your membership</span>
+            <span className="p-label">What’s included</span>
             <h2 aria-live="polite">{benefit.title}</h2>
-            <p>{benefit.detail}</p>
+            <p className="mem-value">{benefit.detail}</p>
+            <p className="mem-summary">{benefit.summary}</p>
             <Link to={benefitsUrl}>
               {!kit && selected === 3
                 ? "Read the direct primary care guide"
@@ -325,79 +219,57 @@ export function Membership({ kit }: { kit?: string }) {
               <ArrowUpRight size={17} />
             </Link>
           </div>
-          <div className="mem-list">
-            {selected === 0
-              ? labGroups.map((group) => (
-                  <details key={group.name}>
-                    <summary>
-                      <span>
-                        {group.name}
-                        <small>{group.summary}</small>
-                      </span>
-                      <ChevronDown size={21} strokeWidth={1.5} />
-                    </summary>
-                    {group.items.map(([title, detail]) => (
-                      <div key={title}>
-                        <h3>{title}</h3>
-                        <p>{detail}</p>
-                      </div>
-                    ))}
-                  </details>
-                ))
-              : notes[selected].map(([title, detail]) => (
-                  <div key={title}>
-                    <h3>{title}</h3>
-                    <p>{detail}</p>
-                  </div>
-                ))}
-          </div>
+          {benefit.image ? (
+            <img className="mem-photo" src={asset(benefit.image)} alt="" />
+          ) : (
+            <div className="mem-list">
+              {labGroups.map((group) => (
+                <details key={group.name}>
+                  <summary>
+                    <span>
+                      {group.name}
+                      <small>{group.summary}</small>
+                    </span>
+                    <ChevronDown size={21} strokeWidth={1.5} />
+                  </summary>
+                  {group.items.map(([title, detail]) => (
+                    <div key={title}>
+                      <h3>{title}</h3>
+                      <p>{detail}</p>
+                    </div>
+                  ))}
+                </details>
+              ))}
+            </div>
+          )}
         </div>
       </section>
       <section className="mem-year">
         <div className="p-container">
           <div>
-            <span className="p-label">Your year with Panacea</span>
+            <span className="p-label">Two rounds a year</span>
             <h2>
-              Two rounds.
-              <br />
-              <em>Six months apart.</em>
+              See what’s <em>changed.</em>
             </h2>
             <p>
-              One annual payment of ${annualPrice}, equivalent to $
-              {annualPrice / 12} a month.
+              Your first round gives you a baseline. Compare both rounds side by
+              side to see where you’ve made progress and what to focus on next.
             </p>
-            {action}
+            <Link
+              className="p-button mem-action"
+              to={kit ? "/v2/my-health?kit=" + kit : "/my-health"}
+            >
+              See sample results <ArrowUpRight size={17} />
+            </Link>
           </div>
-          <ol>
-            <li>
-              <h3>Start with a baseline</h3>
-              <p>
-                Complete all three assessments. See your lab results, aerobic
-                fitness and body composition together in your profile.
-              </p>
-            </li>
-            <li>
-              <h3>Repeat at six months</h3>
-              <p>
-                Take all three assessments again. Compare results side by side
-                and bring your questions to your clinician.
-              </p>
-            </li>
-            <li>
-              <h3>Find care throughout the year</h3>
-              <p>
-                Browse our members-only direct primary care directory anytime.
-                Practice fees and visits are separate.
-              </p>
-            </li>
-          </ol>
+          <SampleComparison v2={!!kit} />
         </div>
       </section>
       <p className="mem-disclaimer p-container">
-        This is a membership preview. Ask your clinician which tests are
-        appropriate for you and when.
+        Directory access is included. You pay practice fees separately. Panacea
+        is not health insurance. Ask your clinician which tests are right for
+        you.
       </p>
-      {preview && <Signup close={() => setPreview(false)} />}
     </div>
   );
 }

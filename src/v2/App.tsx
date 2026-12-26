@@ -224,6 +224,7 @@ function Modal({
 export function V2App() {
   const location = useLocation(),
     navigate = useNavigate();
+  const membershipPage = /^\/v2\/membership\/?$/.test(location.pathname);
   const explicit = new URLSearchParams(location.search).get("kit");
   const [remembered, setRemembered] = useState<Kit>(() => {
     try {
@@ -373,9 +374,11 @@ export function V2App() {
         <a className="p-skip" href="#p-main">
           Skip to content
         </a>
-        <div className="p-announcement">
-          A little more understanding. A life full of possibility.
-        </div>
+        {!membershipPage && (
+          <div className="p-announcement">
+            A little more understanding. A life full of possibility.
+          </div>
+        )}
         <header className="p-header">
           <div className="p-header-inner">
             <PLink to="/" className="p-wordmark" aria-label="Panacea home">
@@ -485,17 +488,25 @@ export function V2App() {
               </PLink>
             ))}
           </div>
-          <div>
-            <Label>A thoughtful beginning</Label>
-            <p>
-              Education, health context, and everyday resources. Together in one
-              place.
-            </p>
-            <PLink to="/compare">Explore the five styles</PLink>
-          </div>
+          {membershipPage ? (
+            <div className="p-member-resources">
+              <Label>Member resources</Label>
+              <PLink to="/resources/testing">Find a testing location</PLink>
+              <PLink to="/my-health">See sample results</PLink>
+            </div>
+          ) : (
+            <div>
+              <Label>A thoughtful beginning</Label>
+              <p>
+                Education, health context, and everyday resources. Together in one
+                place.
+              </p>
+              <PLink to="/compare">Explore the five styles</PLink>
+            </div>
+          )}
           <div className="p-footer-base">
-            <span>© 2026 Panacea · V2 prototype</span>
-            <span>Panacea product preview · For a life well lived.</span>
+            <span>© 2026 Panacea{!membershipPage && " · V2 prototype"}</span>
+            <span>{!membershipPage && "Panacea product preview · "}For a life well lived.</span>
           </div>
         </footer>
         {styleOpen && (

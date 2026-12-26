@@ -3,7 +3,7 @@
 export const labGroups = [
   {
     name: "Core blood work",
-    summary: "Cholesterol, organ function and blood cells",
+    summary: "Cholesterol, blood sugar, kidney and liver function, blood cells",
     items: [
       [
         "Heart health · Lipid panel",
@@ -25,7 +25,7 @@ export const labGroups = [
   },
   {
     name: "Panacea’s extended panel",
-    summary: "Heart, metabolic, thyroid, nutrient and hormone markers",
+    summary: "ApoB, inflammation, insulin, thyroid, nutrients and hormones",
     items: [
       [
         "Heart health and inflammation",
@@ -48,12 +48,12 @@ export const labGroups = [
     ],
   },
   {
-    name: "When your clinician requests them",
+    name: "Tests by clinician request",
     summary: "A1c, thyroid-stimulating hormone and urinalysis",
     items: [
       [
         "Blood sugar · Hemoglobin A1c",
-        "Estimates your average blood sugar over roughly the past three months. A glucose measurement shows your level at the time of the blood draw.",
+        "A1c reflects your average blood sugar over the past two to three months. Glucose shows your level at the time of the test.",
       ],
       [
         "Thyroid · TSH",

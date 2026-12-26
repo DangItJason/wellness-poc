@@ -10,9 +10,9 @@ V2: https://dangitjason.com/wellness-poc/v2/?kit=coast
 
 Appearance comparison: https://dangitjason.com/wellness-poc/v2/compare/?kit=coast
 
-## Membership preview
+## Membership
 
-Both versions now open the shared annual offer at `/membership` and `/v2/membership`. See `src/Membership.tsx` for pricing and the two testing windows, `src/membership-panels.ts` for the test menu, and `src/membership.css` for layout. The proposed price and panel coverage are illustrative. The two-step preview uses local component state only, with no account creation, payment or scheduling. The existing care directory contains fictional examples. Confirm clinical protocols, test availability, fees and directory terms before launch.
+Both versions open the shared annual offer at `/membership` and `/v2/membership`. See `src/Membership.tsx` for the benefit descriptions, comparison and price, `src/membership-panels.ts` for the test menu, and `src/membership.css` for layout. The comparison uses the last two readings from each version’s fictional reports. This page has no checkout or enrollment. Confirm clinical protocols, test availability, fees and directory terms before launch.
 
 ## Version 2
 
@@ -39,7 +39,7 @@ Open http://localhost:5173. Build with `npm run build`; serve the build with `np
 - Blood tests, VO₂ max, and DEXA scan information pages, with distinct sample report views.
 - Date selection, biomarker search and selection, DEXA metric selection, neutral numerical changes, accessible charts and tabular histories. All reports use a single fixture source.
 - DEXA body-composition totals and body-fat percentages derived from component masses. Bone mineral content is correctly distinguished from bone mineral density.
-- The annual membership preview links to a separate primary care guide at `/primary-care`.
+- The annual membership page links to a separate primary care guide at `/primary-care`.
 - Phone navigation, focus handling, reduced motion, image fallbacks, storage error handling, and intentional not-found pages.
 
 ## Editing

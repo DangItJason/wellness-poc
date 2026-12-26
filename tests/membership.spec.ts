@@ -24,32 +24,18 @@ for (const [version, width] of [
         ),
       ).toBe(true);
     }
-    const preview = main
-      .getByRole("button", { name: "Preview signup" })
-      .first();
-    await preview.click();
-    const modal = page.getByRole("dialog");
-    await modal.getByLabel("Start membership").selectOption("11");
-    const first = await modal
-      .getByRole("combobox")
-      .locator("option:checked")
-      .innerText();
-    const second = new Date("1 " + first);
-    second.setMonth(second.getMonth() + 6);
-    await modal.getByText("Review membership").click();
-    await expect(modal.getByText(first)).toBeVisible();
+    await expect(page.locator("body")).not.toContainText(
+      /preview|prototype|proposed|six months|6 months/i,
+    );
     await expect(
-      modal.getByText(
-        second.toLocaleDateString("en-US", { month: "long", year: "numeric" }),
-      ),
+      main.getByRole("table", { name: "Sample results" }),
     ).toBeVisible();
-    await expect(modal.getByText("$900")).toBeVisible();
-    await modal.getByText("Finish preview").click();
-    await expect(modal).toHaveCount(0);
-    await expect(preview).toBeFocused();
-    await preview.click();
-    await page.keyboard.press("Escape");
-    await expect(modal).toHaveCount(0);
+    await expect(main.getByText("$900")).toBeVisible();
+    await main.getByRole("button", { name: "See what’s included" }).click();
+    await expect(
+      main.getByRole("button", { name: /Blood work/ }),
+    ).toBeFocused();
+    await expect(main.locator("dialog, form, select")).toHaveCount(0);
     const { violations } = await new AxeBuilder({ page })
       .include(".mem-page")
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
