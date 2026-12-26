@@ -96,51 +96,43 @@
 .mem-hero button:focus-visible {
   outline-color: white;
 }
-.mem-benefits {
-  scroll-margin-top: 0;
-}
 #main .mem-benefits {
   scroll-margin-top: 110px;
 }
-.mem-nav {
-  border-bottom: 1px solid var(--p-line);
+.mem-page .mem-benefits:focus {
+  outline: none;
+}
+.mem-service:nth-child(even) {
   background: var(--p-surface);
 }
-.mem-nav .p-container {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-.mem-nav button {
+.mem-service-label {
   display: flex;
-  gap: clamp(12px, 1vw, 18px);
   align-items: center;
-  justify-content: center;
-  padding: 35px 8px;
-  text-align: left;
-  position: relative;
+  flex-wrap: wrap;
+  gap: 8px 11px;
+  color: var(--p-accent);
 }
-.mem-nav button + button::before {
+.mem-service-label span {
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.mem-service-label small {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--p-muted);
+  font-weight: 500;
+}
+.mem-service-label small::before {
   content: "";
-  position: absolute;
-  left: 0;
-  top: 28%;
-  bottom: 28%;
-  width: 1px;
+  width: 23px;
+  height: 1px;
   background: var(--p-line);
 }
-.mem-nav button[aria-pressed="true"] {
-  box-shadow: inset 0 -3px var(--p-accent);
-}
-.mem-nav button:hover {
-  background: var(--p-bg);
-}
-.mem-nav button span {
-  font-family: var(--p-display);
-  font-size: clamp(20px, 1.7vw, 26px);
-  line-height: 1.25;
-  letter-spacing: -0.035em;
-}
-.mem-nav small,
 .mem-list small {
   display: block;
   font: 500 13px/1.5 var(--p-body);
@@ -148,15 +140,24 @@
   color: var(--p-muted);
   margin-top: 4px;
 }
-.mem-nav button > svg:last-child {
-  margin-left: 5px;
-}
 .mem-detail,
 .mem-year .p-container {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 9%;
-  padding: clamp(60px, 7vw, 106px) 2%;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 8%;
+  padding: clamp(54px, 5vw, 82px) 2%;
+}
+@media (min-width: 901px) {
+  .mem-service:nth-child(even) .mem-detail {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  }
+  .mem-service:nth-child(even) .mem-photo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .mem-service:nth-child(even) .mem-copy {
+    grid-column: 2;
+  }
 }
 .mem-page h2 {
   margin: 17px 0 20px;
@@ -182,7 +183,7 @@
 }
 .mem-list {
   border-bottom: 1px solid var(--p-line);
-  align-self: start;
+  align-self: center;
 }
 .mem-list summary {
   display: flex;
@@ -290,9 +291,6 @@
   text-wrap: balance;
 }
 @media (max-width: 1100px) {
-  .mem-nav button > svg:last-child {
-    display: none;
-  }
   .mem-detail,
   .mem-year .p-container {
     gap: 6%;
@@ -302,14 +300,6 @@
   }
 }
 @media (max-width: 900px) {
-  .mem-nav button {
-    flex-direction: column;
-    text-align: center;
-    padding: 24px 6px;
-  }
-  .mem-nav small {
-    font-size: 12px;
-  }
   .mem-page .mem-hero p {
     max-width: 55%;
   }
@@ -365,29 +355,25 @@
     padding: 14px 19px;
     gap: 12px;
   }
-  .mem-nav .p-container {
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
+  .mem-service-label {
+    gap: 7px 9px;
   }
-  .mem-nav button {
+  .mem-service-label span {
+    font-size: 12px;
+  }
+  .mem-service-label small {
+    font-size: 13px;
     gap: 9px;
-    padding: 19px 3px;
   }
-  .mem-nav button:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--p-line);
+  .mem-service-label small::before {
+    width: 15px;
   }
-  .mem-nav button:nth-child(3):before {
-    display: none;
+  .mem-detail {
+    gap: 26px;
+    padding-block: 42px;
   }
-  .mem-nav button > svg:first-child {
-    width: 26px;
-    height: 26px;
-  }
-  .mem-nav button span {
-    font-size: 19px;
-  }
-  .mem-nav small {
-    font-size: 11px;
+  .mem-list summary {
+    padding-block: 18px;
   }
   .mem-compare small {
     display: block;
@@ -416,6 +402,13 @@
   }
 }
 @media (max-width: 480px) {
+  .mem-service-label small {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .mem-service-label small::before {
+    width: 10px;
+  }
   .mem-offer small {
     max-width: 125px;
     text-wrap: balance;
@@ -428,6 +421,15 @@
   }
 }
 @media (max-width: 370px) {
+  .mem-service-label {
+    column-gap: 7px;
+  }
+  .mem-service-label span {
+    letter-spacing: 0.07em;
+  }
+  .mem-service-label svg {
+    width: 20px;
+  }
   .mem-offer {
     gap: 11px;
   }

@@ -12,18 +12,30 @@ for (const [version, width] of [
     await page.setViewportSize({ width, height: 800 });
     await page.goto(version + "/membership");
     const main = page.getByRole("main");
+    const stack = main.getByRole("region", { name: "Membership benefits" });
+    const services = stack.getByRole("region");
+    await expect(services).toHaveCount(4);
+    const names = ["Blood work", "VO₂ max", "DEXA", "Care directory"];
+    let bottom = 0;
+    for (const [i, name] of names.entries()) {
+      const service = services.nth(i);
+      await expect(service).toHaveAccessibleName(name);
+      await expect(service.getByRole("heading", { level: 2 })).toBeVisible();
+      await expect(service.getByRole("link")).toBeVisible();
+      const rect = await service.boundingBox();
+      expect(rect!.y).toBeGreaterThanOrEqual(bottom - 1);
+      bottom = rect!.y + rect!.height;
+    }
     await main.getByText(/Panacea’s extended panel/).click();
     await expect(main.getByText(/Apolipoprotein B/)).toBeVisible();
-    for (const label of ["VO₂ max", "DEXA", "Care directory", "Blood work"]) {
-      const button = main.getByRole("button", { name: new RegExp(label) });
-      await button.click();
-      await expect(button).toHaveAttribute("aria-pressed", "true");
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
-    }
+    await expect(
+      services.nth(1).getByRole("heading", { level: 2 }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
     await expect(page.locator("body")).not.toContainText(
       /preview|prototype|proposed|six months|6 months/i,
     );
@@ -32,9 +44,8 @@ for (const [version, width] of [
     ).toBeVisible();
     await expect(main.getByText("$900")).toBeVisible();
     await main.getByRole("button", { name: "See what’s included" }).click();
-    await expect(
-      main.getByRole("button", { name: /Blood work/ }),
-    ).toBeFocused();
+    await expect(stack).toBeFocused();
+    await expect(stack).toBeInViewport();
     await expect(main.locator("dialog, form, select")).toHaveCount(0);
     const { violations } = await new AxeBuilder({ page })
       .include(".mem-page")

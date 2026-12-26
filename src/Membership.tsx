@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowDown,
@@ -112,19 +112,9 @@ function SampleComparison({ v2 }: { v2: boolean }) {
 }
 
 export function Membership({ kit }: { kit?: string }) {
-  const [selected, setSelected] = useState(0);
-  const section = useRef<HTMLDivElement>(null);
-  const benefit = benefits[selected];
-  const benefitsUrl = kit
-    ? "/v2" +
-      benefit.path +
-      "?kit=" +
-      kit +
-      (selected === 3 ? "&type=Primary+care" : "")
-    : selected === 3
-      ? "/primary-care"
-      : benefit.path;
+  const section = useRef<HTMLElement>(null);
   function showBenefits() {
+    section.current?.focus({ preventScroll: true });
     section.current?.scrollIntoView({
       block: "start",
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -154,17 +144,7 @@ export function Membership({ kit }: { kit?: string }) {
             care directory.
           </p>
           <div className="mem-offer">
-            <button
-              className="p-button mem-action"
-              onClick={() => {
-                showBenefits();
-                section.current
-                  ?.querySelector<HTMLButtonElement>(
-                    'button[aria-pressed="true"]',
-                  )
-                  ?.focus({ preventScroll: true });
-              }}
-            >
+            <button className="p-button mem-action" onClick={showBenefits}>
               See what’s included <ArrowDown size={17} />
             </button>
             <div>
@@ -177,72 +157,75 @@ export function Membership({ kit }: { kit?: string }) {
       <section
         aria-label="Membership benefits"
         ref={section}
+        tabIndex={-1}
         className="mem-benefits"
       >
-        <div className="mem-nav">
-          <div className="p-container">
-            {benefits.map(({ label, icon: Icon, frequency }, i) => (
-              <button
-                key={label}
-                type="button"
-                aria-pressed={selected === i}
-                aria-controls="benefit-detail"
-                onClick={() => {
-                  setSelected(i);
-                  showBenefits();
-                }}
-              >
-                <Icon size={32} strokeWidth={1.35} />
-                <span>
-                  {label}
-                  <small>{frequency}</small>
-                </span>
-                <ChevronDown size={16} aria-hidden="true" />
-              </button>
-            ))}
-          </div>
-        </div>
-        <div
-          id="benefit-detail"
-          className="p-container mem-detail"
-          key={selected}
-        >
-          <div>
-            <span className="p-label">What’s included</span>
-            <h2 aria-live="polite">{benefit.title}</h2>
-            <p className="mem-value">{benefit.detail}</p>
-            <p className="mem-summary">{benefit.summary}</p>
-            <Link to={benefitsUrl}>
-              {!kit && selected === 3
-                ? "Read the direct primary care guide"
-                : benefit.link}{" "}
-              <ArrowUpRight size={17} />
-            </Link>
-          </div>
-          {benefit.image ? (
-            <img className="mem-photo" src={asset(benefit.image)} alt="" />
-          ) : (
-            <div className="mem-list">
-              {labGroups.map((group) => (
-                <details key={group.name}>
-                  <summary>
-                    <span>
-                      {group.name}
-                      <small>{group.summary}</small>
-                    </span>
-                    <ChevronDown size={21} strokeWidth={1.5} />
-                  </summary>
-                  {group.items.map(([title, detail]) => (
-                    <div key={title}>
-                      <h3>{title}</h3>
-                      <p>{detail}</p>
-                    </div>
-                  ))}
-                </details>
-              ))}
-            </div>
-          )}
-        </div>
+        {benefits.map(({ icon: Icon, ...benefit }) => {
+          const care = benefit.path === "/find-care";
+          const url = kit
+            ? "/v2" +
+              benefit.path +
+              "?kit=" +
+              kit +
+              (care ? "&type=Primary+care" : "")
+            : care
+              ? "/primary-care"
+              : benefit.path;
+          return (
+            <section
+              key={benefit.path}
+              className="mem-service"
+              aria-label={benefit.label}
+            >
+              <div className="p-container mem-detail">
+                <div className="mem-copy">
+                  <div className="mem-service-label">
+                    <Icon aria-hidden="true" size={24} strokeWidth={1.45} />
+                    <span>{benefit.label}</span>
+                    <small>{benefit.frequency}</small>
+                  </div>
+                  <h2>{benefit.title}</h2>
+                  <p className="mem-value">{benefit.detail}</p>
+                  <p className="mem-summary">{benefit.summary}</p>
+                  <Link to={url}>
+                    {!kit && care
+                      ? "Read the direct primary care guide"
+                      : benefit.link}{" "}
+                    <ArrowUpRight size={17} aria-hidden="true" />
+                  </Link>
+                </div>
+                {benefit.image ? (
+                  <img
+                    className="mem-photo"
+                    src={asset(benefit.image)}
+                    alt=""
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="mem-list">
+                    {labGroups.map((group) => (
+                      <details key={group.name}>
+                        <summary>
+                          <span>
+                            {group.name}
+                            <small>{group.summary}</small>
+                          </span>
+                          <ChevronDown size={21} strokeWidth={1.5} />
+                        </summary>
+                        {group.items.map(([title, detail]) => (
+                          <div key={title}>
+                            <h3>{title}</h3>
+                            <p>{detail}</p>
+                          </div>
+                        ))}
+                      </details>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </section>
+          );
+        })}
       </section>
       <section className="mem-year">
         <div className="p-container">
