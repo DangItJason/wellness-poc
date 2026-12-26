@@ -109,31 +109,42 @@ export function Layout({ children }: { children: ReactNode }) {
         )}
       </header>
       <main id="main">{children}</main>
-      <footer className="footer">
-        <div className="footer-top">
-          <Link to="/" className="wordmark">
-            {BRAND}
-            <span className="wordmark-dot">.</span>
-          </Link>
-          <p>
-            A little more understanding.
-            <br />A life full of possibility.
-          </p>
-          <nav aria-label="Footer navigation">
-            <Link to="/learn">Learn</Link>
-            <Link to="/assessments">Assessments</Link>
-            <Link to="/my-health">My Health</Link>
-            <Link to="/membership">Membership</Link>
-          </nav>
-        </div>
-        <div className="footer-bottom">
-          <span>
-            © {new Date().getFullYear()} {BRAND}
-          </span>
-          <span>Healthy living, thoughtfully considered.</span>
-          <span>For a life well lived.</span>
-        </div>
-      </footer>
+      {/^\/membership\/?$/.test(location.pathname) ? (
+        <footer className="mem-footer">
+          <div className="container">
+            <span>
+              © {new Date().getFullYear()} {BRAND}
+            </span>
+            <nav aria-label="Footer navigation">{nav}</nav>
+          </div>
+        </footer>
+      ) : (
+        <footer className="footer">
+          <div className="footer-top">
+            <Link to="/" className="wordmark">
+              {BRAND}
+              <span className="wordmark-dot">.</span>
+            </Link>
+            <p>
+              A little more understanding.
+              <br />A life full of possibility.
+            </p>
+            <nav aria-label="Footer navigation">
+              <Link to="/learn">Learn</Link>
+              <Link to="/assessments">Assessments</Link>
+              <Link to="/my-health">My Health</Link>
+              <Link to="/membership">Membership</Link>
+            </nav>
+          </div>
+          <div className="footer-bottom">
+            <span>
+              © {new Date().getFullYear()} {BRAND}
+            </span>
+            <span>Healthy living, thoughtfully considered.</span>
+            <span>For a life well lived.</span>
+          </div>
+        </footer>
+      )}
     </>
   );
 }

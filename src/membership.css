@@ -14,14 +14,14 @@
   z-index: -1;
 }
 .mem-hero img {
-  object-position: 63% center;
+  object-position: 62% 12%;
 }
 .mem-hero::after {
   content: "";
   background: linear-gradient(90deg, rgba(3, 23, 18, 0.48), transparent 72%);
 }
 .mem-hero .p-container {
-  padding: clamp(58px, 5.8vw, 100px) 0;
+  padding: clamp(28px, 2.7vw, 46px) 0;
   padding-left: 2%;
 }
 .mem-page .mem-kicker {
@@ -40,17 +40,17 @@
 }
 .mem-page .mem-hero h1 {
   color: inherit;
-  font-size: clamp(51px, 5.65vw, 94px);
+  font-size: clamp(44px, 4.2vw, 68px);
   line-height: 1.03;
-  margin: 25px 0 22px;
+  margin: 13px 0;
 }
 .mem-hero em {
   color: #e7ecd7;
 }
 .mem-page .mem-hero p {
   color: #f5f5ea;
-  max-width: min(490px, 47%);
-  font-size: clamp(16px, 1.3vw, 19px);
+  max-width: min(490px, 50%);
+  font-size: 16px;
   line-height: 1.62;
   text-wrap: pretty;
 }
@@ -58,7 +58,7 @@
   display: flex;
   gap: 26px;
   align-items: center;
-  margin-top: 32px;
+  margin-top: 21px;
 }
 .mem-page .mem-hero .mem-action {
   background: #fcfaf1;
@@ -69,15 +69,16 @@
   background: #dfe9d8;
 }
 .mem-action {
-  gap: 22px;
-  padding: 16px 25px;
-  font-size: 15px;
+  gap: 14px;
+  padding: 12px 20px;
+  min-height: 44px;
+  font-size: 14px;
 }
 .mem-action svg {
   transition: transform 0.2s;
 }
 .mem-hero .mem-action:hover svg {
-  transform: translateY(3px);
+  transform: translateX(3px);
 }
 .mem-offer div {
   font-size: 15px;
@@ -96,42 +97,78 @@
 .mem-hero button:focus-visible {
   outline-color: white;
 }
-#main .mem-benefits {
-  scroll-margin-top: 110px;
+
+.mem-benefits {
+  padding: 6px 2% 0;
 }
-.mem-page .mem-benefits:focus {
-  outline: none;
-}
-.mem-service:nth-child(even) {
-  background: var(--p-surface);
-}
-.mem-service-label {
-  display: flex;
+.mem-row {
+  display: grid;
+  grid-template-columns: 32px minmax(210px, 0.65fr) 1.6fr 140px;
+  column-gap: clamp(14px, 2vw, 32px);
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 11px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--p-line);
+}
+.mem-row > svg {
   color: var(--p-accent);
 }
-.mem-service-label span {
-  font-size: 13px;
-  font-weight: 750;
-  line-height: 1.5;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+.mem-page .mem-name h2 {
+  font-size: clamp(23px, 1.85vw, 29px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
 }
-.mem-service-label small {
+.mem-name small {
+  display: block;
+  color: var(--p-muted);
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+.mem-page .mem-row p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--p-ink);
+  text-wrap: pretty;
+  max-width: 55ch;
+}
+.mem-page .mem-link {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: end;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0;
+  font-weight: 650;
   font-size: 14px;
-  color: var(--p-muted);
-  font-weight: 500;
+  color: var(--p-accent);
+  text-underline-offset: 4px;
 }
-.mem-service-label small::before {
-  content: "";
-  width: 23px;
-  height: 1px;
-  background: var(--p-line);
+.mem-link:hover {
+  text-decoration: underline;
+}
+.mem-link svg {
+  transition: transform 0.2s;
+}
+.mem-link:hover svg {
+  transform: translate(2px, -2px);
+}
+.mem-modal .mem-link {
+  margin-top: 16px;
+}
+.mem-page .mem-disclaimer {
+  padding: 17px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.mem-modal .p-modal-top {
+  margin-bottom: 10px;
+}
+.mem-modal .p-modal-top h2 {
+  font-size: 30px;
+}
+body:has(.mem-modal[open]) {
+  overflow: hidden;
 }
 .mem-list small {
   display: block;
@@ -139,44 +176,6 @@
   letter-spacing: 0;
   color: var(--p-muted);
   margin-top: 4px;
-}
-.mem-detail,
-.mem-year .p-container {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: 8%;
-  padding: clamp(54px, 5vw, 82px) 2%;
-}
-@media (min-width: 901px) {
-  .mem-service:nth-child(even) .mem-detail {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  }
-  .mem-service:nth-child(even) .mem-photo {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .mem-service:nth-child(even) .mem-copy {
-    grid-column: 2;
-  }
-}
-.mem-page h2 {
-  margin: 17px 0 20px;
-  font-size: clamp(36px, 3.6vw, 56px);
-  line-height: 1.1;
-  text-wrap: balance;
-}
-.mem-detail a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 3px;
-  font-size: 14px;
-  font-weight: 650;
-  margin-top: 25px;
-}
-.mem-detail a:hover {
-  color: var(--p-muted);
 }
 .mem-list > details {
   border-top: 1px solid var(--p-line);
@@ -191,7 +190,7 @@
   justify-content: space-between;
   list-style: none;
   gap: 10px;
-  padding: 23px 0;
+  padding: 16px 0;
   font-family: var(--p-display);
   font-size: clamp(20px, 1.65vw, 26px);
   letter-spacing: -0.025em;
@@ -217,41 +216,12 @@
 .mem-list p {
   font-size: 15px;
 }
-.mem-page .mem-value {
-  color: var(--p-ink);
-  font-size: clamp(17px, 1.35vw, 20px);
-  line-height: 1.55;
-}
-.mem-page .mem-summary {
-  margin-top: 16px;
-  font-size: 15px;
-}
-.mem-photo {
-  height: clamp(270px, 27vw, 390px);
-  border-radius: var(--p-radius);
-  align-self: center;
-}
-.mem-detail:has(.mem-photo) {
-  align-items: center;
-}
-
-.mem-year {
-  background: var(--p-soft);
-}
-.mem-year .mem-action {
-  margin-top: 24px;
-}
 .mem-compare {
   width: 100%;
   border-collapse: collapse;
   align-self: center;
   font-size: 15px;
   font-variant-numeric: tabular-nums;
-}
-.mem-compare caption {
-  display: table-caption;
-  text-align: left;
-  padding-bottom: 14px;
 }
 .mem-compare tr {
   border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 20%, transparent);
@@ -283,117 +253,222 @@
 .mem-compare td:last-child {
   font-weight: 700;
 }
-.mem-page .mem-disclaimer {
-  font-size: 13px;
-  text-align: center;
-  padding: 27px 0;
-  margin-inline: auto;
-  text-wrap: balance;
-}
-@media (max-width: 1100px) {
-  .mem-detail,
-  .mem-year .p-container {
-    gap: 6%;
-  }
+
+@media (min-width: 1550px) {
   .mem-hero img {
-    object-position: 56% center;
-  }
-}
-@media (max-width: 900px) {
-  .mem-page .mem-hero p {
-    max-width: 55%;
-  }
-  .mem-hero img {
-    object-position: 54% center;
-  }
-  .mem-hero::after {
-    background: linear-gradient(90deg, #021812a8, transparent);
-  }
-  .mem-detail,
-  .mem-year .p-container {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    padding: 52px 0;
-  }
-}
-@media (max-width: 700px) {
-  .mem-page .mem-hero {
-    display: flex;
-    align-items: end;
-    min-height: 590px;
-    background: #051e16;
-  }
-  .mem-hero img {
-    height: 56%;
-    object-position: 73% 35%;
-  }
-  .mem-hero::after {
-    background: linear-gradient(
-      0deg,
-      #051e16 40%,
-      rgba(5, 30, 22, 0.88) 49%,
-      transparent 76%
+    width: min(100%, 1800px);
+    left: auto;
+    right: 50%;
+    transform: translateX(50%);
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 13%,
+      #000 88%,
+      transparent
     );
   }
-  .mem-hero .p-container {
-    padding: 220px 0 38px;
+}
+@media (max-width: 980px) {
+  .mem-row {
+    grid-template-columns: 26px 185px 1fr 36px;
+    column-gap: 15px;
   }
-  .mem-page .mem-hero h1 {
-    font-size: clamp(35px, 10.25vw, 54px);
-    margin: 17px 0;
+  .mem-row .mem-link span {
+    display: none;
+  }
+  .mem-row .mem-link {
+    justify-content: center;
+  }
+  .mem-row .mem-link svg {
+    width: 20px;
+    height: 20px;
+  }
+  .mem-hero img {
+    object-position: 53% 10%;
+  }
+  .mem-hero .p-container {
+    padding-left: 0;
+  }
+  .mem-benefits {
+    padding-inline: 0;
   }
   .mem-page .mem-hero p {
-    max-width: 460px;
-    font-size: 15px;
+    max-width: 380px;
+  }
+}
+@media (max-width: 740px) {
+  .mem-hero img {
+    object-position: 59% 10%;
+  }
+  .mem-hero:after {
+    background: linear-gradient(90deg, #041b15b3, transparent 85%);
+  }
+  .mem-page .mem-hero p {
+    font-size: 14px;
+    max-width: 320px;
   }
   .mem-offer {
     gap: 16px;
-    margin-top: 24px;
   }
-  .mem-hero .mem-action {
-    font-size: 14px;
-    padding: 14px 19px;
-    gap: 12px;
+  .mem-offer small {
+    font-size: 11px;
   }
-  .mem-service-label {
-    gap: 7px 9px;
-  }
-  .mem-service-label span {
-    font-size: 12px;
-  }
-  .mem-service-label small {
+  .mem-offer .mem-action {
+    padding: 10px 14px;
     font-size: 13px;
+    gap: 8px;
+  }
+  .mem-row {
+    grid-template-columns: 24px 1fr auto 28px;
+    column-gap: 10px;
+    row-gap: 6px;
+    padding: 16px 0;
+  }
+  .mem-row > svg {
+    width: 21px;
+    height: 21px;
+  }
+  .mem-name {
+    display: contents;
+  }
+  .mem-page .mem-name h2 {
+    font-size: 22px;
+  }
+  .mem-name small {
+    font-size: 12px;
+    margin: 0;
+    text-align: right;
+  }
+  .mem-page .mem-row p {
+    grid-column: 2 / 4;
+    max-width: none;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .mem-row .mem-link {
+    grid-column: 4;
+    grid-row: 1 / 3;
+  }
+  .mem-row {
+    position: relative;
+  }
+  .mem-row .mem-link:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+}
+@media (max-width: 580px) {
+  .mem-hero .p-container {
+    padding-block: 24px 20px;
+  }
+  .mem-hero img {
+    height: 83%;
+    object-position: 54% 0;
+  }
+  .mem-page .mem-hero {
+    background: #041b15;
+  }
+  .mem-hero:after {
+    background:
+      linear-gradient(0deg, #041b15 17%, transparent 57%),
+      linear-gradient(90deg, #041b15a8, transparent 80%);
+  }
+  .mem-page .mem-kicker {
+    font-size: 10px;
     gap: 9px;
   }
-  .mem-service-label small::before {
-    width: 15px;
+  .mem-kicker:before {
+    width: 20px;
   }
-  .mem-detail {
-    gap: 26px;
-    padding-block: 42px;
+  .mem-page .mem-hero h1 {
+    font-size: clamp(31px, 8.7vw, 43px);
+    margin: 14px 0;
   }
-  .mem-list summary {
-    padding-block: 18px;
+  .mem-page .mem-hero p {
+    max-width: 57%;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .mem-offer {
+    margin-top: 20px;
+    justify-content: space-between;
+    max-width: 380px;
+  }
+  .mem-offer strong {
+    font-size: 18px;
+  }
+  .mem-offer div {
+    font-size: 13px;
+  }
+  .mem-benefits {
+    padding-top: 0;
+  }
+  .mem-row {
+    grid-template-columns: 22px minmax(0, 1fr) 28px;
+    gap: 5px 10px;
+    padding: 14px 0;
+  }
+  .mem-name {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    grid-column: 2;
+  }
+  .mem-name small {
+    text-align: left;
+    font-size: 11px;
+  }
+  .mem-page .mem-row p {
+    grid-column: 2;
+    font-size: 13px;
+  }
+  .mem-row .mem-link {
+    grid-column: 3;
+  }
+  .mem-page .mem-disclaimer {
+    font-size: 11px;
+    padding: 14px 0;
   }
   .mem-compare small {
     display: block;
-    margin-left: 0;
-  }
-  .mem-compare {
-    font-size: 14px;
+    margin: 0;
   }
   .mem-compare td {
-    font-size: 17px;
+    font-size: 16px;
   }
-  .mem-compare thead th {
+  .mem-compare th {
+    font-size: 13px;
+  }
+  .mem-list summary {
+    font-size: 18px;
+  }
+  .mem-modal .p-modal-top h2 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 380px) {
+  .mem-offer {
+    gap: 10px;
+  }
+  .mem-offer .mem-action {
+    padding-inline: 12px;
     font-size: 12px;
+    white-space: nowrap;
   }
-  .mem-photo {
-    height: auto;
-    aspect-ratio: 1.65;
+  .mem-offer .mem-action svg {
+    display: none;
   }
-  .mem-page .mem-disclaimer {
-    text-align: left;
+  .mem-offer small {
+    max-width: 100px;
+  }
+  .mem-hero img {
+    object-position: 53% top;
+  }
+  .mem-row {
+    column-gap: 7px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -401,48 +476,49 @@
     transition: none !important;
   }
 }
-@media (max-width: 480px) {
-  .mem-service-label small {
-    gap: 6px;
-    font-size: 12px;
+
+@media (min-width: 981px) and (max-height: 800px) {
+  .mem-hero .p-container {
+    padding-block: 26px;
   }
-  .mem-service-label small::before {
-    width: 10px;
+  .mem-page .mem-hero h1 {
+    font-size: min(4.2vw, 56px);
   }
-  .mem-offer small {
-    max-width: 125px;
-    text-wrap: balance;
-  }
-  .mem-hero .mem-action {
-    white-space: nowrap;
-    padding-inline: 14px;
-    gap: 8px;
-    font-size: 13px;
+  .mem-row {
+    padding-block: 13px;
   }
 }
-@media (max-width: 370px) {
-  .mem-service-label {
-    column-gap: 7px;
+.mem-footer {
+  background: var(--p-soft, var(--soft));
+  font-size: 13px;
+}
+.mem-footer > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding: 18px 2%;
+}
+.mem-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.mem-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 980px) {
+  .mem-footer > div {
+    padding-inline: 0;
   }
-  .mem-service-label span {
-    letter-spacing: 0.07em;
+}
+@media (max-width: 580px) {
+  .mem-footer {
+    font-size: 12px;
   }
-  .mem-service-label svg {
-    width: 20px;
-  }
-  .mem-offer {
-    gap: 11px;
-  }
-  .mem-offer strong {
-    font-size: 18px;
-  }
-  .mem-offer small {
-    font-size: 11px;
-  }
-  .mem-hero .mem-action {
-    padding-inline: 12px;
-  }
-  .mem-hero .mem-action svg {
-    display: none;
+  .mem-footer nav {
+    gap: 8px 14px;
   }
 }

@@ -213,7 +213,7 @@ test("membership links lead to the annual plan", async ({
     await expect(link).toHaveAttribute("href", "/membership");
   await links.first().click();
   await expect(page.locator("h1")).toHaveText(
-    /just the start/,
+    /are paying off/,
   );
   await expect(page.locator("form,input,select,textarea")).toHaveCount(0);
 });
@@ -244,7 +244,7 @@ test("mobile menu: focus trap, escape, and membership navigation", async ({
   await toggle.click();
   await nav.getByRole("link", { name: "Become a Member", exact: true }).click();
   await expect(page.locator("h1")).toHaveText(
-    /just the start/,
+    /are paying off/,
   );
   await expect(page.locator(".mobile-menu")).toHaveCount(0);
 });

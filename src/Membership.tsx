@@ -1,7 +1,9 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowDown,
+  ArrowRight,
+  Plus,
+  X,
   ArrowUpRight,
   ChevronDown,
   Droplets,
@@ -9,7 +11,6 @@ import {
   ScanLine,
   Stethoscope,
 } from "lucide-react";
-import { asset } from "./config";
 import { blood, dexa, vo2 } from "./data/results";
 import { measures } from "./v2/model";
 import { labGroups } from "./membership-panels";
@@ -21,51 +22,29 @@ const benefits = [
     icon: Droplets,
     label: "Blood work",
     frequency: "2 comprehensive panels",
-    title: "Track changes you can’t feel.",
-    detail:
-      "Track your cholesterol, blood sugar and iron stores over time. See which numbers have changed so you know what to ask your doctor.",
-    summary: "Both rounds include the core and extended panels.",
+    detail: "Track your cholesterol, blood sugar and iron stores over time.",
     path: "/my-health/blood-tests",
-    link: "See sample lab results",
   },
   {
     icon: HeartPulse,
     label: "VO₂ max",
     frequency: "2 fitness tests",
-    title: "Is your training paying off?",
-    detail:
-      "Your aerobic fitness can improve even when your pace stays the same. Compare both tests to see if your training is working for you.",
-    summary:
-      "VO₂ max measures how much oxygen your body can use at peak effort.",
-    image: "running",
+    detail: "See if your training is improving your aerobic fitness.",
     path: "/my-health/vo2-max",
-    link: "See sample fitness results",
   },
   {
     icon: ScanLine,
     label: "DEXA",
     frequency: "2 body composition scans",
-    title: "See what the scale misses.",
-    detail:
-      "Find out if you’re losing fat while holding on to lean mass. You can see progress even when your weight stays the same.",
-    summary:
-      "A DEXA scan estimates fat, lean tissue and bone mineral content across your body.",
-    image: "strength",
+    detail: "Check whether you’re losing fat while keeping lean mass.",
     path: "/my-health/dexa",
-    link: "See sample DEXA results",
   },
   {
     icon: Stethoscope,
     label: "Care directory",
     frequency: "Year-round access",
-    title: "Spend less time calling around.",
-    detail:
-      "Find a doctor who makes time to review your results. Compare visit lengths, check for video visits and see who’s accepting new patients before you call.",
-    summary:
-      "Our team handpicks direct primary care practices for this members-only directory.",
-    image: "conversation",
+    detail: "Find a direct primary care doctor to review your results.",
     path: "/find-care",
-    link: "Explore the directory",
   },
 ];
 
@@ -79,7 +58,7 @@ function SampleComparison({ v2 }: { v2: boolean }) {
   ];
   return (
     <table className="mem-compare">
-      <caption className="p-label">Sample results</caption>
+      <caption className="sr-only">Sample results</caption>
       <thead>
         <tr>
           <th scope="col">Biomarker</th>
@@ -112,15 +91,14 @@ function SampleComparison({ v2 }: { v2: boolean }) {
 }
 
 export function Membership({ kit }: { kit?: string }) {
-  const section = useRef<HTMLElement>(null);
-  function showBenefits() {
-    section.current?.focus({ preventScroll: true });
-    section.current?.scrollIntoView({
-      block: "start",
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
+  const labs = useRef<HTMLDialogElement>(null);
+  const comparison = useRef<HTMLDialogElement>(null);
+  function destination(path: string) {
+    const directory = path === "/find-care";
+    if (!kit) return directory ? "/primary-care" : path;
+    return (
+      "/v2" + path + "?kit=" + kit + (directory ? "&type=Primary+care" : "")
+    );
   }
   return (
     <div className="mem-page">
@@ -135,124 +113,136 @@ export function Membership({ kit }: { kit?: string }) {
         <div className="p-container">
           <span className="p-label mem-kicker">Panacea membership</span>
           <h1>
-            Blood work is <br />
-            <em>just the start.</em>
+            See if your habits <br />
+            <em>are paying off.</em>
           </h1>
           <p>
-            Get two rounds of comprehensive blood work, VO₂ max testing and DEXA
-            scans every year. Plus access to our members-only direct primary
-            care directory.
+            Track changes in your blood work, fitness and body composition twice
+            a year to see where to focus next.
           </p>
           <div className="mem-offer">
-            <button className="p-button mem-action" onClick={showBenefits}>
-              See what’s included <ArrowDown size={17} />
-            </button>
             <div>
               <strong>${annualPrice}</strong> / year
               <small>${annualPrice / 12} a month, billed annually</small>
             </div>
+            <button
+              className="p-button mem-action"
+              aria-haspopup="dialog"
+              onClick={() => comparison.current?.showModal()}
+            >
+              See sample results <ArrowRight size={16} aria-hidden="true" />
+            </button>
           </div>
         </div>
       </section>
       <section
         aria-label="Membership benefits"
-        ref={section}
-        tabIndex={-1}
-        className="mem-benefits"
+        className="p-container mem-benefits"
       >
-        {benefits.map(({ icon: Icon, ...benefit }) => {
-          const care = benefit.path === "/find-care";
-          const url = kit
-            ? "/v2" +
-              benefit.path +
-              "?kit=" +
-              kit +
-              (care ? "&type=Primary+care" : "")
-            : care
-              ? "/primary-care"
-              : benefit.path;
+        {benefits.map(({ icon: Icon, label, detail, frequency, path }) => {
+          const care = path === "/find-care";
+          const action = care
+            ? kit
+              ? "Find care"
+              : "Care guide"
+            : "Sample report";
           return (
-            <section
-              key={benefit.path}
-              className="mem-service"
-              aria-label={benefit.label}
-            >
-              <div className="p-container mem-detail">
-                <div className="mem-copy">
-                  <div className="mem-service-label">
-                    <Icon aria-hidden="true" size={24} strokeWidth={1.45} />
-                    <span>{benefit.label}</span>
-                    <small>{benefit.frequency}</small>
-                  </div>
-                  <h2>{benefit.title}</h2>
-                  <p className="mem-value">{benefit.detail}</p>
-                  <p className="mem-summary">{benefit.summary}</p>
-                  <Link to={url}>
-                    {!kit && care
-                      ? "Read the direct primary care guide"
-                      : benefit.link}{" "}
-                    <ArrowUpRight size={17} aria-hidden="true" />
-                  </Link>
-                </div>
-                {benefit.image ? (
-                  <img
-                    className="mem-photo"
-                    src={asset(benefit.image)}
-                    alt=""
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="mem-list">
-                    {labGroups.map((group) => (
-                      <details key={group.name}>
-                        <summary>
-                          <span>
-                            {group.name}
-                            <small>{group.summary}</small>
-                          </span>
-                          <ChevronDown size={21} strokeWidth={1.5} />
-                        </summary>
-                        {group.items.map(([title, detail]) => (
-                          <div key={title}>
-                            <h3>{title}</h3>
-                            <p>{detail}</p>
-                          </div>
-                        ))}
-                      </details>
-                    ))}
-                  </div>
-                )}
+            <section key={path} className="mem-row" aria-label={label}>
+              <Icon size={26} strokeWidth={1.45} aria-hidden="true" />
+              <div className="mem-name">
+                <h2>{label}</h2>
+                <small>{frequency}</small>
               </div>
+              <p>{detail}</p>
+              {path === "/my-health/blood-tests" ? (
+                <button
+                  className="mem-link"
+                  aria-haspopup="dialog"
+                  onClick={() => labs.current?.showModal()}
+                  aria-label="View panels for blood work"
+                >
+                  <span>View panels</span>
+                  <Plus size={17} aria-hidden="true" />
+                </button>
+              ) : (
+                <Link
+                  className="mem-link"
+                  to={destination(path)}
+                  aria-label={care ? action : action + " for " + label}
+                >
+                  <span>{action}</span>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </Link>
+              )}
             </section>
           );
         })}
+        <p className="mem-disclaimer">
+          Practice fees are separate. Panacea is not health insurance. Ask your
+          clinician which tests are right for you.
+        </p>
       </section>
-      <section className="mem-year">
-        <div className="p-container">
-          <div>
-            <span className="p-label">Two rounds a year</span>
-            <h2>
-              See what’s <em>changed.</em>
-            </h2>
-            <p>
-              Your first round gives you a baseline. Compare both rounds side by
-              side to see where you’ve made progress and what to focus on next.
-            </p>
-            <Link
-              className="p-button mem-action"
-              to={kit ? "/v2/my-health?kit=" + kit : "/my-health"}
-            >
-              See sample results <ArrowUpRight size={17} />
-            </Link>
-          </div>
-          <SampleComparison v2={!!kit} />
+      <dialog
+        ref={labs}
+        className="p-modal mem-modal"
+        aria-labelledby="mem-lab-title"
+      >
+        <div className="p-modal-top">
+          <h2 id="mem-lab-title">Blood work</h2>
+          <button
+            className="p-icon-button"
+            onClick={() => labs.current?.close()}
+            aria-label="Close blood panels"
+          >
+            <X size={20} />
+          </button>
         </div>
-      </section>
-      <p className="mem-disclaimer p-container">
-        Directory access is included. You pay practice fees separately. Panacea
-        is not health insurance. Ask your clinician which tests are right for
-        you.
-      </p>
+        <p>Both rounds include the core and extended panels.</p>
+        <div className="mem-list">
+          {labGroups.map((group) => (
+            <details key={group.name}>
+              <summary>
+                <span>
+                  {group.name}
+                  <small>{group.summary}</small>
+                </span>
+                <ChevronDown size={21} strokeWidth={1.5} />
+              </summary>
+              {group.items.map(([title, detail]) => (
+                <div key={title}>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                </div>
+              ))}
+            </details>
+          ))}
+        </div>
+
+        <Link className="mem-link" to={destination("/my-health/blood-tests")}>
+          See sample lab results <ArrowUpRight size={17} />
+        </Link>
+      </dialog>
+      <dialog
+        ref={comparison}
+        className="p-modal mem-modal"
+        aria-labelledby="mem-results-title"
+      >
+        <div className="p-modal-top">
+          <h2 id="mem-results-title">Sample results</h2>
+          <button
+            className="p-icon-button"
+            onClick={() => comparison.current?.close()}
+            aria-label="Close sample results"
+          >
+            <X size={20} />
+          </button>
+        </div>
+        <p>Compare both rounds to see what’s changed.</p>
+        <SampleComparison v2={!!kit} />
+        <Link className="mem-link" to={destination("/my-health")}>
+          View full results <ArrowUpRight size={17} />
+        </Link>
+      </dialog>
     </div>
   );
 }

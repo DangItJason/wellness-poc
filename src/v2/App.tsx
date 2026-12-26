@@ -468,33 +468,38 @@ export function V2App() {
             <Route path="*" element={<Missing />} />
           </Routes>
         </main>
-        <footer className="p-footer">
-          <div>
-            <PLink to="/" className="p-wordmark">
-              panacea
-            </PLink>
-            <h2>
-              For the life
-              <br />
-              you want to live.
-            </h2>
-          </div>
-          <div>
-            <Label>Find your way</Label>
-            <PLink to="/membership">Membership</PLink>
-            {[...primaryNav, ...resourceNav].map(([label, to]) => (
-              <PLink key={to} to={to}>
-                {label}
-              </PLink>
-            ))}
-          </div>
-          {membershipPage ? (
-            <div className="p-member-resources">
-              <Label>Member resources</Label>
-              <PLink to="/resources/testing">Find a testing location</PLink>
-              <PLink to="/my-health">See sample results</PLink>
+        {membershipPage ? (
+          <footer className="mem-footer">
+            <div className="p-container">
+              <span>© 2026 Panacea</span>
+              <nav aria-label="Footer navigation">
+                <PLink to="/resources/testing">Testing locations</PLink>
+                <PLink to="/learn">Health library</PLink>
+                <PLink to="/my-health">Your biomarkers</PLink>
+              </nav>
             </div>
-          ) : (
+          </footer>
+        ) : (
+          <footer className="p-footer">
+            <div>
+              <PLink to="/" className="p-wordmark">
+                panacea
+              </PLink>
+              <h2>
+                For the life
+                <br />
+                you want to live.
+              </h2>
+            </div>
+            <div>
+              <Label>Find your way</Label>
+              <PLink to="/membership">Membership</PLink>
+              {[...primaryNav, ...resourceNav].map(([label, to]) => (
+                <PLink key={to} to={to}>
+                  {label}
+                </PLink>
+              ))}
+            </div>
             <div>
               <Label>A thoughtful beginning</Label>
               <p>
@@ -503,12 +508,12 @@ export function V2App() {
               </p>
               <PLink to="/compare">Explore the five styles</PLink>
             </div>
-          )}
-          <div className="p-footer-base">
-            <span>© 2026 Panacea{!membershipPage && " · V2 prototype"}</span>
-            <span>{!membershipPage && "Panacea product preview · "}For a life well lived.</span>
-          </div>
-        </footer>
+            <div className="p-footer-base">
+              <span>© 2026 Panacea · V2 prototype</span>
+              <span>Panacea product preview · For a life well lived.</span>
+            </div>
+          </footer>
+        )}
         {styleOpen && (
           <Modal title="Find your feeling" close={() => setStyleOpen(false)}>
             <p>

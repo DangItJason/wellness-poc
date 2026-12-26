@@ -1956,8 +1956,7 @@
 .p-footer h2 {
   font-size: 35px;
 }
-.p-footer > div:nth-child(2),
-.p-footer > .p-member-resources {
+.p-footer > div:nth-child(2) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;

@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 for (const [version, width] of [
   ["", 390],
   ["/v2", 1440],
+  ["/v2", 390],
   ["/v2", 320],
 ] as const) {
   test(`Annual membership at ${width}px on ${version || "V1"}`, async ({
@@ -21,16 +22,14 @@ for (const [version, width] of [
       const service = services.nth(i);
       await expect(service).toHaveAccessibleName(name);
       await expect(service.getByRole("heading", { level: 2 })).toBeVisible();
-      await expect(service.getByRole("link")).toBeVisible();
+      await expect(
+        service.getByRole(i === 0 ? "button" : "link"),
+      ).toBeVisible();
       const rect = await service.boundingBox();
       expect(rect!.y).toBeGreaterThanOrEqual(bottom - 1);
       bottom = rect!.y + rect!.height;
     }
-    await main.getByText(/Panacea’s extended panel/).click();
-    await expect(main.getByText(/Apolipoprotein B/)).toBeVisible();
-    await expect(
-      services.nth(1).getByRole("heading", { level: 2 }),
-    ).toBeVisible();
+    if (version && width >= 390) expect(bottom).toBeLessThanOrEqual(800);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -39,14 +38,23 @@ for (const [version, width] of [
     await expect(page.locator("body")).not.toContainText(
       /preview|prototype|proposed|six months|6 months/i,
     );
-    await expect(
-      main.getByRole("table", { name: "Sample results" }),
-    ).toBeVisible();
     await expect(main.getByText("$900")).toBeVisible();
-    await main.getByRole("button", { name: "See what’s included" }).click();
-    await expect(stack).toBeFocused();
-    await expect(stack).toBeInViewport();
-    await expect(main.locator("dialog, form, select")).toHaveCount(0);
+    const panels = main.getByRole("button", {
+      name: "View panels for blood work",
+    });
+    await panels.click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByText(/Panacea’s extended panel/).click();
+    await expect(dialog.getByText(/Apolipoprotein B/)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(panels).toBeFocused();
+    await main.getByRole("button", { name: "See sample results" }).click();
+    await expect(
+      dialog.getByRole("table", { name: "Sample results" }),
+    ).toBeVisible();
+    await dialog.getByRole("button", { name: "Close sample results" }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(main.locator("form, select")).toHaveCount(0);
     const { violations } = await new AxeBuilder({ page })
       .include(".mem-page")
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
