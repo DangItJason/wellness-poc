@@ -1,8 +1,10 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Plus,
+  Pause,
+  Play,
   X,
   ArrowUpRight,
   ChevronDown,
@@ -90,6 +92,148 @@ function SampleComparison({ v2 }: { v2: boolean }) {
   );
 }
 
+const scenes = [
+  {
+    id: "swim",
+    label: "swimming",
+    image: "membership.webp",
+    title: (
+      <>
+        We plan on <br />
+        <em>swimming at 80.</em>
+      </>
+    ),
+  },
+  {
+    id: "ski",
+    label: "skiing",
+    image: "membership-ski.webp",
+    title: (
+      <>
+        We plan on <br />
+        <em>skiing at 75.</em>
+      </>
+    ),
+  },
+  {
+    id: "dance",
+    label: "dancing",
+    image: "membership-dance.webp",
+    title: (
+      <>
+        We plan on <br />
+        <em>dancing at 90.</em>
+      </>
+    ),
+  },
+  {
+    id: "chase",
+    label: "chasing our grandkids",
+    image: "membership-chase.webp",
+    title: (
+      <>
+        We plan on chasing <br />
+        our grandkids. <em>And winning.</em>
+      </>
+    ),
+  },
+];
+
+const reducedMotion = "(prefers-reduced-motion: reduce)";
+
+function MembershipHero({ onCompare }: { onCompare: () => void }) {
+  const [current, setCurrent] = useState(0);
+  const [playing, setPlaying] = useState(
+    () => !window.matchMedia(reducedMotion).matches,
+  );
+
+  useEffect(() => {
+    const preference = window.matchMedia(reducedMotion);
+    function handleChange() {
+      if (preference.matches) setPlaying(false);
+    }
+    preference.addEventListener("change", handleChange);
+    return () => preference.removeEventListener("change", handleChange);
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(
+      () => setCurrent((current + 1) % scenes.length),
+      8000,
+    );
+    return () => window.clearTimeout(timer);
+  }, [current, playing]);
+
+  return (
+    <section className="mem-hero">
+      {scenes.map(({ id, image }, index) => (
+        <img
+          key={id}
+          data-scene={id}
+          data-active={index === current}
+          src={import.meta.env.BASE_URL + "images/" + image}
+          alt=""
+          fetchPriority={index === 0 ? "high" : "low"}
+        />
+      ))}
+      <div className="p-container">
+        <span className="p-label mem-kicker">Panacea membership</span>
+        <h1>
+          {scenes.map(({ id, title }, index) => (
+            <span key={id} data-scene={id} aria-hidden={index !== current}>
+              {title}
+            </span>
+          ))}
+        </h1>
+        <p>
+          And we’d love some company. Panacea is for people who take their
+          health seriously today because they have big plans for tomorrow.
+        </p>
+        <div className="mem-offer">
+          <div>
+            <strong>${annualPrice}</strong> / year
+            <small>${annualPrice / 12} a month, billed annually</small>
+          </div>
+          <button
+            className="p-button mem-action"
+            aria-haspopup="dialog"
+            onClick={onCompare}
+          >
+            See sample results <ArrowRight size={16} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+      <div
+        className="mem-controls"
+        role="group"
+        aria-label="Membership slideshow"
+      >
+        {scenes.map(({ id, label }, index) => (
+          <button
+            key={id}
+            type="button"
+            aria-label={"Show " + label}
+            aria-pressed={current === index}
+            onClick={() => setCurrent(index)}
+          />
+        ))}
+        <button
+          type="button"
+          aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+          onClick={() => setPlaying(!playing)}
+        >
+          {playing ? (
+            <Pause size={13} fill="currentColor" />
+          ) : (
+            <Play size={13} fill="currentColor" />
+          )}
+        </button>
+      </div>
+    </section>
+  );
+}
+
 export function Membership({ kit }: { kit?: string }) {
   const labs = useRef<HTMLDialogElement>(null);
   const comparison = useRef<HTMLDialogElement>(null);
@@ -102,39 +246,7 @@ export function Membership({ kit }: { kit?: string }) {
   }
   return (
     <div className="mem-page">
-      <section className="mem-hero">
-        <img
-          src={import.meta.env.BASE_URL + "images/membership.webp"}
-          alt=""
-          fetchPriority="high"
-          width="1983"
-          height="793"
-        />
-        <div className="p-container">
-          <span className="p-label mem-kicker">Panacea membership</span>
-          <h1>
-            We plan on <br />
-            <em>swimming at 80.</em>
-          </h1>
-          <p>
-            And we’d love some company. Panacea is for people who take their
-            health seriously today because they have big plans for tomorrow.
-          </p>
-          <div className="mem-offer">
-            <div>
-              <strong>${annualPrice}</strong> / year
-              <small>${annualPrice / 12} a month, billed annually</small>
-            </div>
-            <button
-              className="p-button mem-action"
-              aria-haspopup="dialog"
-              onClick={() => comparison.current?.showModal()}
-            >
-              See sample results <ArrowRight size={16} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </section>
+      <MembershipHero onCompare={() => comparison.current?.showModal()} />
       <section
         aria-label="Membership benefits"
         className="p-container mem-benefits"

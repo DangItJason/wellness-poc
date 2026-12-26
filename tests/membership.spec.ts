@@ -64,3 +64,52 @@ for (const [version, width] of [
     );
   });
 }
+
+test("Membership stories rotate in order without moving the offer", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/v2/membership?kit=coast");
+  const title = page.getByRole("heading", { level: 1 });
+  const price = page.getByText("$900", { exact: true });
+  const position = await price.boundingBox();
+  await expect(title).toHaveAccessibleName("We plan on swimming at 80.");
+  for (const [name, photo] of [
+    ["skiing at 75.", "membership-ski.webp"],
+    ["dancing at 90.", "membership-dance.webp"],
+    ["chasing our grandkids. And winning.", "membership-chase.webp"],
+    ["swimming at 80.", "membership.webp"],
+  ]) {
+    await page.clock.fastForward(8000);
+    await expect(title).toHaveAccessibleName("We plan on " + name);
+    await expect(page.locator('img[data-active="true"]')).toHaveAttribute(
+      "src",
+      "/images/" + photo,
+    );
+    expect(await price.boundingBox()).toEqual(position);
+  }
+  await page.getByRole("button", { name: "Pause slideshow" }).click();
+  await page.clock.fastForward(9000);
+  await expect(title).toHaveAccessibleName("We plan on swimming at 80.");
+  await page.getByRole("button", { name: "Play slideshow" }).click();
+  await page.clock.fastForward(8000);
+  await expect(title).toHaveAccessibleName("We plan on skiing at 75.");
+});
+
+test("Reduced motion starts paused and allows manual changes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/v2/membership");
+  await expect(
+    page.getByRole("button", { name: "Play slideshow" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Show dancing" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+    "We plan on dancing at 90.",
+  );
+  await expect(page.locator('img[data-active="true"]')).toHaveCSS(
+    "transition-duration",
+    "0s",
+  );
+});
