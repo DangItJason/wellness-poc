@@ -7,6 +7,8 @@ import { articles } from "../src/data/articles.ts";
 const routes = [
   "v2",
   "v2/stack",
+  "v2/membership",
+  "membership",
   ...[
     "learn",
     "learn/glossary",
@@ -61,16 +63,20 @@ const escape = (value) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 function pageHtml(path) {
-  const meta = path.startsWith("/v2")
-    ? {
-        title:
-          path === "/v2"
-            ? "More life. More you."
-            : v2GroupTitles[path] || "Healthy living, thoughtfully considered",
-        description:
-          "Education, personal health context, care discovery, and everyday healthy living resources. Explore Panacea V2.",
-      }
-    : metadataForPath(path);
+  const meta =
+    path === "/v2/membership"
+      ? metadataForPath("/membership")
+      : path.startsWith("/v2")
+        ? {
+            title:
+              path === "/v2"
+                ? "More life. More you."
+                : v2GroupTitles[path] ||
+                  "Healthy living, thoughtfully considered",
+            description:
+              "Education, personal health context, care discovery, and everyday healthy living resources. Explore Panacea V2.",
+          }
+        : metadataForPath(path);
   return html
     .replace(
       /<title>.*?<\/title>/s,

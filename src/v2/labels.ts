@@ -5,6 +5,7 @@ export const biomarkerLabels = {
 };
 
 export const v2GroupTitles: Record<string, string> = {
+  "/v2/membership": "Become a member",
   "/v2/stack": "Your Pillars of Health",
   "/v2/my-health": "Your Biomarkers",
   "/v2/my-health/blood-tests": biomarkerLabels["blood-tests"],

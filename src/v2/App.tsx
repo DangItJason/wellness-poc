@@ -72,6 +72,7 @@ import {
   type StackCategory,
 } from "./stack";
 import "./stack.css";
+import { Membership } from "../Membership";
 function safeGet<T>(key: string, fallback: T, session = false): T {
   try {
     const value = (session ? sessionStorage : localStorage).getItem(key);
@@ -404,10 +405,10 @@ export function V2App() {
               >
                 {menu ? <X /> : <Menu />}
               </button>
-              <Link className="p-button p-membership" to="/primary-care">
+              <PLink className="p-button p-membership" to="/membership">
                 <span className="p-membership-full">Become a Member</span>
                 <span className="p-membership-short">Join</span>
-              </Link>
+              </PLink>
             </div>
           </div>
           {menu && (
@@ -432,6 +433,7 @@ export function V2App() {
         <main id="p-main">
           <Routes>
             <Route path="/v2" element={<Home />} />
+            <Route path="/v2/membership" element={<Membership kit={kit} />} />
             <Route path="/v2/stack" element={<StackPage />} />
             <Route path="/v2/learn" element={<Knowledge />} />
             <Route path="/v2/learn/glossary" element={<Glossary />} />
@@ -476,6 +478,7 @@ export function V2App() {
           </div>
           <div>
             <Label>Find your way</Label>
+            <PLink to="/membership">Membership</PLink>
             {[...primaryNav, ...resourceNav].map(([label, to]) => (
               <PLink key={to} to={to}>
                 {label}

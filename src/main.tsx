@@ -18,6 +18,7 @@ import { Results } from "./pages-results";
 import { V2App } from "./v2/App";
 import { useLocation } from "react-router-dom";
 import "./versions.css";
+import { Membership } from "./Membership";
 function VersionedApp() {
   const { pathname } = useLocation();
   return pathname === "/v2" || pathname.startsWith("/v2/") ? (
@@ -70,6 +71,14 @@ function App() {
         <Route path="/assessments/:type" element={<Assessment />} />
         <Route path="/my-health" element={<HealthOverview />} />
         <Route path="/my-health/:type" element={<Results />} />
+        <Route
+          path="/membership"
+          element={
+            <div className="panacea-v2">
+              <Membership />
+            </div>
+          }
+        />
         <Route path="/primary-care" element={<PrimaryCare />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

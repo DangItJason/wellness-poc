@@ -10,6 +10,10 @@ V2: https://dangitjason.com/wellness-poc/v2/?kit=coast
 
 Appearance comparison: https://dangitjason.com/wellness-poc/v2/compare/?kit=coast
 
+## Membership preview
+
+Both versions now open the shared annual offer at `/membership` and `/v2/membership`. See `src/Membership.tsx` for pricing and the two testing windows, `src/membership-panels.ts` for the test menu, and `src/membership.css` for layout. The proposed price and panel coverage are illustrative. The two-step preview uses local component state only, with no account creation, payment or scheduling. The existing care directory contains fictional examples. Confirm clinical protocols, test availability, fees and directory terms before launch.
+
 ## Version 2
 
 V2 adds a topic-based knowledge library, Jo Ann’s editable fictional health profile, contextual blood/DXA/fitness reports, structured JSON import with review and removal, and sample care and food directories. Five complete appearance kits share the same data, routes and working state. V1 remains available at all existing URLs.
@@ -35,7 +39,7 @@ Open http://localhost:5173. Build with `npm run build`; serve the build with `np
 - Blood tests, VO₂ max, and DEXA scan information pages, with distinct sample report views.
 - Date selection, biomarker search and selection, DEXA metric selection, neutral numerical changes, accessible charts and tabular histories. All reports use a single fixture source.
 - DEXA body-composition totals and body-fat percentages derived from component masses. Bone mineral content is correctly distinguished from bone mineral density.
-- Primary-care information reached by every “Explore membership” link. This is deliberately informational: no enrollment, booking, messaging, purchasing, or real health records.
+- The annual membership preview links to a separate primary care guide at `/primary-care`.
 - Phone navigation, focus handling, reduced motion, image fallbacks, storage error handling, and intentional not-found pages.
 
 ## Editing

@@ -81,7 +81,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <nav aria-label="Main navigation" className="desktop-nav">
             {nav}
           </nav>
-          <Link className="membership" to="/primary-care">
+          <Link className="membership" to="/membership">
             Become a Member <ArrowUpRight size={17} />
           </Link>
           <VersionSwitch />
@@ -100,7 +100,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <div ref={menuRef} className="mobile-menu" id="mobile-menu">
             <nav aria-label="Mobile navigation">
               {nav}
-              <Link to="/primary-care">
+              <Link to="/membership">
                 Become a Member <ArrowUpRight />
               </Link>
             </nav>
@@ -123,7 +123,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <Link to="/learn">Learn</Link>
             <Link to="/assessments">Assessments</Link>
             <Link to="/my-health">My Health</Link>
-            <Link to="/primary-care">Membership</Link>
+            <Link to="/membership">Membership</Link>
           </nav>
         </div>
         <div className="footer-bottom">

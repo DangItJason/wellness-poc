@@ -24,6 +24,10 @@ export function metadataForPath(pathname: string) {
       title: `${MEMBER_PROFILE.name} | My Health`,
       description: `Explore ${MEMBER_PROFILE.name}’s member profile, assessment results, and health history. Jane is a fictional member with illustrative results.`,
     },
+    "/membership": {
+      title: "Become a member",
+      description: "Preview two rounds of blood work, VO₂ max testing and DEXA scans each year, plus year-round access to Panacea’s direct primary care directory.",
+    },
     "/primary-care": {
       title: "Membership and the direct primary care directory approach",
       description:

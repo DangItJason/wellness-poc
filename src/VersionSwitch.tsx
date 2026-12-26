@@ -4,7 +4,7 @@ import { articles } from "./data/articles";
 export function VersionSwitch() {
   const { pathname, search } = useLocation();
   const v2 = pathname === "/v2" || pathname.startsWith("/v2/");
-  const bare = v2 ? pathname.slice(3) || "/" : pathname;
+  const bare = (v2 ? pathname.slice(3) : pathname).replace(/\/$/, "") || "/";
   const oldToNew: Record<string, string> = {
     "/primary-care": "/find-care",
     "/assessments": "/my-health",
@@ -14,6 +14,7 @@ export function VersionSwitch() {
   };
   const newToOld: Record<string, string> = { "/find-care": "/primary-care" };
   const equivalent = [
+    "/membership",
     "/",
     "/learn",
     "/my-health",

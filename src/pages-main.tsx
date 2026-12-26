@@ -148,7 +148,7 @@ export function Home({ saved, toggle }: ReadingProps) {
             relationship that has room for your life and your health
             information.
           </p>
-          <Action secondary to="/primary-care">
+          <Action secondary to="/membership">
             Become a Member
           </Action>
         </div>
