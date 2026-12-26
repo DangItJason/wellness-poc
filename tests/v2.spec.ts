@@ -398,7 +398,7 @@ test("desktop and mobile navigation show three primary links, a resources submen
       exact: true,
     }).click();
     await expect(page).toHaveURL(/\/v2\/membership\?kit=garden$/);
-    await expect(page.locator("h1")).toContainText("are paying off");
+    await expect(page.locator("h1")).toContainText("swimming at 80");
   }
 });
 

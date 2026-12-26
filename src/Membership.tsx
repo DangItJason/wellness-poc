@@ -113,12 +113,12 @@ export function Membership({ kit }: { kit?: string }) {
         <div className="p-container">
           <span className="p-label mem-kicker">Panacea membership</span>
           <h1>
-            See if your habits <br />
-            <em>are paying off.</em>
+            We plan on <br />
+            <em>swimming at 80.</em>
           </h1>
           <p>
-            Track changes in your blood work, fitness and body composition twice
-            a year to see where to focus next.
+            And we’d love some company. Panacea is for people who take their
+            health seriously today because they have big plans for tomorrow.
           </p>
           <div className="mem-offer">
             <div>
