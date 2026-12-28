@@ -62,8 +62,8 @@ body:has(.panacea-v3 dialog[open]) {
 .v3-primary a {
   padding-block: 10px;
 }
-.v3-header nav a:hover,
-.v3-header a[aria-current],
+.v3-header nav:not(.version-switch) a:hover,
+.v3-header nav:not(.version-switch) a[aria-current],
 .v3-example:hover,
 .v3-marker-group li button:hover {
   text-decoration: underline;
@@ -83,10 +83,11 @@ body:has(.panacea-v3 dialog[open]) {
   height: 44px;
   padding: 0;
 }
-.v3-narrow {
+.v3-narrow,
+.v3-more .version-switch {
   display: none;
 }
-.v3-more nav {
+#v3-menu {
   position: absolute;
   right: 0;
   top: calc(100% + 10px);
@@ -100,14 +101,14 @@ body:has(.panacea-v3 dialog[open]) {
   border-radius: 12px;
   box-shadow: 0 12px 36px #0d30211c;
 }
-.v3-more nav a {
+.v3-more nav:not(.version-switch) a {
   display: block;
   padding: 10px 12px;
 }
-.v3-more nav a:hover {
+.v3-more nav:not(.version-switch) a:hover {
   background: var(--p-soft);
 }
-.v3-more nav a:focus-visible {
+.v3-more nav:not(.version-switch) a:focus-visible {
   outline-offset: -2px;
 }
 .panacea-v3 :is(.v3-pill, .v3-all-tests) {
@@ -146,7 +147,12 @@ body:has(.panacea-v3 dialog[open]) {
   background: var(--p-soft);
 }
 .v3-header[data-overlay="true"]
-  :is(.v3-bar > a, .v3-primary a, button):focus-visible,
+  :is(
+    .v3-bar > a,
+    .v3-primary a,
+    .v3-bar > .version-switch a,
+    button
+  ):focus-visible,
 .v3-intro a:focus-visible {
   outline-color: white;
 }
@@ -820,5 +826,40 @@ body:has(.panacea-v3 dialog[open]) {
   .v3-facts {
     padding-block: 10px;
     line-height: 1.35;
+  }
+}
+
+.v3-header[data-overlay="true"] .v3-bar > .version-switch {
+  border-color: #f7f5ee88;
+  background: #102e2645;
+}
+.v3-header[data-overlay="true"] .v3-bar > .version-switch a[aria-current] {
+  background: var(--p-bg);
+  color: var(--p-ink);
+}
+@media (min-width: 900px) and (max-width: 1055px) {
+  .v3-bar {
+    gap: 10px;
+  }
+  .v3-primary {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .v3-header .v3-pill {
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 560px) {
+  .v3-bar > .version-switch {
+    display: none;
+  }
+  .v3-more .version-switch {
+    display: flex;
+    margin: 10px 12px 6px;
+  }
+  .v3-more .version-switch a {
+    flex: 1;
+    padding-block: 8px;
   }
 }

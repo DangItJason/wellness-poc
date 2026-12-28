@@ -377,7 +377,6 @@ test("Reduced motion keeps each fictional story, report and sharing preview toge
     await expect(trend.locator(".p-result-number")).toHaveText(
       value.replace(" ", ""),
     );
-    await page.reload();
     await trend.getByRole("button", { name: "Preview sharing" }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toContainText(name + " · ");
@@ -394,6 +393,8 @@ test("Reduced motion keeps each fictional story, report and sharing preview toge
     await expect(june).toHaveAttribute("aria-pressed", "true");
     await expect(story).toHaveAttribute("aria-pressed", "true");
     await link.press("Enter");
+    await expect(trend).toBeVisible();
+    await page.reload();
     await trend.getByRole("link", { name: `Back to ${name}’s year` }).click();
     await expect(june).toHaveAttribute("aria-pressed", "true");
     await expect(story).toHaveAttribute("aria-pressed", "true");

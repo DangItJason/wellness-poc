@@ -8,8 +8,10 @@ test("V3 Results offers a choice, keeps the selected sample date and returns fro
 }) => {
   await page.goto("/v3/");
   await expect(
-    page.getByRole("navigation", { name: "Website version" }),
-  ).toHaveCount(0);
+    page
+      .getByRole("navigation", { name: "Website version" })
+      .getByRole("link", { name: "V3" }),
+  ).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("button", { name: "Style" })).toHaveCount(0);
   await page.getByRole("banner").getByRole("link", { name: "Results" }).click();
   await expect(
@@ -41,7 +43,9 @@ test("V3 Results offers a choice, keeps the selected sample date and returns fro
   await page.getByRole("link", { name: "Back to HDL cholesterol" }).click();
   await expect(page).toHaveURL(report);
   await expect(current).toHaveText("63mg/dL");
-  await expect(page.locator("a[href*='/v2/']")).toHaveCount(0);
+  await expect(
+    page.locator("a[href*='/v2/']:not(.version-switch a)"),
+  ).toHaveCount(0);
 });
 
 test("sample JSON stays separate even when a built-in report has the same date", async ({
@@ -173,7 +177,9 @@ for (const width of [320, 390, 768, 1280, 1440]) {
           ),
           path,
         ).toBeTruthy();
-        await expect(page.locator("a[href*='/v2/']")).toHaveCount(0);
+        await expect(
+          page.locator("a[href*='/v2/']:not(.version-switch a)"),
+        ).toHaveCount(0);
       }
     },
   );

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Menu, X, Upload } from "lucide-react";
 import { asset } from "../config";
+import { VersionSwitch } from "../VersionSwitch";
 import { dates, displayDate, type Report } from "../v2/model";
 import { reportNames, JourneyLink } from "./navigation";
 import "./styles.css";
@@ -92,6 +93,7 @@ export function Header() {
         <nav aria-label="Main navigation" className="v3-primary">
           <Links items={primary} />
         </nav>
+        <VersionSwitch />
         <Link className="v3-pill" to="/v3/membership">
           Become a member
         </Link>
@@ -119,12 +121,15 @@ export function Header() {
               <Menu aria-hidden="true" size={23} strokeWidth={1.5} />
             )}
           </button>
-          <nav id="v3-menu" hidden={!open} aria-label="More navigation">
-            <div className="v3-narrow">
-              <Links items={primary} />
-            </div>
-            <Links items={secondary} />
-          </nav>
+          <div id="v3-menu" hidden={!open}>
+            <nav aria-label="More navigation">
+              <div className="v3-narrow">
+                <Links items={primary} />
+              </div>
+              <Links items={secondary} />
+            </nav>
+            <VersionSwitch />
+          </div>
         </div>
       </div>
     </header>

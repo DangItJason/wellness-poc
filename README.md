@@ -10,7 +10,11 @@ V2: https://dangitjason.com/wellness-poc/v2/?kit=coast
 
 Appearance comparison: https://dangitjason.com/wellness-poc/v2/compare/?kit=coast
 
-## Local V3 review
+V3: https://dangitjason.com/wellness-poc/v3/
+
+## Switching versions
+
+Select V1, V2 or V3 in the header. On narrow phones, V3 keeps the switch in **Menu**. Shared pages keep their place. Version-specific imports and fictional story excerpts lead to the destination’s results overview. The two live comparison panes stay fixed to V2 and V3.
 
 Open `/compare-versions/` for the live side-by-side comparison, or `/v3/` for the standalone Coast experience. See [the review notes](docs/v3/review.md) for membership, marker and sample sharing walkthroughs, storage boundaries, build steps and test coverage.
 

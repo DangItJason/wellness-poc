@@ -14,6 +14,9 @@ test("paired jumps preserve independent live desktop experiences", async ({
   await expect(page.locator("iframe")).toHaveCount(2);
   for (const frame of [left, right]) {
     await expect(frame.locator("h1")).toContainText("More life.");
+    await expect(
+      frame.getByRole("navigation", { name: "Website version" }),
+    ).toHaveCount(0);
     await expect(frame.locator('[data-kit="coast"]').first()).toBeVisible();
     await expect(
       frame.getByRole("navigation", { name: "Main navigation", exact: true }),

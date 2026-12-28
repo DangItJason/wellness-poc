@@ -2,6 +2,10 @@
 
 Run `npm run dev` and open [V3](http://127.0.0.1:5173/v3/) or the [live comparison](http://127.0.0.1:5173/compare-versions/) on the port Vite prints. Use fictional information only. The previous V3 is recoverable at `76ba20230ab602606179f2dbaa0ad69b21aa6e1f` on `feature/panacea-v3-comparison`.
 
+## Version switch
+
+V1 is still the default. Choose V3 in the V1 or V2 header. To switch back from V3 use the header, or **Menu** on a phone. Check that a shared report keeps the selected measurement and date, and that a story excerpt opens the other version’s results overview. The comparison panes have their own controls.
+
 ## A first visit
 
 Start each task at `/v3/`. On a phone, open **Menu** for the two section links and **Results**.
