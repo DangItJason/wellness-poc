@@ -12,7 +12,7 @@ Appearance comparison: https://dangitjason.com/wellness-poc/v2/compare/?kit=coas
 
 ## Local V3 review
 
-Open `/compare-versions/` for the live side-by-side comparison, or `/v3/` for the standalone Coast experience. See [the review notes](docs/v3/review.md) for the six homepage walkthroughs, storage boundaries, build steps and test coverage.
+Open `/compare-versions/` for the live side-by-side comparison, or `/v3/` for the standalone Coast experience. See [the review notes](docs/v3/review.md) for membership, marker and sample sharing walkthroughs, storage boundaries, build steps and test coverage.
 
 ## Membership
 

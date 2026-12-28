@@ -66,3 +66,71 @@ export const labGroups = [
     ],
   },
 ];
+
+// A second view of the included rows, organized by area of health. Use the
+// actual menu entries so “Free T4” opens the thyroxine row, for example,
+// rather than a mention of T4 in the clinician-requested TSH notes.
+const [lipids, chemistry, , bloodCount] = labGroups[0].items;
+const [heart, metabolism, thyroid, nutrients, fattyAcids, hormones] =
+  labGroups[1].items;
+export const markerAreas = [
+  {
+    name: "Heart & inflammation",
+    markers: [
+      ["LDL cholesterol", lipids],
+      ["HDL cholesterol", lipids],
+      ["Triglycerides", lipids],
+      ["ApoB", heart],
+      ["hs-CRP", heart],
+    ],
+  },
+  {
+    name: "Metabolic health",
+    markers: [
+      ["Glucose", chemistry],
+      ["Fasting insulin", metabolism],
+      ["C-peptide", metabolism],
+      ["Leptin", metabolism],
+      ["Uric acid", metabolism],
+    ],
+  },
+  {
+    name: "Kidneys & liver",
+    markers: [
+      ["Creatinine", chemistry],
+      ["Blood urea nitrogen", chemistry],
+      ["Albumin", chemistry],
+      ["AST", chemistry],
+      ["ALT", chemistry],
+    ],
+  },
+  {
+    name: "Blood cells & iron",
+    markers: [
+      ["Hemoglobin", bloodCount],
+      ["White blood cells", bloodCount],
+      ["Platelets", bloodCount],
+      ["Iron", nutrients],
+      ["Ferritin", nutrients],
+    ],
+  },
+  {
+    name: "Thyroid & hormones",
+    markers: [
+      ["Free T4", thyroid],
+      ["Thyroid peroxidase antibodies", thyroid],
+      ["Thyroglobulin antibodies", thyroid],
+      ["Total and free testosterone", hormones],
+    ],
+  },
+  {
+    name: "Nutrients & fatty acids",
+    markers: [
+      ["Vitamin D3", nutrients],
+      ["Magnesium", nutrients],
+      ["Zinc", nutrients],
+      ["Omega-3", fattyAcids],
+      ["DHA", fattyAcids],
+    ],
+  },
+] as const;

@@ -27,12 +27,24 @@ test("paired jumps preserve independent live desktop experiences", async ({
     ).toBe(true);
   }
 
+  const apo = right.getByRole("button", { name: "ApoB", exact: true });
+  await apo.press("Enter");
+  await expect(right.getByRole("dialog")).toHaveAccessibleName(
+    "Find Your Marker",
+  );
   await left
     .getByRole("link", { name: "Find your starting point" })
     .press("Enter");
-  await expect(
-    left.getByRole("searchbox", { name: "Search knowledge library" }),
-  ).toBeVisible();
+  const library = left.getByRole("searchbox", {
+    name: "Search knowledge library",
+  });
+  await expect(library).toBeVisible();
+  // Closing V3's marker must not go back through V2's newer history entry.
+  await right
+    .getByRole("button", { name: "Close", exact: true })
+    .press("Enter");
+  await expect(right.getByRole("dialog")).toBeHidden();
+  await expect(library).toBeVisible();
   await expect(right.locator("h1")).toContainText("More life.");
   await right.locator("body").evaluate(() => window.scrollTo(0, 230));
   expect(await left.locator("body").evaluate(() => window.scrollY)).toBe(0);
@@ -42,9 +54,7 @@ test("paired jumps preserve independent live desktop experiences", async ({
 
   await page.getByRole("button", { name: "Open V2 full width" }).press("Enter");
   await expect(right.owner()).toBeHidden();
-  await left
-    .getByRole("searchbox", { name: "Search knowledge library" })
-    .fill("LDL");
+  await library.fill("LDL");
   await page
     .getByRole("button", { name: "Back to side by side" })
     .press("Enter");
@@ -133,8 +143,7 @@ test("phone switch keeps both positions and state without squeezing either page"
   await expect(right.locator("h1")).toContainText("More life.");
   await right
     .getByRole("main")
-    .getByRole("link", { name: "Explore testing", exact: true })
-    .first()
+    .getByRole("link", { name: "Explore membership", exact: true })
     .click();
   await expect(right.locator("h1")).not.toContainText("More life.");
   await toggle.getByRole("button", { name: "V2" }).press("Enter");

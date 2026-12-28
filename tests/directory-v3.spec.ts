@@ -16,15 +16,12 @@ for (const width of [390, 1366]) {
     await page.goto("/v3/");
     const main = page.getByRole("main");
     await main
-      .getByRole("link", { name: /Find care/i })
-      .first()
-      .click();
+      .getByRole("link", { name: "Find a primary care doctor" })
+      .press("Enter");
     const primary = main.getByRole("button", {
       name: "Primary care",
       exact: true,
     });
-    await primary.focus();
-    await page.keyboard.press("Enter");
     await expect(primary).toHaveAttribute("aria-pressed", "true");
     await expect(main.locator(".p-provider-card")).toHaveCount(2);
     await main.getByText("More filters", { exact: true }).click();

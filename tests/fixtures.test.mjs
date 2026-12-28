@@ -2,6 +2,30 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { articles, topics } from "../src/data/articles.ts";
 import { blood, vo2, dexa, dates, difference } from "../src/data/results.ts";
+import { labGroups, markerAreas } from "../src/membership-panels.ts";
+
+test("V3 marker links resolve to included panel rows, excluding clinician-requested tests", () => {
+  const [core, extended] = labGroups;
+  const included = new Set([...core.items, ...extended.items]);
+  assert.equal(markerAreas.length, 6);
+  const aliases = {
+    "LDL cholesterol": "LDL",
+    "HDL cholesterol": "HDL",
+    "White blood cells": "white blood cell",
+    Platelets: "platelet count",
+    "Free T4": "Free thyroxine (T4)",
+  };
+  for (const area of markerAreas) {
+    for (const [label, row] of area.markers) {
+      assert.ok(included.has(row), label);
+      assert.ok(
+        row[1].toLowerCase().includes((aliases[label] ?? label).toLowerCase()),
+        label,
+      );
+    }
+  }
+});
+
 test("editorial collection is complete, varied, and correctly timed", () => {
   assert.equal(articles.length, 12);
   assert.equal(new Set(articles.map((a) => a.slug)).size, 12);

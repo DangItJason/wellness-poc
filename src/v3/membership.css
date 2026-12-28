@@ -10,6 +10,23 @@
   flex-shrink: 0;
 }
 
+.mem-v3 .v3-marker-dialog {
+  padding-top: 0;
+  scroll-padding-top: 84px;
+}
+
+.v3-marker-dialog .p-modal-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 22px 10px;
+  background: var(--p-bg);
+}
+
+.v3-marker-dialog .mem-list summary {
+  cursor: pointer;
+}
+
 @media (max-width: 740px) {
   .mem-v3 .mem-offer small {
     font-size: 12px;

@@ -1,24 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import {
-  ArrowRight,
-  BookOpen,
-  ChevronDown,
-  Menu,
-  X,
-  Upload,
-} from "lucide-react";
+import { ArrowRight, Menu, X, Upload } from "lucide-react";
 import { asset } from "../config";
-import { MembershipServices } from "../Membership";
-import { annualPrice } from "../MembershipCheckout";
 import { dates, displayDate, type Report } from "../v2/model";
 import { reportNames, JourneyLink } from "./navigation";
 import "./styles.css";
 
 const primary = [
-  ["Testing & pricing", "/membership"],
+  ["What we test", "/#what-we-test"],
+  ["Find a doctor", "/#find-a-doctor"],
   ["Results", "/my-health"],
-  ["Find care", "/find-care"],
 ];
 const secondary = [
   ["Health Library", "/learn"],
@@ -26,14 +17,23 @@ const secondary = [
   ["Healthy Living Resources", "/resources"],
   ["Glossary", "/learn/glossary"],
   ["Saved items", "/saved"],
+  ["Testing locations", "/resources/testing"],
 ];
 function Links({ items }: { items: string[][] }) {
-  const path = useLocation().pathname.slice(3).replace(/\/$/, "");
+  const { pathname, hash } = useLocation();
+  const path = pathname.slice(3).replace(/\/$/, "");
   return items.map(([title, route]) => (
     <Link
       key={route}
       to={"/v3" + route}
       aria-current={path === route ? "page" : undefined}
+      onClick={() => {
+        if (hash && !path && route === "/" + hash) {
+          const heading = document.getElementById(hash.slice(1));
+          heading?.scrollIntoView();
+          heading?.focus({ preventScroll: true });
+        }
+      }}
     >
       {title}
     </Link>
@@ -44,7 +44,19 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const { key } = useLocation();
+  const { key, pathname } = useLocation();
+  const home = /^\/v3\/?$/.test(pathname);
+  const [overPhoto, setOverPhoto] = useState(home);
+  useLayoutEffect(() => {
+    const hero = document.querySelector(".v3-photo");
+    if (!home || !hero) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setOverPhoto(entry.isIntersecting),
+      { rootMargin: "-200px 0px 0px" },
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [home]);
   useEffect(() => {
     setOpen(false);
   }, [key]);
@@ -61,14 +73,28 @@ export function Header() {
     };
   }, [open]);
   return (
-    <header className="v3-header">
-      <div className="p-container">
-        <Link className="p-wordmark" aria-label="Panacea home" to="/v3/">
+    <header
+      className="v3-header"
+      data-home={home}
+      data-overlay={home && overPhoto}
+    >
+      <div className="v3-bar">
+        <Link
+          className="p-wordmark"
+          aria-label="Panacea home"
+          to="/v3/"
+          onClick={() => {
+            if (home) window.scrollTo(0, 0);
+          }}
+        >
           panacea
         </Link>
         <nav aria-label="Main navigation" className="v3-primary">
           <Links items={primary} />
         </nav>
+        <Link className="v3-pill" to="/v3/membership">
+          Membership
+        </Link>
         <div
           ref={panel}
           className="v3-more"
@@ -84,20 +110,14 @@ export function Header() {
             type="button"
             aria-expanded={open}
             aria-controls="v3-menu"
+            aria-label={open ? "Close menu" : "Menu"}
             onClick={() => setOpen(!open)}
           >
-            <span className="v3-wide">
-              <BookOpen size={17} aria-hidden="true" /> Library & more{" "}
-              <ChevronDown size={15} aria-hidden="true" />
-            </span>
-            <span className="v3-narrow">
-              {open ? "Close" : "Menu"}{" "}
-              {open ? (
-                <X aria-hidden="true" size={21} />
-              ) : (
-                <Menu aria-hidden="true" size={21} />
-              )}
-            </span>
+            {open ? (
+              <X aria-hidden="true" size={23} />
+            ) : (
+              <Menu aria-hidden="true" size={23} strokeWidth={1.5} />
+            )}
           </button>
           <nav id="v3-menu" hidden={!open} aria-label="More navigation">
             <div className="v3-narrow">
@@ -122,70 +142,13 @@ export function Footer() {
           <p>© 2026 Panacea</p>
         </div>
         <nav aria-label="Footer navigation">
-          <Links
-            items={[...primary, ["Testing locations", "/resources/testing"]]}
-          />
+          <Links items={[["Membership", "/membership"], ...primary]} />
         </nav>
         <nav aria-label="Explore more">
           <Links items={secondary} />
         </nav>
       </div>
     </footer>
-  );
-}
-
-export function Home() {
-  return (
-    <>
-      <section className="v3-hero">
-        <img
-          src={asset("lake")}
-          width="2200"
-          height="1467"
-          alt="An alpine lake and a wooden boathouse beneath the mountains"
-          fetchPriority="high"
-        />
-        <div className="p-container">
-          <h1>
-            More life.
-            <br />
-            <em>More you.</em>
-          </h1>
-          <p>
-            Panacea helps you choose health tests, understand your results and
-            find care nearby.
-          </p>
-          <Link to="/v3/membership" className="p-button">
-            Explore testing <ArrowRight size={19} aria-hidden="true" />
-          </Link>
-          <div className="v3-other">
-            <Link to="/v3/my-health">
-              Understand my results <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <Link to="/v3/find-care">
-              Find care <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-      <section className="v3-offer">
-        <div className="p-container">
-          <div>
-            <span className="p-label">Panacea membership</span>
-            <h2>Two rounds of blood work a year.</h2>
-            <p>
-              Get year-round access to the care directory. Add fitness testing
-              or DEXA scans if you choose.
-            </p>
-          </div>
-          <Link to="/v3/membership" className="p-button p-secondary">
-            See the ${annualPrice} plan{" "}
-            <ArrowRight aria-hidden="true" size={17} />
-          </Link>
-        </div>
-        <MembershipServices />
-      </section>
-    </>
   );
 }
 

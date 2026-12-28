@@ -3,7 +3,7 @@ import { sampleReport } from "../src/v2/model";
 
 const main = (page: Page) => page.getByRole("main");
 
-test("V3 starts with a choice, keeps the selected sample date and returns from a guide", async ({
+test("V3 Results offers a choice, keeps the selected sample date and returns from a guide", async ({
   page,
 }) => {
   await page.goto("/v3/");
@@ -11,7 +11,7 @@ test("V3 starts with a choice, keeps the selected sample date and returns from a
     page.getByRole("navigation", { name: "Website version" }),
   ).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Style" })).toHaveCount(0);
-  await main(page).getByRole("link", { name: "Understand my results" }).click();
+  await page.getByRole("banner").getByRole("link", { name: "Results" }).click();
   await expect(
     main(page).getByRole("heading", { name: /Jo Ann’s sample/ }),
   ).toBeVisible();
@@ -74,11 +74,20 @@ test("sample JSON stays separate even when a built-in report has the same date",
   await expect(current).toHaveText("121.25mg/dL");
   await expect(main(page)).not.toContainText("Jo Ann");
   await expect(page.locator(".v3-prior")).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Preview sharing" }),
+  ).toHaveCount(0);
   await main(page).getByRole("link", { name: "Results", exact: true }).click();
   await main(page)
     .getByRole("link", { name: /Blood work LDL/ })
     .click();
   await expect(current).toHaveText("118mg/dL");
+  await page.getByRole("button", { name: "Preview sharing" }).click();
+  const preview = page.getByRole("dialog", { name: "Preview sharing" });
+  await expect(preview).toContainText("118 mg/dL");
+  await expect(preview).not.toContainText("121.25");
+  await preview.getByRole("button", { name: "Close preview" }).click();
+  await expect(preview).toBeHidden();
   await page.getByLabel("Measurement", { exact: true }).selectOption("hba1c");
   await expect(current).toHaveText("5.4%");
   await page.getByRole("link", { name: "Read the blood sugar guide" }).click();
@@ -98,9 +107,7 @@ test("mobile navigation, library search, guide saves and filtered returns", asyn
   await menu.press("Enter");
   const nav = page.getByRole("navigation", { name: "More navigation" });
   await page.keyboard.press("Tab");
-  await expect(
-    nav.getByRole("link", { name: "Testing & pricing" }),
-  ).toBeFocused();
+  await expect(nav.getByRole("link", { name: "What we test" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
   await menu.click();
@@ -123,11 +130,14 @@ test("mobile navigation, library search, guide saves and filtered returns", asyn
   ).toBeVisible();
 });
 
-for (const width of [320, 390, 768, 1280]) {
+for (const width of [320, 390, 768, 1280, 1440]) {
   test(
     "V3 layouts, controls and links at " + width + "px",
     async ({ page }) => {
-      await page.setViewportSize({ width, height: 800 });
+      await page.setViewportSize({
+        width,
+        height: width === 320 ? 568 : width === 1280 ? 720 : 844,
+      });
       for (const path of [
         "",
         "membership",
@@ -147,14 +157,10 @@ for (const width of [320, 390, 768, 1280]) {
         await page.goto("/v3/" + path);
         await expect(page.locator("h1")).toHaveCount(1);
         if (!path) {
-          for (const label of [
-            "Explore testing",
-            "Understand my results",
-            "Find care",
-          ])
-            await expect(
-              main(page).getByRole("link", { name: label, exact: true }),
-            ).toBeInViewport();
+          await page.evaluate(() => document.fonts.ready);
+          await expect(
+            main(page).getByRole("link", { name: "Explore membership" }),
+          ).toBeInViewport({ ratio: 1 });
         }
         if (path === "my-health/import")
           await main(page)

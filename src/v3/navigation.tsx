@@ -1,4 +1,12 @@
-import { Link, useLocation, type LinkProps } from "react-router-dom";
+import { useLayoutEffect, useRef, type MouseEvent } from "react";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useNavigationType,
+  type LinkProps,
+} from "react-router-dom";
+import { isReviewPane } from "../review";
 import { ArrowLeft } from "lucide-react";
 import { measures, type Kind } from "../v2/model";
 
@@ -59,7 +67,7 @@ function useTrail() {
 }
 
 export function JourneyLink({ to, ...props }: LinkProps) {
-  const { pathname, search } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const trail = useTrail();
   const path = pathname.slice(3).replace(/\/$/, "");
   const target = typeof to === "string" ? to : "/";
@@ -97,7 +105,7 @@ export function JourneyLink({ to, ...props }: LinkProps) {
     destination !== "/my-health"
       ? [
           ...trail.filter((stop) => stop.to.split("?")[0] !== destination),
-          { to: path + search, label: from },
+          { to: path + search + hash, label: from },
         ].slice(-4)
       : [];
   return <Link to={"/v3" + target} state={{ trail: next }} {...props} />;
@@ -121,4 +129,89 @@ export function ReturnLink({ omit }: { omit?: string }) {
       <ArrowLeft size={16} aria-hidden="true" /> Back to {back.label}
     </Link>
   );
+}
+
+// Push a same-URL entry so Back dismisses a preview without changing the
+// current filters, fragment, or scroll position. Explicit close inside an
+// iframe must never pop a newer history entry from its sibling.
+export function useDialogHistory(dialog: "markers" | "sharing") {
+  const { search, hash, state } = useLocation();
+  const navigate = useNavigate();
+  function open(event: MouseEvent<HTMLButtonElement>) {
+    // Some browsers leave a clicked button unfocused. Give the dialog a return target.
+    const button = event.currentTarget;
+    button.focus({ preventScroll: true });
+    navigate(
+      { search, hash },
+      {
+        preventScrollReset: true,
+        state: {
+          ...state,
+          dialog,
+          ...(dialog === "markers" && { marker: button.value }),
+        },
+      },
+    );
+  }
+  function close() {
+    if (!isReviewPane()) return navigate(-1);
+    navigate(
+      { search, hash },
+      {
+        replace: true,
+        preventScrollReset: true,
+        state: {
+          ...state,
+          dialog: undefined,
+          ...(dialog === "markers" && { marker: "" }),
+        },
+      },
+    );
+  }
+  return { active: state?.dialog === dialog, open, close };
+}
+
+// History entries, including those in the comparison, belong to this instance.
+// Keep filter and dialog state updates from pulling a visitor back to an anchor.
+export function RoutePosition() {
+  const location = useLocation();
+  const navigation = useNavigationType();
+  const last = useRef<typeof location | null>(null);
+  const positions = useRef(new Map<string, { y: number; focus?: string }>());
+  useLayoutEffect(() => {
+    const previous = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    return () => {
+      history.scrollRestoration = previous;
+    };
+  }, []);
+  useLayoutEffect(() => {
+    const { pathname, hash, key } = location;
+    const prior = last.current;
+    last.current = location;
+    const saved = navigation === "POP" && positions.current.get(key);
+    const changed = prior?.pathname !== pathname;
+    const target = hash && document.getElementById(hash.slice(1));
+    if (saved && (changed || prior?.hash !== hash)) {
+      window.scrollTo(0, saved.y);
+      if (saved.focus && !document.querySelector("dialog[open]"))
+        document.getElementById(saved.focus)?.focus({ preventScroll: true });
+    } else if (target && (changed || prior?.hash !== hash)) {
+      target.scrollIntoView();
+      target.focus({ preventScroll: true });
+    } else if (changed || (prior?.hash && !hash && !location.search)) {
+      window.scrollTo(0, 0);
+      if (prior && !document.querySelector("dialog[open]"))
+        document.getElementById("p-main")?.focus({ preventScroll: true });
+    }
+    return () => {
+      positions.current.set(key, {
+        y: window.scrollY,
+        focus: document.activeElement?.id,
+      });
+      if (positions.current.size > 80)
+        positions.current.delete(positions.current.keys().next().value!);
+    };
+  }, [location, navigation]);
+  return null;
 }

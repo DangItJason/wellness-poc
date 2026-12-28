@@ -1,0 +1,119 @@
+.v3-share-result {
+  margin: 14px 0 0 24px;
+}
+@media (max-width: 650px) {
+  .v3-share-result {
+    display: block;
+    margin-left: 0;
+  }
+}
+.panacea-v3 .v3-sharing {
+  padding: 0;
+  width: min(780px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  overscroll-behavior: contain;
+  font-size: 14px;
+}
+.v3-sharing > div {
+  padding: clamp(16px, 4vw, 32px);
+}
+.v3-sharing .p-modal-top {
+  margin-bottom: 6px;
+}
+.v3-sharing .p-modal-top + p {
+  color: var(--p-ink);
+  font-weight: 600;
+}
+.v3-share-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  align-items: start;
+  margin: 22px 0;
+}
+.v3-share-options {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.v3-share-options .p-field {
+  gap: 6px;
+  font-weight: 600;
+}
+.v3-share-options select {
+  width: 100%;
+  font-weight: 450;
+}
+.v3-share-options summary {
+  padding: 8px 0;
+  font-weight: 600;
+}
+.v3-share-options .p-checkbox {
+  min-height: 34px;
+  cursor: pointer;
+}
+.v3-share-sheet {
+  background: var(--p-soft);
+  padding: clamp(14px, 3vw, 22px);
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.v3-share-sheet h3 {
+  font-weight: 350;
+  font-size: 25px;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.v3-share-sheet p + p {
+  margin-top: 12px;
+  color: var(--p-ink);
+}
+.v3-share-sheet dl {
+  margin: 12px 0 0;
+}
+.v3-share-sheet dl > div {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  gap: 3px 12px;
+  border-top: 1px solid var(--p-line);
+  padding: 6px 0;
+}
+.v3-share-sheet dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 650;
+}
+.v3-share-sheet .v3-share-prior {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+  font-weight: 500;
+}
+.v3-share-prior span:last-child {
+  white-space: nowrap;
+}
+.v3-share-prior,
+.v3-share-sheet dl + p {
+  font-size: 13px;
+  color: var(--p-muted);
+}
+@media (max-width: 720px) {
+  .v3-share-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .v3-share-options {
+    gap: 10px;
+  }
+  .v3-share-options .p-checkbox {
+    min-height: 44px;
+  }
+  .v3-sharing .p-modal-top h2 {
+    font-size: 26px;
+  }
+}

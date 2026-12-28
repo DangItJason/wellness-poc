@@ -21,7 +21,7 @@ import {
 import { blood, dexa, vo2 } from "./data/results";
 import { dates, measures } from "./v2/model";
 import { isReviewPane } from "./review";
-import { labGroups } from "./membership-panels";
+import { labGroups, markerAreas } from "./membership-panels";
 import { asset } from "./config";
 import {
   MembershipCheckout,
@@ -213,7 +213,9 @@ function MembershipHero({ onJoin, v3 }: { onJoin: () => void; v3: boolean }) {
         />
       ))}
       <div className="p-container">
-        <span className="p-label mem-kicker">Panacea membership</span>
+        <span className="p-label mem-kicker">
+          {v3 ? "Membership preview" : "Panacea membership"}
+        </span>
         <h1>
           {scenes.map(({ id, title }, index) => (
             <span key={id} data-scene={id} aria-hidden={index !== current}>
@@ -222,8 +224,9 @@ function MembershipHero({ onJoin, v3 }: { onJoin: () => void; v3: boolean }) {
           ))}
         </h1>
         <p>
-          And we’d love some company. Panacea is for people who take their
-          health seriously today because they have big plans for tomorrow.
+          {v3
+            ? "Compare your results twice a year and find a doctor to talk them through. Practice fees and doctor visits are separate."
+            : "And we’d love some company. Panacea is for people who take their health seriously today because they have big plans for tomorrow."}
         </p>
         <div className="mem-offer">
           <div>
@@ -274,9 +277,16 @@ function MembershipHero({ onJoin, v3 }: { onJoin: () => void; v3: boolean }) {
   );
 }
 
-function BloodPanels({ v3 }: { v3: boolean }) {
-  const { state, search: query } = useLocation();
+export function BloodPanels({
+  v3,
+  expandAll = false,
+}: {
+  v3: boolean;
+  expandAll?: boolean;
+}) {
+  const { state, search: query, hash } = useLocation();
   const navigate = useNavigate();
+  const input = useRef<HTMLInputElement>(null);
   const [search, setSearch] = useState<string>(() =>
     v3 ? state?.marker || "" : "",
   );
@@ -285,7 +295,7 @@ function BloodPanels({ v3 }: { v3: boolean }) {
     // Keep the filter in this history entry, never in the report URL.
     if (v3)
       navigate(
-        { search: query },
+        { search: query, hash },
         {
           replace: true,
           preventScrollReset: true,
@@ -299,17 +309,40 @@ function BloodPanels({ v3 }: { v3: boolean }) {
       .replace(/[^a-z0-9]/g, "")
       .replace(/hba1c/g, "a1c");
   const term = normalize(search);
+  const selected = v3
+    ? markerAreas
+        .map((area) => area.markers)
+        .flat()
+        .find(([name]) => normalize(name) === term)
+    : undefined;
   const groups = labGroups
     .map((group) => ({
       ...group,
       items: group.items.filter((item) =>
-        normalize([group.name, ...item].join(" ")).includes(term),
+        selected
+          ? item === selected[1]
+          : v3
+            ? // Separate adjacent markers. Joining “counts, hemoglobin” would match TSH.
+              [group.name, ...item].some((text) =>
+                text
+                  .split(/[,·.]/)
+                  .some((part) => normalize(part).includes(term)),
+              )
+            : normalize([group.name, ...item].join(" ")).includes(term),
       ),
     }))
     .filter((group) => group.items.length);
   return (
     <>
+      {v3 && (
+        <p>
+          Both blood draws include the core and extended panels. Ratios and eGFR
+          are calculated from results. A1c, TSH and urinalysis require a
+          clinician’s request and are outside the included panels.
+        </p>
+      )}
       <input
+        ref={input}
         type="search"
         className="mem-search"
         placeholder="Search for a marker, e.g. ApoB"
@@ -324,23 +357,40 @@ function BloodPanels({ v3 }: { v3: boolean }) {
           </p>
         )}
         {groups.map((group) => (
-          <details key={group.name + term} open={term ? true : undefined}>
+          <details
+            key={group.name + term}
+            open={term || expandAll ? true : undefined}
+          >
             <summary>
               <span>
                 {group.name}
-                <small>{group.summary}</small>
+                <small>
+                  {selected ? "Included in both blood panels" : group.summary}
+                </small>
               </span>
               <ChevronDown size={21} strokeWidth={1.5} />
             </summary>
             {group.items.map(([title, detail]) => (
               <div key={title}>
-                <h3>{title}</h3>
+                <h3>{selected ? selected[0] + " · " + title : title}</h3>
                 <p>{detail}</p>
               </div>
             ))}
           </details>
         ))}
       </div>
+      {v3 && search && (
+        <button
+          type="button"
+          className="mem-link"
+          onClick={() => {
+            input.current?.focus();
+            filter("");
+          }}
+        >
+          Clear search
+        </button>
+      )}
     </>
   );
 }
@@ -563,7 +613,7 @@ function MembershipDialog({
       {stage === "markers" ? (
         <>
           <span className="p-label">{test.category}</span>
-          <p>{test.description}</p>
+          {(!v3 || test.id !== "blood-tests") && <p>{test.description}</p>}
           {test.id === "blood-tests" && <BloodPanels v3={v3} />}
           <h3>Sample results</h3>
           <SampleComparison v2={v3 || !!kit} test={test.id} />

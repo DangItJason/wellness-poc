@@ -77,18 +77,20 @@ import { reviewKey, reviewStorage } from "../review";
 import {
   Header,
   Footer,
-  Home as IntentHome,
   ResultsStart,
   Saved,
   importedReportPath,
 } from "../v3/Pages";
+import { Home as MembershipHome } from "../v3/Home";
 import {
   JourneyLink,
+  RoutePosition,
   ReturnLink,
   reportNames,
   useReportOrigin,
 } from "../v3/navigation";
 import { v3Metadata } from "../v3/metadata";
+import { PreviewSharing } from "../v3/Sharing";
 
 function safeGet<T>(key: string, fallback: T, session = false): T {
   try {
@@ -302,7 +304,6 @@ export function V2App({ v3 = false }: { v3?: boolean }) {
       if (!v3) reviewStorage().setItem(reviewKey("panacea-appearance"), kit);
     } catch {}
   }, [kit, v3]);
-  const lastPath = useRef(location.pathname);
   useEffect(() => {
     setMenu(false);
     if (v3) {
@@ -311,17 +312,6 @@ export function V2App({ v3 = false }: { v3?: boolean }) {
       document
         .querySelector('meta[name="description"]')
         ?.setAttribute("content", meta.description);
-      if (location.hash)
-        document.getElementById(location.hash.slice(1))?.scrollIntoView();
-      else {
-        window.scrollTo(0, 0);
-        if (
-          lastPath.current !== location.pathname &&
-          !document.querySelector("dialog[open]")
-        )
-          document.getElementById("p-main")?.focus({ preventScroll: true });
-      }
-      lastPath.current = location.pathname;
       return;
     }
     window.scrollTo(0, 0);
@@ -427,7 +417,11 @@ export function V2App({ v3 = false }: { v3?: boolean }) {
           Skip to content
         </a>
         {v3 ? (
-          <Header />
+          <>
+            {/* Capture scroll before the header changes its footprint. */}
+            <RoutePosition />
+            <Header />
+          </>
         ) : (
           <>
             {!membershipPage && (
@@ -493,7 +487,7 @@ export function V2App({ v3 = false }: { v3?: boolean }) {
         </div>
         <main id="p-main" tabIndex={v3 ? -1 : undefined}>
           <Routes>
-            <Route path={prefix} element={v3 ? <IntentHome /> : <Home />} />
+            <Route path={prefix} element={v3 ? <MembershipHome /> : <Home />} />
             {v3 && <Route path="/v3/saved" element={<Saved items={saved} />} />}
             <Route
               path={prefix + "/membership"}
@@ -1673,7 +1667,7 @@ function Trend({
 }
 function Results() {
   const { type } = useParams(),
-    { profile, reports, v3 } = useApp();
+    { profile: currentProfile, reports, v3 } = useApp();
   const { state } = useLocation();
   const [p, setP] = useSearchParams();
   const [explain, setExplain] = useState(false);
@@ -1683,6 +1677,8 @@ function Results() {
   // A sample import can share a date with the built-in example. Keep the
   // two histories distinct so a file can never replace a membership example.
   const showImport = v3 && p.get("imported") === "1";
+  const homeExample = v3 && !showImport && p.get("from") === "home";
+  const profile = homeExample ? initialProfile : currentProfile;
   const dateList = Array.from(
     new Set([
       ...(showImport ? [] : dates),
@@ -1740,6 +1736,7 @@ function Results() {
       ? "numeri-narrant"
       : measurementGuides.find((g) => g.ids.includes(m.id))?.slug;
   const previous = !imported && di > 0 ? points[di - 1] : null;
+  const sampleLdl = v3 && !showImport && m.id === "ldl";
   const sampleName = profile.name || "Jo Ann";
   function update(key: string, value: string) {
     const next = new URLSearchParams(p);
@@ -1837,9 +1834,20 @@ function Results() {
           ))}
         </aside>
         <div className="p-result-body">
-          <section className="p-surface p-measure-panel">
+          <section
+            className="p-surface p-measure-panel"
+            id={sampleLdl ? "ldl-trend" : undefined}
+            tabIndex={sampleLdl ? -1 : undefined}
+          >
+            {homeExample && (
+              <Link className="v3-return" to="/v3/#what-we-test">
+                ← Back to what we test
+              </Link>
+            )}
             <div className="p-section-row">
-              <Label>{m.group}</Label>
+              <Label>
+                {homeExample ? "Fictional sample · " + sampleName : m.group}
+              </Label>
               <span className="p-tag">
                 {imported
                   ? "Imported demo data"
@@ -1862,9 +1870,17 @@ function Results() {
                 on {displayDate(previous.date)}
               </p>
             )}
-            <p>{m.definition}</p>
+            <p>
+              {m.definition}
+              {sampleLdl &&
+                " A change in LDL alone does not establish a diagnosis."}
+            </p>
             {v3 && guide && (
-              <PLink className="v3-read p-text-link" to={"/learn/" + guide}>
+              <PLink
+                id="sample-guide"
+                className="v3-read p-text-link"
+                to={"/learn/" + guide}
+              >
                 {kind === "dexa"
                   ? "Read the DEXA guide"
                   : kind === "vo2-max"
@@ -1881,6 +1897,13 @@ function Results() {
             >
               What does this mean?
             </button>
+            {v3 && !showImport && (
+              <PreviewSharing
+                kind={kind}
+                date={date}
+                className="p-text-link v3-share-result"
+              />
+            )}
             {v3 && <Trend measure={{ ...m, precision }} points={points} />}
             <div className="p-result-provenance">
               <span>
@@ -2744,7 +2767,7 @@ function DirectoryHeader({ testing = false }: { testing?: boolean }) {
         <p>
           {testing
             ? "Compare test methods, visit length and sample fees."
-            : "Compare practices and clinicians, or switch to testing locations for blood work, VO₂ max and DEXA."}
+            : "Compare fictional practices and clinicians. Primary care listings let you preview sharing a sample report. Practice fees and visits are separate."}
         </p>
       </div>
       <nav className="v3-directory-nav" aria-label="Directory">
@@ -3065,7 +3088,7 @@ function CareDetail() {
         ]}
       />
       <Intro
-        eyebrow={v3 ? "Sample listing · " + r.role : r.role}
+        eyebrow={v3 ? "Fictional listing · " + r.role : r.role}
         title={r.name}
         description={r.description}
         action={
@@ -3085,6 +3108,9 @@ function CareDetail() {
           v3 ? "p-stack-profile-action p-actions" : "p-stack-profile-action"
         }
       >
+        {v3 && r.type === "Primary care" && (
+          <PreviewSharing recipientId={r.id} className="p-button" />
+        )}
         <StackButton id={"care:" + r.id} />
         {v3 && (
           <PLink className="p-text-link" to={"/resources/testing" + search}>

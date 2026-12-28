@@ -41,12 +41,14 @@ export function v3Metadata(pathname: string) {
   const description =
     article?.excerpt ||
     article?.deck ||
-    (path === "/membership"
-      ? "Compare the annual blood testing membership with optional VO₂ max tests and DEXA scans."
-      : path.startsWith("/my-health")
-        ? "Explore fictional blood, DEXA and fitness results or import a supported sample JSON report."
-        : path.startsWith("/find-care") || path === "/resources/testing"
-          ? "Explore sample care practices and testing locations around Burlington, Vermont."
-          : "Panacea helps you choose health tests, understand your results and find care nearby.");
+    (path === ""
+      ? "Preview Panacea’s $400 annual membership with two blood panels, year-round directory access and a fictional example of sharing results with a doctor."
+      : path === "/membership"
+        ? "Compare the annual blood testing membership with optional VO₂ max tests and DEXA scans."
+        : path.startsWith("/my-health")
+          ? "Explore fictional blood, DEXA and fitness results or import a supported sample JSON report."
+          : path.startsWith("/find-care") || path === "/resources/testing"
+            ? "Explore sample care practices and testing locations around Burlington, Vermont."
+            : "Panacea helps you choose health tests, understand your results and find care nearby.");
   return { title, description };
 }
