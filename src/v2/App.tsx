@@ -91,6 +91,7 @@ import {
 } from "../v3/navigation";
 import { v3Metadata } from "../v3/metadata";
 import { PreviewSharing } from "../v3/Sharing";
+import { storyExcerpt } from "../v3/prevention-stories";
 
 function safeGet<T>(key: string, fallback: T, session = false): T {
   try {
@@ -1678,6 +1679,8 @@ function Results() {
   // two histories distinct so a file can never replace a membership example.
   const showImport = v3 && p.get("imported") === "1";
   const origin = v3 && !showImport ? p.get("from") : null;
+  const excerpt =
+    origin === "prevention" ? storyExcerpt(p.get("story"), kind) : undefined;
   const homeExample = origin === "prevention" || origin === "home";
   const profile = homeExample ? initialProfile : currentProfile;
   const dateList = Array.from(
@@ -1709,17 +1712,22 @@ function Results() {
     v3 && !showImport
       ? undefined
       : reports.filter((r) => r.type === kind && r.date === date).at(-1);
-  const all = measures.filter(
-    (m) =>
-      m.kind === kind &&
-      (!imported || imported.rows.some((r) => !r.excluded && r.id === m.id)),
-  );
+  const all = excerpt
+    ? [excerpt.marker]
+    : measures.filter(
+        (m) =>
+          m.kind === kind &&
+          (!imported ||
+            imported.rows.some((r) => !r.excluded && r.id === m.id)),
+      );
   const m = all.find((m) => m.id === p.get("metric")) || all[0];
   const di = dates.indexOf(date);
   const val = imported
     ? Number(imported.rows.find((r) => r.id === m.id && !r.excluded)!.value)
     : m.values[di];
-  const source = imported?.source || "Panacea assessment report";
+  const source = excerpt
+    ? "Fictional report excerpt"
+    : imported?.source || "Panacea assessment report";
   const method = imported?.method || m.method;
   const precision = imported
     ? Math.min(8, (String(val).split(".")[1] || "").length)
@@ -1727,9 +1735,14 @@ function Results() {
   const points = imported
     ? [{ date, value: val }]
     : dates.map((date, i) => ({ date, value: m.values[i] }));
-  const age = v3 && imported ? null : ageAt(profile.birthdate, date);
+  const age =
+    v3 && imported
+      ? null
+      : ageAt(excerpt?.birthdate ?? profile.birthdate, date);
   const clinical = glucoseContext(m.id, val);
-  const peer = illustrativePeer(m.id, age, profile.sex, !!imported);
+  const peer = excerpt
+    ? null
+    : illustrativePeer(m.id, age, profile.sex, !!imported);
   const delta = peer ? val - peer.median : 0;
   const sinceFirst = val - points[0].value;
   const guide =
@@ -1738,7 +1751,8 @@ function Results() {
       : measurementGuides.find((g) => g.ids.includes(m.id))?.slug;
   const previous = !imported && di > 0 ? points[di - 1] : null;
   const sampleLdl = v3 && !showImport && m.id === "ldl";
-  const sampleName = profile.name || "Jo Ann";
+  const sampleName = excerpt?.name || profile.name || "Jo Ann";
+  const trendId = sampleLdl || excerpt ? m.id + "-trend" : undefined;
   function update(key: string, value: string) {
     const next = new URLSearchParams(p);
     next.set(key, value);
@@ -1837,16 +1851,16 @@ function Results() {
         <div className="p-result-body">
           <section
             className="p-surface p-measure-panel"
-            id={sampleLdl ? "ldl-trend" : undefined}
-            tabIndex={sampleLdl ? -1 : undefined}
+            id={trendId}
+            tabIndex={trendId ? -1 : undefined}
           >
             {origin === "prevention" && (
               <Link
                 className="v3-return"
                 to="/v3/#prevention"
-                state={{ visitDate: date }}
+                state={{ visitDate: date, storyId: excerpt?.id }}
               >
-                ← Back to Jo Ann’s year
+                ← Back to {sampleName}’s year
               </Link>
             )}
             {origin === "home" && (
@@ -1911,6 +1925,7 @@ function Results() {
               <PreviewSharing
                 kind={kind}
                 date={date}
+                storyId={excerpt?.id}
                 className="p-text-link v3-share-result"
               />
             )}
@@ -1934,6 +1949,15 @@ function Results() {
             )}
           </section>
           <section className="p-context-grid">
+            {excerpt && (
+              <article className="p-surface">
+                <Label>
+                  {sampleName}’s visit · {displayDate(date)}
+                </Label>
+                <h3>{excerpt.visits[di].title}</h3>
+                <p>{excerpt.visits[di].note}</p>
+              </article>
+            )}
             <article className="p-surface">
               <Label>Applicable reference</Label>
               <h3>
@@ -1959,69 +1983,73 @@ function Results() {
                 </p>
               )}
             </article>
-            <article className="p-surface">
-              <Label>Illustrative peer comparison</Label>
-              <h3>
-                {peer
-                  ? v3
-                    ? "How the sample compares"
-                    : "Your number, in company."
-                  : "Choose a compatible comparison."}
-              </h3>
-              {peer ? (
-                <>
-                  <p>
-                    Invented comparison group: women ages 50–54. Age at this
-                    measurement: {age}.
-                  </p>
-                  <div className="p-peer-stats">
-                    <div>
-                      <span>{v3 ? "Sample result" : "Your result"}</span>
-                      <strong>
-                        {val.toFixed(precision)} <small>{m.unit}</small>
-                      </strong>
+            {!excerpt && (
+              <article className="p-surface">
+                <Label>Illustrative peer comparison</Label>
+                <h3>
+                  {peer
+                    ? v3
+                      ? "How the sample compares"
+                      : "Your number, in company."
+                    : "Choose a compatible comparison."}
+                </h3>
+                {peer ? (
+                  <>
+                    <p>
+                      Invented comparison group: women ages 50–54. Age at this
+                      measurement: {age}.
+                    </p>
+                    <div className="p-peer-stats">
+                      <div>
+                        <span>{v3 ? "Sample result" : "Your result"}</span>
+                        <strong>
+                          {val.toFixed(precision)} <small>{m.unit}</small>
+                        </strong>
+                      </div>
+                      <div>
+                        <span>Made-up peer median</span>
+                        <strong>
+                          {peer.median.toFixed(m.precision ?? 0)}{" "}
+                          <small>{m.unit}</small>
+                        </strong>
+                      </div>
                     </div>
-                    <div>
-                      <span>Made-up peer median</span>
-                      <strong>
-                        {peer.median.toFixed(m.precision ?? 0)}{" "}
-                        <small>{m.unit}</small>
-                      </strong>
-                    </div>
-                  </div>
-                  <p className="p-peer-position">
-                    {Math.abs(delta) < 0.00001
-                      ? "At the invented peer median."
-                      : `${Math.abs(delta).toFixed(m.precision ?? 0)} ${m.unit} ${delta > 0 ? "above" : "below"} the invented peer median.`}
-                  </p>
-                  <p>
-                    Invented middle 50% of peers: {peer.band[0]}–{peer.band[1]}{" "}
-                    {m.unit}.{" "}
-                    {v3
-                      ? "The sample sits " +
-                        (val < peer.band[0]
-                          ? "below"
+                    <p className="p-peer-position">
+                      {Math.abs(delta) < 0.00001
+                        ? "At the invented peer median."
+                        : `${Math.abs(delta).toFixed(m.precision ?? 0)} ${m.unit} ${delta > 0 ? "above" : "below"} the invented peer median.`}
+                    </p>
+                    <p>
+                      Invented middle 50% of peers: {peer.band[0]}–
+                      {peer.band[1]} {m.unit}.{" "}
+                      {v3
+                        ? "The sample sits " +
+                          (val < peer.band[0]
+                            ? "below"
+                            : val > peer.band[1]
+                              ? "above"
+                              : "within") +
+                          " this illustrative band."
+                        : val < peer.band[0]
+                          ? "Your result sits below this illustrative band."
                           : val > peer.band[1]
-                            ? "above"
-                            : "within") +
-                        " this illustrative band."
-                      : val < peer.band[0]
-                        ? "Your result sits below this illustrative band."
-                        : val > peer.band[1]
-                          ? "Your result sits above this illustrative band."
-                          : "Your result sits within this illustrative band."}{" "}
-                    Higher or lower does not automatically mean healthier.
+                            ? "Your result sits above this illustrative band."
+                            : "Your result sits within this illustrative band."}{" "}
+                      Higher or lower does not automatically mean healthier.
+                    </p>
+                  </>
+                ) : (
+                  <p>
+                    {imported
+                      ? "Invented peer figures are not applied to imported reports."
+                      : "This design example covers women ages 50–54 only. An applicable comparison would need a sourced dataset for this profile."}
                   </p>
-                </>
-              ) : (
-                <p>
-                  {imported
-                    ? "Invented peer figures are not applied to imported reports."
-                    : "This design example covers women ages 50–54 only. An applicable comparison would need a sourced dataset for this profile."}
+                )}
+                <p className="p-small p-illustrative-note">
+                  {illustrativeNote}
                 </p>
-              )}
-              <p className="p-small p-illustrative-note">{illustrativeNote}</p>
-            </article>
+              </article>
+            )}
           </section>
           <section className="p-personal-context">
             <Label>{v3 ? "Sample context" : "Your personal context"}</Label>
@@ -2089,7 +2117,7 @@ function Results() {
                     : "A diagnostic T-score classification is not applied. Z-scores are generally preferred before menopause; applicability requires the clinical context."}
                 </p>
               )}
-            {(!v3 || !imported) && (
+            {!excerpt && (!v3 || !imported) && (
               <>
                 <p>
                   {profile.medicines === "Unknown"
@@ -2116,22 +2144,24 @@ function Results() {
               </p>
             </div>
             <div className="p-actions">
-              <PLink
-                className="p-text-link"
-                to={
-                  v3
-                    ? "/my-health/profile"
-                    : kind === "vo2-max"
-                      ? "/learn/vo2-peak"
-                      : kind === "dexa"
-                        ? "/learn/numeri-narrant"
-                        : m.group === "Glucose regulation"
-                          ? "/learn/a1c-and-glucose"
-                          : "/learn/ldl-cholesterol"
-                }
-              >
-                {v3 ? "View sample profile" : "Read the related explainer"}
-              </PLink>
+              {!excerpt && (
+                <PLink
+                  className="p-text-link"
+                  to={
+                    v3
+                      ? "/my-health/profile"
+                      : kind === "vo2-max"
+                        ? "/learn/vo2-peak"
+                        : kind === "dexa"
+                          ? "/learn/numeri-narrant"
+                          : m.group === "Glucose regulation"
+                            ? "/learn/a1c-and-glucose"
+                            : "/learn/ldl-cholesterol"
+                  }
+                >
+                  {v3 ? "View sample profile" : "Read the related explainer"}
+                </PLink>
+              )}
               <PLink
                 className="p-text-link"
                 to={

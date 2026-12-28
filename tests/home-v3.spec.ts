@@ -111,7 +111,8 @@ test("The mobile prevention timeline opens the selected LDL report and restores 
     "id",
     "prevention",
   );
-  await expect(timeline.getByRole("button")).toHaveCount(3);
+  const readings = timeline.getByRole("group", { name: /Choose a result/ });
+  await expect(readings.getByRole("button")).toHaveCount(3);
   await page.evaluate(() => document.fonts.ready);
   for (const [date, value, title] of [
     ["Dec 3, 2026", "118", "A year together"],
@@ -122,7 +123,7 @@ test("The mobile prevention timeline opens the selected LDL report and restores 
     await expect(reading).toHaveAccessibleName(new RegExp(value + " mg/dL"));
     if (date !== "Dec 3, 2026") await reading.click();
     await expect(reading).toHaveAttribute("aria-pressed", "true");
-    await expect(timeline.getByRole("button", { pressed: true })).toHaveCount(
+    await expect(readings.getByRole("button", { pressed: true })).toHaveCount(
       1,
     );
     await expect(
@@ -150,7 +151,7 @@ test("The mobile prevention timeline opens the selected LDL report and restores 
   await page.goBack();
   await expect(report).toBeFocused();
   await expect(
-    timeline.getByRole("button", { pressed: true }),
+    readings.getByRole("button", { pressed: true }),
   ).toHaveAccessibleName(/Jun 3, 2026/);
 });
 
@@ -300,4 +301,101 @@ test("Sharing starts from the chosen practice or sample report", async ({
     "2026-06-03",
   );
   await expect(open).toBeFocused();
+});
+
+test("Prevention stories start on screen, pause and wrap with the keyboard", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/v3/");
+  const carousel = page.getByRole("group", { name: "Prevention stories" });
+  const show = (name: string) =>
+    carousel.getByRole("button", { name: `Show ${name}’s story` });
+  await expect(show("Jo Ann")).toHaveAttribute("aria-pressed", "true");
+  await page.clock.fastForward(15000);
+  await expect(show("Jo Ann")).toHaveAttribute("aria-pressed", "true");
+  await carousel.scrollIntoViewIfNeeded();
+  await expect(carousel).toBeInViewport();
+  await page.mouse.move(0, 0);
+  await page.clock.runFor(250);
+  await page.clock.fastForward(14000);
+  await expect(show("Minh")).toHaveAttribute("aria-pressed", "true");
+  await carousel.getByRole("button", { name: "Pause slideshow" }).click();
+  await page.clock.fastForward(15000);
+  await expect(show("Minh")).toHaveAttribute("aria-pressed", "true");
+  await carousel.getByRole("button", { name: "Play slideshow" }).click();
+  await page.clock.fastForward(14000);
+  await expect(show("Renée")).toHaveAttribute("aria-pressed", "true");
+  await show("Jo Ann").press("Enter");
+  await page.keyboard.press("ArrowLeft");
+  await expect(show("Daniel")).toBeFocused();
+  await expect(show("Daniel")).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("ArrowRight");
+  await expect(show("Jo Ann")).toBeFocused();
+  const bounds = await page.locator(".v3-year").boundingBox();
+  const y = bounds!.y + 50;
+  await page.mouse.move(bounds!.width * 0.85, y);
+  await page.mouse.down();
+  await page.mouse.move(bounds!.width * 0.65, y, { steps: 5 });
+  await page.mouse.up();
+  await expect(show("Minh")).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    carousel.getByRole("button", { name: "Play slideshow" }),
+  ).toBeVisible();
+});
+
+test("Reduced motion keeps each fictional story, report and sharing preview together", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/v3/#prevention");
+  const carousel = page.getByRole("group", { name: "Prevention stories" });
+  await expect(
+    carousel.getByRole("button", { name: "Play slideshow" }),
+  ).toBeVisible();
+  for (const [name, metric, value, title] of [
+    ["Minh", "vo2", "36.1 mL/kg/min", "Past the bend"],
+    ["Renée", "glucose", "101 mg/dL", "A question out loud"],
+    ["Daniel", "lean", "51.6 kg", "At ground level"],
+  ]) {
+    const story = carousel.getByRole("button", {
+      name: `Show ${name}’s story`,
+    });
+    await story.click();
+    const dates = page.getByRole("group", { name: /Choose a result/ });
+    await expect(dates).toHaveCount(1);
+    const june = dates.getByRole("button", { name: `${value} Jun 3, 2026` });
+    await june.click();
+    await expect(page.getByRole("heading", { name: title })).toBeVisible();
+    const link = page.locator("#visit-report");
+    await link.press("Enter");
+    const trend = page.locator(`#${metric}-trend`);
+    await expect(trend).toBeFocused();
+    await expect(trend).toContainText("Fictional sample · " + name);
+    await expect(trend.locator(".p-result-number")).toHaveText(
+      value.replace(" ", ""),
+    );
+    await page.reload();
+    await trend.getByRole("button", { name: "Preview sharing" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toContainText(name + " · ");
+    await expect(dialog).toContainText(value);
+    await expect(dialog).not.toContainText("Jo Ann");
+    const report = dialog.getByLabel("Sample report");
+    await expect(report.locator("option")).toHaveCount(3);
+    await report.selectOption({ index: 2 });
+    await expect(dialog).toContainText("Dec 3, 2025");
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await expect(dialog).toBeHidden();
+    await page.goBack();
+    await expect(link).toBeFocused();
+    await expect(june).toHaveAttribute("aria-pressed", "true");
+    await expect(story).toHaveAttribute("aria-pressed", "true");
+    await link.press("Enter");
+    await trend.getByRole("link", { name: `Back to ${name}’s year` }).click();
+    await expect(june).toHaveAttribute("aria-pressed", "true");
+    await expect(story).toHaveAttribute("aria-pressed", "true");
+  }
 });

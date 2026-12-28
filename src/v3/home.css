@@ -153,10 +153,10 @@ body:has(.panacea-v3 dialog[open]) {
 .panacea-v3 .p-reading-layout > aside {
   top: calc(var(--bar-height) + 20px);
 }
-.panacea-v3 :is(#ldl-trend, .p-prose h2, .p-import-review h2) {
+.panacea-v3 :is(.p-measure-panel[id], .p-prose h2, .p-import-review h2) {
   scroll-margin-block-start: calc(var(--bar-height) + 16px);
 }
-.panacea-v3 :is(#ldl-trend, #what-we-test, #find-a-doctor):focus {
+.panacea-v3 :is(.p-measure-panel[id], #what-we-test, #find-a-doctor):focus {
   outline: none;
 }
 .panacea-v3 #p-main :is(a, button, input, select, summary, textarea) {

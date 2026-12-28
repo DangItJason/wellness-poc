@@ -10,6 +10,7 @@ import {
   type Kind,
 } from "../v2/model";
 import { reportNames, useDialogHistory } from "./navigation";
+import { storyExcerpt } from "./prevention-stories";
 import "./sharing.css";
 
 // These are the only records the preview can resolve. Even a matching date
@@ -24,7 +25,12 @@ const reports = (Object.keys(reportNames) as Kind[]).flatMap((kind) =>
   })),
 );
 
-type Defaults = { recipientId?: string; kind?: Kind; date?: string };
+type Defaults = {
+  storyId?: string;
+  recipientId?: string;
+  kind?: Kind;
+  date?: string;
+};
 
 export function PreviewSharing({
   className = "p-text-link",
@@ -54,6 +60,7 @@ export function PreviewSharing({
 }
 
 function SharingDialog({
+  storyId,
   recipientId = "lake-primary",
   kind = "blood-tests",
   date = dates.at(-1),
@@ -65,11 +72,16 @@ function SharingDialog({
   const [recipient, setRecipient] = useState(
     () => recipients.find((r) => r.id === recipientId) ?? recipients[0],
   );
+  const excerpt = storyExcerpt(storyId ?? null, kind);
+  const available = excerpt ? reports.filter((r) => r.kind === kind) : reports;
   const [report, setReport] = useState(
-    () => reports.find((r) => r.kind === kind && r.date === date) ?? reports[0],
+    () =>
+      available.find((r) => r.kind === kind && r.date === date) ?? available[0],
   );
   const [excluded, setExcluded] = useState<string[]>([]);
-  const rows = measures.filter((m) => m.kind === report.kind);
+  const rows = excerpt
+    ? [excerpt.marker]
+    : measures.filter((m) => m.kind === report.kind);
   const selected = rows.filter((m) => !excluded.includes(m.id));
   const index = dates.indexOf(report.date);
 
@@ -134,11 +146,11 @@ function SharingDialog({
               <select
                 value={report.id}
                 onChange={(event) => {
-                  setReport(reports[event.target.selectedIndex]);
+                  setReport(available[event.target.selectedIndex]);
                   setExcluded([]);
                 }}
               >
-                {reports.map((r) => (
+                {available.map((r) => (
                   <option key={r.id} value={r.id}>
                     {r.label}
                   </option>
@@ -184,7 +196,8 @@ function SharingDialog({
               {recipient.place}, VT
             </p>
             <p>
-              {initialProfile.name} · {report.label}
+              {excerpt?.name ?? initialProfile.name} · {report.label}
+              {excerpt && " · Excerpt"}
             </p>
             {selected.length === 0 && <p>No results selected.</p>}
             <dl>
