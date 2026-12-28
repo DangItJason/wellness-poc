@@ -1,0 +1,297 @@
+/* The closing landscape mirrors the swimmer. Keep the skyline above the
+   introduction and let the darker foreground carry the year's results. */
+.v3-year {
+  position: relative;
+  isolation: isolate;
+  background: #102e26;
+  color: var(--p-bg);
+  --highlight: #ffdb9f;
+  --sky: clamp(96px, min(15svh, 14vw), 265px);
+}
+.v3-ridge,
+.v3-ridge::after {
+  position: absolute;
+  inset: 0;
+}
+.v3-ridge {
+  z-index: -1;
+}
+.v3-ridge img {
+  height: 100%;
+  object-position: 64% 34%;
+}
+.v3-ridge::after {
+  content: "";
+  background:
+    linear-gradient(0deg, #0a241eef, #0a211bd9 27%, transparent 55%),
+    linear-gradient(
+      82deg,
+      #061b16d9 5%,
+      #0c211bb5 36%,
+      #0c211b91 46%,
+      #0c211b29 58%,
+      transparent 67%
+    );
+}
+.v3-year-inner {
+  width: var(--rail);
+  margin: auto;
+  padding-block: var(--sky) clamp(28px, 4.4svh, 80px);
+}
+.v3-year-intro {
+  width: min(48%, 665px);
+}
+.panacea-v3 .v3-year :is(h2, h3, p) {
+  color: inherit;
+}
+.v3-year-intro > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.v3-year-intro > span::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+}
+.panacea-v3 .v3-year h2 {
+  margin: 14px 0 20px;
+  font-size: clamp(50px, 5.65vw, 94px);
+  line-height: 1.06;
+  font-weight: 315;
+  letter-spacing: -0.054em;
+  scroll-margin-top: calc(var(--bar-height) + var(--sky) + 35px);
+}
+.v3-year h2:focus {
+  outline: none;
+}
+.panacea-v3 .v3-year h2 em {
+  font-weight: 300;
+  white-space: nowrap;
+}
+.v3-year-intro p {
+  font-size: clamp(16px, 1.38vw, 22px);
+  line-height: 1.58;
+  max-width: 28em;
+  text-wrap: pretty;
+}
+.v3-year-story {
+  margin-top: clamp(36px, min(6.5vw, 6svh), 110px);
+  border-top: 1px solid #f7f5ee75;
+  padding-top: clamp(22px, min(3vw, 3.3svh), 54px);
+  display: grid;
+  grid-template-columns: 1fr 0.94fr;
+  gap: min(9vw, 165px);
+}
+.v3-year-key {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: clamp(15px, 1.2vw, 19px);
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 4px 0 1px;
+}
+.v3-year-key > span,
+.v3-year-hint {
+  font-size: 13px;
+}
+.panacea-v3 .v3-year .v3-year-hint {
+  color: var(--p-soft);
+  margin-bottom: 10px;
+}
+.v3-readings {
+  position: relative;
+  --point-width: clamp(100px, 9vw, 146px);
+  --slope: clamp(32px, 3.2vw, 54px);
+  --above: 58px;
+  --below: 42px;
+  display: flex;
+  justify-content: space-between;
+  padding-block: var(--above) var(--below);
+}
+.v3-readings svg {
+  position: absolute;
+  top: var(--above);
+  left: calc(var(--point-width) / 2);
+  width: calc(100% - var(--point-width));
+  height: var(--slope);
+  opacity: 0.85;
+  overflow: visible;
+}
+.v3-readings button {
+  position: relative;
+  height: var(--slope);
+  width: var(--point-width);
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+.v3-readings button::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--above)) 0 calc(-1 * var(--below));
+}
+.v3-readings button > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.v3-readings button b,
+.v3-readings time {
+  position: absolute;
+  white-space: nowrap;
+}
+.v3-readings button b {
+  bottom: 14px;
+  font-size: clamp(25px, 2.3vw, 37px);
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+.v3-readings time {
+  top: 14px;
+  font-size: clamp(14px, 1.05vw, 18px);
+}
+.v3-readings i {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex: none;
+  background: var(--p-bg);
+  border-radius: 50%;
+  transition: box-shadow 180ms;
+}
+.v3-readings button[aria-pressed="true"] {
+  color: var(--highlight);
+}
+.v3-readings button:is(:hover, [aria-pressed="true"]) i {
+  background: var(--highlight);
+  box-shadow:
+    0 0 0 5px #18352b,
+    0 0 0 6px var(--highlight);
+}
+.v3-readings button[aria-pressed="true"] time {
+  font-weight: 750;
+}
+.panacea-v3 .v3-year :focus-visible {
+  outline-color: var(--p-bg);
+}
+.panacea-v3 .v3-readings button:focus-visible {
+  outline: none;
+}
+.v3-readings button:focus-visible time {
+  outline: 2px solid;
+  outline-offset: 4px;
+}
+.panacea-v3 .v3-visit h3 {
+  font-size: clamp(30px, 2.75vw, 47px);
+  font-weight: 340;
+  letter-spacing: -0.035em;
+  margin-bottom: 12px;
+}
+.v3-visit p {
+  font-size: clamp(15px, 1.23vw, 19px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.v3-visit a {
+  margin-top: 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.v3-visit a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 1000px) {
+  .v3-year-story {
+    gap: 6vw;
+  }
+  .v3-year-intro {
+    width: 54%;
+  }
+  .v3-ridge img {
+    object-position: 69% 50%;
+  }
+  .panacea-v3 .v3-year h2 {
+    font-size: 5.8vw;
+  }
+  .v3-ridge::after {
+    background:
+      linear-gradient(0deg, #0a241eef, #0a211bd9 30%, transparent 58%),
+      linear-gradient(
+        90deg,
+        #061b16c9,
+        #0c211bbd 39%,
+        #0c211b93 51%,
+        #0c211b24 62%,
+        transparent 70%
+      );
+  }
+}
+@media (max-width: 760px) {
+  .v3-year {
+    --sky: clamp(220px, 62vw, 360px);
+  }
+  .v3-ridge {
+    height: calc(var(--sky) + 220px);
+  }
+  .v3-ridge img {
+    object-position: 80% 50%;
+  }
+  .v3-ridge::after {
+    background: linear-gradient(
+      0deg,
+      #102e26 1%,
+      #0d251feb 24%,
+      #081d17aa 42%,
+      transparent 64%
+    );
+  }
+  .v3-year-intro {
+    width: 100%;
+  }
+  .v3-year-intro > span {
+    font-size: 11px;
+  }
+  .panacea-v3 .v3-year h2 {
+    font-size: clamp(36px, 10.3vw, 62px);
+    margin: 10px 0 14px;
+  }
+  .v3-year-intro p {
+    max-width: 36em;
+  }
+  .v3-year-story {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px;
+    padding-top: 21px;
+    gap: 24px;
+  }
+  .v3-year-key {
+    font-size: 14px;
+  }
+  .v3-year-key > span {
+    font-size: 12px;
+  }
+  .v3-readings {
+    --point-width: clamp(80px, 23vw, 104px);
+    --above: 52px;
+  }
+  .v3-readings time {
+    font-size: clamp(12px, 3.2vw, 14px);
+  }
+}

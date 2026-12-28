@@ -1677,7 +1677,8 @@ function Results() {
   // A sample import can share a date with the built-in example. Keep the
   // two histories distinct so a file can never replace a membership example.
   const showImport = v3 && p.get("imported") === "1";
-  const homeExample = v3 && !showImport && p.get("from") === "home";
+  const origin = v3 && !showImport ? p.get("from") : null;
+  const homeExample = origin === "prevention" || origin === "home";
   const profile = homeExample ? initialProfile : currentProfile;
   const dateList = Array.from(
     new Set([
@@ -1839,7 +1840,16 @@ function Results() {
             id={sampleLdl ? "ldl-trend" : undefined}
             tabIndex={sampleLdl ? -1 : undefined}
           >
-            {homeExample && (
+            {origin === "prevention" && (
+              <Link
+                className="v3-return"
+                to="/v3/#prevention"
+                state={{ visitDate: date }}
+              >
+                ← Back to Jo Ann’s year
+              </Link>
+            )}
+            {origin === "home" && (
               <Link className="v3-return" to="/v3/#what-we-test">
                 ← Back to what we test
               </Link>

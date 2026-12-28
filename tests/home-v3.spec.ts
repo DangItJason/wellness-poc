@@ -48,11 +48,12 @@ for (const width of [390, 1280]) {
     await page.goto("/v3/");
     const header = page.getByRole("banner");
     const main = page.getByRole("main");
-    await expect(main.getByRole("region")).toHaveCount(3);
+    await expect(main.getByRole("region")).toHaveCount(4);
     await expect(main.locator("h1")).toHaveText(/More life\.\s*More you\./);
     await expect(main.getByRole("heading", { level: 2 })).toHaveText([
       /Two blood panels\.\s*Six areas of health\./,
       /Bring your results to\s*a doctor you choose\./,
+      /Still hiking at 80\./,
     ]);
     await expect(
       main.getByText("Membership preview", { exact: true }),
@@ -99,6 +100,59 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+test("The mobile prevention timeline opens the selected LDL report and restores it on Back", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/v3/");
+  const timeline = page.getByRole("region", { name: "Still hiking at 80." });
+  await expect(timeline.getByRole("heading", { level: 2 })).toHaveAttribute(
+    "id",
+    "prevention",
+  );
+  await expect(timeline.getByRole("button")).toHaveCount(3);
+  await page.evaluate(() => document.fonts.ready);
+  for (const [date, value, title] of [
+    ["Dec 3, 2026", "118", "A year together"],
+    ["Dec 3, 2025", "132", "A starting point"],
+    ["Jun 3, 2026", "126", "Six months in"],
+  ]) {
+    const reading = timeline.getByRole("button", { name: new RegExp(date) });
+    await expect(reading).toHaveAccessibleName(new RegExp(value + " mg/dL"));
+    if (date !== "Dec 3, 2026") await reading.click();
+    await expect(reading).toHaveAttribute("aria-pressed", "true");
+    await expect(timeline.getByRole("button", { pressed: true })).toHaveCount(
+      1,
+    );
+    await expect(
+      timeline.getByRole("heading", { level: 3, name: title }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+  const report = timeline.getByRole("link", { name: "View blood panel" });
+  await report.press("Enter");
+  await expect(page).toHaveURL(
+    (url) =>
+      /\/v3\/my-health\/blood-tests\/?$/.test(url.pathname) &&
+      url.searchParams.get("date") === "2026-06-03" &&
+      url.searchParams.get("metric") === "ldl" &&
+      url.hash === "#ldl-trend",
+  );
+  await expect(page.getByRole("main")).toContainText(
+    "Fictional sample · Jo Ann",
+  );
+  await expect(page.locator("#ldl-trend")).toContainText(/126\s*mg\/dL/);
+  await page.goBack();
+  await expect(report).toBeFocused();
+  await expect(
+    timeline.getByRole("button", { pressed: true }),
+  ).toHaveAccessibleName(/Jun 3, 2026/);
+});
 
 test("Marker details preserve the original scroll position and keyboard focus", async ({
   page,

@@ -10,6 +10,7 @@ import {
   providerRecords,
 } from "../v2/model";
 import { MarkerGrid } from "./Markers";
+import { Prevention } from "./Prevention";
 import { PreviewSharing } from "./Sharing";
 import "./home.css";
 
@@ -230,6 +231,7 @@ export function Home() {
       <Opening />
       <Testing />
       <Care />
+      <Prevention />
     </>
   );
 }
