@@ -333,6 +333,7 @@ test("Prevention stories start on screen, pause and wrap with the keyboard", asy
   await expect(show("Daniel")).toHaveAttribute("aria-pressed", "true");
   await page.keyboard.press("ArrowRight");
   await expect(show("Jo Ann")).toBeFocused();
+  await expect(show("Jo Ann")).toHaveAttribute("aria-pressed", "true");
   const bounds = await page.locator(".v3-year").boundingBox();
   const y = bounds!.y + 50;
   await page.mouse.move(bounds!.width * 0.85, y);

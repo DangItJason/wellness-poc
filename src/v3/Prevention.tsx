@@ -77,8 +77,8 @@ export function Prevention() {
     );
   }
 
-  function step(direction: number) {
-    return stories[(index + direction + stories.length) % stories.length];
+  function step(direction: number, from = index) {
+    return stories[(from + direction + stories.length) % stories.length];
   }
 
   const advance = useEffectEvent(() => {
@@ -161,11 +161,22 @@ export function Prevention() {
               if (event.key !== "ArrowLeft" && event.key !== "ArrowRight")
                 return;
               event.preventDefault();
-              const next = step(event.key === "ArrowLeft" ? -1 : 1);
+              // Focus moves immediately, while the router may still be
+              // rendering the last selection when the next key arrives.
+              const controls = Array.from(
+                event.currentTarget.querySelectorAll<HTMLButtonElement>(
+                  "button[aria-pressed]",
+                ),
+              );
+              const focused = controls.findIndex(
+                (button) => button === event.target,
+              );
+              const next = step(
+                event.key === "ArrowLeft" ? -1 : 1,
+                focused < 0 ? index : focused,
+              );
               select(next);
-              event.currentTarget
-                .querySelectorAll("button")
-                [stories.indexOf(next)].focus();
+              controls[stories.indexOf(next)].focus();
             }}
           >
             {stories.map((story) => (

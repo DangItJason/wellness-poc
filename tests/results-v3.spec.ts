@@ -92,7 +92,9 @@ test("sample JSON stays separate even when a built-in report has the same date",
   await expect(preview).not.toContainText("121.25");
   await preview.getByRole("button", { name: "Close preview" }).click();
   await expect(preview).toBeHidden();
-  await page.getByLabel("Measurement", { exact: true }).selectOption("hba1c");
+  await main(page)
+    .getByRole("combobox", { name: "Measurement", exact: true })
+    .selectOption("hba1c");
   await expect(current).toHaveText("5.4%");
   await page.getByRole("link", { name: "Read the blood sugar guide" }).click();
   await expect(page).toHaveURL(/\/v3\/learn\/a1c-and-glucose/);
