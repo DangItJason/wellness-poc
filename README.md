@@ -12,7 +12,9 @@ Appearance comparison: https://dangitjason.com/wellness-poc/v2/compare/?kit=coas
 
 ## Membership
 
-Both versions open the shared annual offer at `/membership` and `/v2/membership`. See `src/Membership.tsx` for the benefit descriptions, comparison and price, `src/membership-panels.ts` for the test menu, and `src/membership.css` for layout. The comparison uses the last two readings from each version’s fictional reports. This page has no checkout or enrollment. Confirm clinical protocols, test availability, fees and directory terms before launch.
+Both versions open the shared annual offer at `/membership` and `/v2/membership`. Two blood panels and year-round care directory access form the base. VO₂ max and DEXA are independent add-ons with two tests each. Edit the illustrative annual rates in `src/MembershipCheckout.tsx`. Each marker dialog in `src/Membership.tsx` links to the full sample report and compares the last two fictional readings. The searchable panel menu uses `src/membership-panels.ts`.
+
+Checkout is a local demonstration using a fixed test card. Form entries live in component memory and clear on close. No payment, enrollment, or scheduling service is connected. Use fictional information only. The Quest Diagnostics logo in `public/images/quest.jpg` comes from the [Quest Diagnostics site header](https://s7d6.scene7.com/is/image/questdiagnostics/Quest-Diagnostics-RGB-gradient?$corp-header-logo$).
 
 ## Version 2
 

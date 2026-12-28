@@ -219,7 +219,7 @@
 }
 .mem-row {
   display: grid;
-  grid-template-columns: 32px minmax(210px, 0.65fr) 1.6fr 140px;
+  grid-template-columns: 32px minmax(275px, 0.8fr) 1.6fr 155px;
   column-gap: clamp(14px, 2vw, 32px);
   align-items: center;
   padding: 15px 0;
@@ -387,18 +387,14 @@ body:has(.mem-modal[open]) {
 }
 @media (max-width: 980px) {
   .mem-row {
-    grid-template-columns: 26px 185px 1fr 36px;
-    column-gap: 15px;
-  }
-  .mem-row .mem-link span {
-    display: none;
+    grid-template-columns: 24px 205px 1fr 135px;
+    column-gap: 12px;
   }
   .mem-row .mem-link {
-    justify-content: center;
+    font-size: 13px;
   }
-  .mem-row .mem-link svg {
-    width: 20px;
-    height: 20px;
+  .mem-name small {
+    font-size: 12px;
   }
   .mem-hero img {
     object-position: 53% 10%;
@@ -436,14 +432,14 @@ body:has(.mem-modal[open]) {
     gap: 8px;
   }
   .mem-row {
-    grid-template-columns: 24px 1fr auto 28px;
-    column-gap: 10px;
-    row-gap: 6px;
-    padding: 16px 0;
+    position: relative;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    padding: 12px 0;
   }
   .mem-row > svg {
-    width: 21px;
-    height: 21px;
+    width: 20px;
+    height: 20px;
   }
   .mem-name {
     display: contents;
@@ -452,22 +448,21 @@ body:has(.mem-modal[open]) {
     font-size: 22px;
   }
   .mem-name small {
-    font-size: 12px;
+    grid-column: 2/-1;
     margin: 0;
-    text-align: right;
+    font-size: 12px;
   }
   .mem-page .mem-row p {
-    grid-column: 2 / 4;
+    grid-column: 2/-1;
     max-width: none;
     font-size: 14px;
-    line-height: 1.45;
+    line-height: 1.4;
   }
   .mem-row .mem-link {
-    grid-column: 4;
-    grid-row: 1 / 3;
-  }
-  .mem-row {
-    position: relative;
+    grid-area: 1 / 3;
+    min-height: 24px;
+    font-size: 12px;
+    gap: 4px;
   }
   .mem-row .mem-link:after {
     content: "";
@@ -522,27 +517,14 @@ body:has(.mem-modal[open]) {
     padding-top: 0;
   }
   .mem-row {
-    grid-template-columns: 22px minmax(0, 1fr) 28px;
-    gap: 5px 10px;
-    padding: 14px 0;
-  }
-  .mem-name {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 2px 10px;
-    grid-column: 2;
+    padding: 8px 0;
+    row-gap: 3px;
   }
   .mem-name small {
-    text-align: left;
     font-size: 11px;
   }
   .mem-page .mem-row p {
-    grid-column: 2;
     font-size: 13px;
-  }
-  .mem-row .mem-link {
-    grid-column: 3;
   }
   .mem-page .mem-disclaimer {
     font-size: 11px;
@@ -584,7 +566,18 @@ body:has(.mem-modal[open]) {
     object-position: 53% top;
   }
   .mem-row {
-    column-gap: 7px;
+    grid-template-columns: 0 minmax(0, 1fr) auto;
+    column-gap: 0;
+  }
+  .mem-row > svg {
+    visibility: hidden;
+    width: 0;
+  }
+  .mem-page .mem-name h2 {
+    font-size: 20px;
+  }
+  .mem-row .mem-link {
+    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -637,5 +630,236 @@ body:has(.mem-modal[open]) {
   }
   .mem-footer nav {
     gap: 8px 14px;
+  }
+}
+
+.mem-partners {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 12px 20px;
+  border-block: 1px solid var(--p-line);
+  background: var(--p-surface);
+}
+.mem-partners img {
+  width: 178px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.mem-partners .p-label {
+  font-size: 11px;
+}
+.mem-modal {
+  overscroll-behavior: contain;
+}
+.mem-modal .p-modal-top h2 {
+  margin-right: auto;
+}
+.mem-modal .p-modal-top h2:focus {
+  outline: none;
+}
+.mem-modal .p-modal-top button {
+  flex: none;
+}
+.mem-modal .p-label {
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+.mem-modal > p {
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+.mem-modal input {
+  border: 1px solid var(--p-line);
+  background: var(--p-surface);
+  color: var(--p-ink);
+  font: 400 16px/1.35 var(--p-body);
+  min-width: 0;
+  width: 100%;
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+.mem-modal .mem-search {
+  margin-bottom: 16px;
+}
+.mem-modal .mem-search::placeholder {
+  color: var(--p-muted);
+}
+.mem-modal .mem-decision {
+  position: sticky;
+  bottom: -32px;
+  margin: 8px 0 -32px;
+  padding: 14px 0 24px;
+  border-top: 1px solid var(--p-line);
+  background: var(--p-bg);
+  text-align: center;
+}
+.mem-decision small {
+  color: var(--p-muted);
+  font-size: 13px;
+}
+.mem-modal .mem-next {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 14px;
+}
+.mem-decision .mem-next {
+  margin-top: 9px;
+}
+.mem-modal .mem-demo {
+  font-size: 13px;
+  background: var(--p-soft);
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+.mem-plan {
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  background: var(--p-surface);
+  overflow: hidden;
+  font-size: 14px;
+}
+.mem-plan .mem-base,
+.mem-plan label,
+.mem-total {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.mem-plan .mem-base {
+  align-items: baseline;
+}
+.mem-plan small {
+  display: block;
+  color: var(--p-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.mem-plan strong:last-child {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.mem-plan .p-label {
+  padding: 13px 16px 0;
+  border-top: 1px solid var(--p-line);
+  margin: 0;
+}
+.mem-plan label {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: 8px;
+}
+.mem-plan label:hover,
+.mem-plan label:has(:checked) {
+  background: color-mix(in srgb, var(--p-soft) 48%, var(--p-surface));
+}
+.mem-plan input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--p-accent);
+}
+.mem-plan .mem-total {
+  font-size: 16px;
+  border-top: 1px solid var(--p-line);
+  background: var(--p-soft);
+}
+.mem-fields {
+  border: 0;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 11px;
+  min-width: 0;
+}
+.mem-fields legend {
+  font-family: var(--p-display);
+  font-size: 23px;
+  letter-spacing: -0.035em;
+  margin-bottom: 6px;
+  padding: 0;
+}
+.mem-fields label {
+  grid-column: span 3;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+.mem-fields input {
+  margin-top: 4px;
+}
+.mem-fields .mem-field-street {
+  grid-column: span 4;
+}
+.mem-fields .mem-field-apt,
+.mem-fields .mem-field-city,
+.mem-fields .mem-field-state,
+.mem-fields .mem-field-zip {
+  grid-column: span 2;
+}
+.mem-fields .mem-field-card {
+  grid-column: 1/-1;
+}
+.mem-fields svg {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.mem-fields input:read-only {
+  color: var(--p-muted);
+  background: var(--p-soft);
+}
+.mem-billing {
+  margin-top: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.mem-billing .mem-link {
+  margin: 0 0 0 16px;
+  font-size: 13px;
+}
+@media (max-width: 740px) {
+  .mem-partners {
+    gap: 14px;
+    padding: 7px 16px;
+  }
+  .mem-partners .p-label {
+    font-size: 10px;
+    max-width: 145px;
+  }
+  .mem-partners img {
+    width: 136px;
+  }
+  .mem-modal .p-modal-top {
+    gap: 8px;
+  }
+  .mem-modal .p-modal-top h2 {
+    font-size: 24px;
+  }
+  .mem-modal .mem-decision {
+    bottom: -25px;
+    margin-bottom: -25px;
+    padding: 12px 0 20px;
+  }
+  .mem-fields label,
+  .mem-fields .mem-field-street,
+  .mem-fields .mem-field-apt,
+  .mem-fields .mem-field-city {
+    grid-column: 1/-1;
+  }
+  .mem-fields .mem-field-state,
+  .mem-fields .mem-field-zip {
+    grid-column: span 3;
+  }
+  .mem-plan .mem-base,
+  .mem-plan label,
+  .mem-total {
+    padding: 10px;
+  }
+  .mem-modal .mem-next {
+    font-size: 13px;
   }
 }

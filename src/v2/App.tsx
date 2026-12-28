@@ -72,7 +72,7 @@ import {
   type StackCategory,
 } from "./stack";
 import "./stack.css";
-import { Membership } from "../Membership";
+import { Membership, Partners } from "../Membership";
 function safeGet<T>(key: string, fallback: T, session = false): T {
   try {
     const value = (session ? sessionStorage : localStorage).getItem(key);
@@ -468,10 +468,11 @@ export function V2App() {
             <Route path="*" element={<Missing />} />
           </Routes>
         </main>
+        {/^\/v2\/?$/.test(location.pathname) && <Partners />}
         {membershipPage ? (
           <footer className="mem-footer">
             <div className="p-container">
-              <span>© 2026 Panacea</span>
+              <span>© 2026 Panacea · For the life you want to live.</span>
               <nav aria-label="Footer navigation">
                 <PLink to="/resources/testing">Testing locations</PLink>
                 <PLink to="/learn">Health library</PLink>

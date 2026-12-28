@@ -26,7 +26,7 @@ export function metadataForPath(pathname: string) {
     },
     "/membership": {
       title: "Become a member",
-      description: "Get two rounds of blood work, VO₂ max testing and DEXA scans each year, plus year-round access to Panacea’s direct primary care directory.",
+      description: "Membership includes two rounds of blood work each year and access to Panacea’s direct primary care directory. Add VO₂ max testing or DEXA scans to your plan.",
     },
     "/primary-care": {
       title: "Membership and the direct primary care directory approach",
