@@ -63,8 +63,8 @@ for (const width of [390, 1280]) {
       "$400",
     ]);
     await expect(main.getByRole("definition")).toHaveText([
-      "Tested 2x per year.",
-      "Year round access",
+      "Tested 2x per year",
+      "Year-round access",
       "Per year",
     ]);
     await expect(main).not.toContainText("160+");
