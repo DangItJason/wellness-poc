@@ -54,7 +54,7 @@ function Opening() {
       </div>
       <dl className="v3-facts">
         <div>
-          <dt>Whole body</dt>
+          <dt>Whole Body</dt>
           <dd>Tested 2x per year</dd>
         </div>
         <div>

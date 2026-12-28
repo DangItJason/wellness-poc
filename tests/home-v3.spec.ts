@@ -58,7 +58,7 @@ for (const width of [390, 1280]) {
       main.getByText("Membership preview", { exact: true }),
     ).toBeVisible();
     await expect(main.getByRole("term")).toHaveText([
-      "Whole body",
+      "Whole Body",
       "Direct Primary Care",
       "$400",
     ]);
