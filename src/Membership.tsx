@@ -1,5 +1,10 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
 import {
   ArrowRight,
   ArrowLeft,
@@ -14,7 +19,8 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { blood, dexa, vo2 } from "./data/results";
-import { measures } from "./v2/model";
+import { dates, measures } from "./v2/model";
+import { isReviewPane } from "./review";
 import { labGroups } from "./membership-panels";
 import { asset } from "./config";
 import {
@@ -25,6 +31,7 @@ import {
   type Test,
 } from "./MembershipCheckout";
 import "./membership.css";
+import "./v3/membership.css";
 
 const tests = [
   {
@@ -169,7 +176,7 @@ const scenes = [
 
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 
-function MembershipHero({ onJoin }: { onJoin: () => void }) {
+function MembershipHero({ onJoin, v3 }: { onJoin: () => void; v3: boolean }) {
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(
     () => !window.matchMedia(reducedMotion).matches,
@@ -221,10 +228,15 @@ function MembershipHero({ onJoin }: { onJoin: () => void }) {
         <div className="mem-offer">
           <div>
             <strong>${annualPrice}</strong> / year
-            <small>Blood work + care directory</small>
+            <small>
+              {v3
+                ? "Two comprehensive blood panels and year-round care directory access"
+                : "Blood work + care directory"}
+            </small>
           </div>
           <button
             className="p-button mem-action"
+            id={v3 ? "mem-open-plan" : undefined}
             aria-haspopup="dialog"
             onClick={onJoin}
           >
@@ -262,8 +274,25 @@ function MembershipHero({ onJoin }: { onJoin: () => void }) {
   );
 }
 
-function BloodPanels() {
-  const [search, setSearch] = useState("");
+function BloodPanels({ v3 }: { v3: boolean }) {
+  const { state, search: query } = useLocation();
+  const navigate = useNavigate();
+  const [search, setSearch] = useState<string>(() =>
+    v3 ? state?.marker || "" : "",
+  );
+  function filter(marker: string) {
+    setSearch(marker);
+    // Keep the filter in this history entry, never in the report URL.
+    if (v3)
+      navigate(
+        { search: query },
+        {
+          replace: true,
+          preventScrollReset: true,
+          state: { ...state, marker },
+        },
+      );
+  }
   const normalize = (value: string) =>
     value
       .toLowerCase()
@@ -286,7 +315,7 @@ function BloodPanels() {
         placeholder="Search for a marker, e.g. ApoB"
         aria-label="Search blood markers"
         value={search}
-        onChange={(event) => setSearch(event.target.value)}
+        onChange={(event) => filter(event.target.value)}
       />
       <div className="mem-list">
         {!groups.length && (
@@ -316,167 +345,277 @@ function BloodPanels() {
   );
 }
 
-export function Membership({ kit }: { kit?: string }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [test, setTest] = useState<(typeof tests)[number]>(tests[0]);
-  const [stage, setStage] = useState<Stage>("markers");
-  const [open, setOpen] = useState(false);
-  const [fromMarker, setFromMarker] = useState(false);
-  function show(choice?: (typeof tests)[number]) {
-    setTest(choice ?? tests[0]);
-    setFromMarker(!!choice);
-    setStage(choice ? "markers" : "details");
-    setOpen(true);
+export function MembershipServices({
+  onSelect,
+  kit,
+  v3 = true,
+}: {
+  onSelect?: (id: Test) => void;
+  kit?: string;
+  v3?: boolean;
+}) {
+  const directory = v3
+    ? "/v3/find-care?type=Primary+care"
+    : kit
+      ? "/v2/find-care?kit=" + kit + "&type=Primary+care"
+      : "/primary-care";
+  const list = (
+    <section
+      className="p-container mem-benefits"
+      aria-label="Membership benefits"
+    >
+      {tests.map((item) => (
+        <section key={item.id} className="mem-row" aria-label={item.name}>
+          <item.icon size={26} strokeWidth={1.45} aria-hidden="true" />
+          <div className="mem-name">
+            <h2>{item.name}</h2>
+            <small>
+              {item.quantity} ·{" "}
+              {"price" in item ? "Add-on +$" + item.price : "Included"}
+            </small>
+          </div>
+          <p>{item.detail}</p>
+          {onSelect ? (
+            <button
+              className="mem-link"
+              id={v3 ? "mem-open-" + item.id : undefined}
+              aria-haspopup="dialog"
+              onClick={() => onSelect(item.id)}
+              aria-label={"Find Your Marker for " + item.name}
+            >
+              <span>Find Your Marker</span>
+              <ArrowRight size={17} aria-hidden="true" />
+            </button>
+          ) : (
+            <Link
+              className="mem-link"
+              to={"/v3/membership?test=" + item.id}
+              aria-label={"Find Your Marker for " + item.name}
+            >
+              <span>Find Your Marker</span>
+              <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          )}
+        </section>
+      ))}
+      <section className="mem-row" aria-label="Care directory">
+        <Stethoscope size={26} strokeWidth={1.45} aria-hidden="true" />
+        <div className="mem-name">
+          <h2>Care directory</h2>
+          <small>Year-round access · Included</small>
+        </div>
+        <p>Find a direct primary care doctor to review your results.</p>
+        <Link className="mem-link" to={directory}>
+          <span>
+            {v3 ? "Find primary care" : kit ? "Find care" : "Care guide"}
+          </span>
+          <ArrowUpRight size={17} aria-hidden="true" />
+        </Link>
+      </section>
+      <p className="mem-disclaimer">
+        All prices are annual. Practice fees are separate. Panacea is not health
+        insurance. Ask your clinician which tests are right for you.
+      </p>
+    </section>
+  );
+  return onSelect ? list : <div className="mem-page">{list}</div>;
+}
+
+type Choice = Test | "plan";
+
+export function Membership({
+  kit,
+  v3 = false,
+}: {
+  kit?: string;
+  v3?: boolean;
+}) {
+  const [choice, setChoice] = useState<Choice>();
+  const [params, setParams] = useSearchParams();
+  const { state } = useLocation();
+  const navigate = useNavigate();
+  // Only V3 puts the test in the URL. The report, Back and refresh can
+  // return to this exact test without putting form data in history.
+  const requested = params.get("test");
+  const active = !v3
+    ? choice
+    : requested === "plan"
+      ? "plan"
+      : tests.find((test) => test.id === requested)?.id;
+  function show(id: Choice) {
+    if (!v3) return setChoice(id);
+    const next = new URLSearchParams(params);
+    next.set("test", id);
+    setParams(next, {
+      preventScrollReset: true,
+      // Browser history spans both comparison panes. Never pop the
+      // other pane’s most recent action when closing this dialog.
+      replace: isReviewPane(),
+      state: { membershipModal: !isReviewPane() },
+    });
   }
-  useEffect(() => {
-    if (!open) return;
+  function close() {
+    if (!v3) return setChoice(undefined);
+    if (state?.membershipModal) return navigate(-1);
+    const next = new URLSearchParams(params);
+    next.delete("test");
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
+  return (
+    <div className={v3 ? "mem-page mem-v3" : "mem-page"}>
+      <MembershipHero v3={v3} onJoin={() => show("plan")} />
+      <MembershipServices onSelect={show} v3={v3} kit={kit} />
+      <Partners />
+      {active && (
+        <MembershipDialog
+          key={active}
+          choice={active}
+          v3={v3}
+          kit={kit}
+          close={close}
+        />
+      )}
+    </div>
+  );
+}
+
+function MembershipDialog({
+  choice,
+  v3,
+  kit,
+  close,
+}: {
+  choice: Choice;
+  v3: boolean;
+  kit?: string;
+  close: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const { state } = useLocation();
+  const test = tests.find((item) => item.id === choice) ?? tests[0];
+  const firstStep = v3 ? "plan" : "details";
+  const [stage, setStage] = useState<Stage>(
+    choice === "plan" ? firstStep : "markers",
+  );
+  useLayoutEffect(() => {
     const el = dialog.current!;
-    if (!el.open) el.showModal();
+    // Opening from a deep link has no trigger in this document. Give
+    // the native dialog a meaningful focus target to restore on close.
+    if (v3 && document.activeElement === document.body) {
+      document
+        .getElementById("mem-open-" + choice)
+        ?.focus({ preventScroll: true });
+    }
+    el.showModal();
+    return () => el.close();
+  }, [choice, v3]);
+  useEffect(() => {
+    const el = dialog.current!;
     el.scrollTop = 0;
     el.querySelector("h2")?.focus({ preventScroll: true });
-  }, [open, stage]);
-  const close = () => dialog.current?.close();
+  }, [stage]);
   const title = {
     markers: test.name,
-    details: "Your plan",
+    plan: "Your plan",
+    details: v3 ? "Sample details" : "Your plan",
     payment: "Review and pay",
     complete: "Test checkout complete",
   }[stage];
   const back =
     stage === "payment"
       ? "details"
-      : stage === "details" && fromMarker
-        ? "markers"
-        : null;
-  const directory = kit
-    ? "/v2/find-care?kit=" + kit + "&type=Primary+care"
-    : "/primary-care";
-  const report =
-    (kit ? "/v2" : "") + "/my-health/" + test.id + (kit ? "?kit=" + kit : "");
+      : stage === "details" && v3
+        ? "plan"
+        : stage === firstStep && choice !== "plan"
+          ? "markers"
+          : null;
+  const report = v3
+    ? `/v3/my-health/${test.id}?from=membership&date=${dates.at(-1)}`
+    : (kit ? "/v2" : "") + "/my-health/" + test.id + (kit ? "?kit=" + kit : "");
+  const newTab = !v3 && !isReviewPane();
   return (
-    <div className="mem-page">
-      <MembershipHero onJoin={() => show()} />
-      <section
-        className="p-container mem-benefits"
-        aria-label="Membership benefits"
-      >
-        {tests.map((item) => (
-          <section key={item.id} className="mem-row" aria-label={item.name}>
-            <item.icon size={26} strokeWidth={1.45} aria-hidden="true" />
-            <div className="mem-name">
-              <h2>{item.name}</h2>
-              <small>
-                {item.quantity} ·{" "}
-                {"price" in item ? "Add-on +$" + item.price : "Included"}
-              </small>
-            </div>
-            <p>{item.detail}</p>
-            <button
-              className="mem-link"
-              aria-haspopup="dialog"
-              onClick={() => show(item)}
-              aria-label={"Find Your Marker for " + item.name}
-            >
-              <span>Find Your Marker</span>
-              <ArrowRight size={17} aria-hidden="true" />
-            </button>
-          </section>
-        ))}
-        <section className="mem-row" aria-label="Care directory">
-          <Stethoscope size={26} strokeWidth={1.45} aria-hidden="true" />
-          <div className="mem-name">
-            <h2>Care directory</h2>
-            <small>Year-round access · Included</small>
-          </div>
-          <p>Find a direct primary care doctor to review your results.</p>
-          <Link className="mem-link" to={directory}>
-            <span>{kit ? "Find care" : "Care guide"}</span>
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
-        </section>
-        <p className="mem-disclaimer">
-          All prices are annual. Practice fees are separate. Panacea is not
-          health insurance. Ask your clinician which tests are right for you.
-        </p>
-      </section>
-      <Partners />
-      <dialog
-        ref={dialog}
-        className="p-modal mem-modal"
-        aria-labelledby="mem-title"
-        onClose={() => setOpen(false)}
-      >
-        {open && (
-          <>
-            <div className="p-modal-top">
-              {back && (
-                <button
-                  className="p-icon-button"
-                  onClick={() => setStage(back)}
-                  aria-label="Back"
-                >
-                  <ArrowLeft size={20} />
-                </button>
-              )}
-              <h2 id="mem-title" tabIndex={-1}>
-                {title}
-              </h2>
-              <button
-                className="p-icon-button"
-                onClick={close}
-                aria-label="Close"
-              >
-                <X size={20} />
-              </button>
-            </div>
-            {stage === "markers" ? (
+    <dialog
+      ref={dialog}
+      className="p-modal mem-modal"
+      aria-labelledby="mem-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
+    >
+      <div className="p-modal-top">
+        {back && (
+          <button
+            className="p-icon-button"
+            onClick={() => setStage(back)}
+            aria-label="Back"
+          >
+            <ArrowLeft size={20} />
+          </button>
+        )}
+        <h2 id="mem-title" tabIndex={-1}>
+          {title}
+        </h2>
+        <button className="p-icon-button" onClick={close} aria-label="Close">
+          <X size={20} />
+        </button>
+      </div>
+      {stage === "markers" ? (
+        <>
+          <span className="p-label">{test.category}</span>
+          <p>{test.description}</p>
+          {test.id === "blood-tests" && <BloodPanels v3={v3} />}
+          <h3>Sample results</h3>
+          <SampleComparison v2={v3 || !!kit} test={test.id} />
+          <Link
+            className="mem-link"
+            to={report}
+            state={v3 ? { marker: state?.marker } : undefined}
+            target={newTab ? "_blank" : undefined}
+            rel="noopener"
+          >
+            View full sample report{" "}
+            {newTab ? (
               <>
-                <span className="p-label">{test.category}</span>
-                <p>{test.description}</p>
-                {test.id === "blood-tests" && <BloodPanels />}
-                <h3>Sample results</h3>
-                <SampleComparison v2={!!kit} test={test.id} />
-                <Link
-                  className="mem-link"
-                  to={report}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  View full sample report <ArrowUpRight size={17} />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </Link>
-                <div className="mem-decision">
-                  <small>
-                    {"price" in test
-                      ? "+$" +
-                        test.price +
-                        " per year with the $" +
-                        annualPrice +
-                        " membership"
-                      : "Included in your $" +
-                        annualPrice +
-                        " annual membership"}
-                  </small>
-                  <button
-                    className="p-button mem-next"
-                    onClick={() => setStage("details")}
-                  >
-                    {test.action}
-                    <ArrowRight size={16} />
-                  </button>
-                </div>
+                <ArrowUpRight size={17} />
+                <span className="sr-only"> (opens in a new tab)</span>
               </>
             ) : (
-              <MembershipCheckout
-                initial={test.id}
-                stage={stage}
-                change={setStage}
-                close={close}
-              />
+              <ArrowRight size={17} />
             )}
-          </>
-        )}
-      </dialog>
-    </div>
+          </Link>
+          <div className="mem-decision">
+            <small>
+              {"price" in test
+                ? "+$" +
+                  test.price +
+                  " per year with the $" +
+                  annualPrice +
+                  " membership"
+                : "Included in your $" + annualPrice + " annual membership"}
+            </small>
+            <button
+              className="p-button mem-next"
+              onClick={() => setStage(firstStep)}
+            >
+              {!v3
+                ? test.action
+                : test.id === "blood-tests"
+                  ? "Build my plan with blood work"
+                  : `Add ${test.name} to my plan`}
+              <ArrowRight size={16} />
+            </button>
+          </div>
+        </>
+      ) : (
+        <MembershipCheckout
+          initial={test.id}
+          v3={v3}
+          stage={stage}
+          change={setStage}
+          close={close}
+        />
+      )}
+    </dialog>
   );
 }

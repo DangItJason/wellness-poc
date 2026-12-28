@@ -73,9 +73,26 @@ import {
 } from "./stack";
 import "./stack.css";
 import { Membership, Partners } from "../Membership";
+import { reviewKey, reviewStorage } from "../review";
+import {
+  Header,
+  Footer,
+  Home as IntentHome,
+  ResultsStart,
+  Saved,
+  importedReportPath,
+} from "../v3/Pages";
+import {
+  JourneyLink,
+  ReturnLink,
+  reportNames,
+  useReportOrigin,
+} from "../v3/navigation";
+import { v3Metadata } from "../v3/metadata";
+
 function safeGet<T>(key: string, fallback: T, session = false): T {
   try {
-    const value = (session ? sessionStorage : localStorage).getItem(key);
+    const value = reviewStorage(session).getItem(reviewKey(key));
     return value ? JSON.parse(value) : fallback;
   } catch {
     return fallback;
@@ -85,10 +102,7 @@ function useStored<T>(key: string, initial: T, session = false) {
   const [value, set] = useState<T>(() => safeGet(key, initial, session));
   useEffect(() => {
     try {
-      (session ? sessionStorage : localStorage).setItem(
-        key,
-        JSON.stringify(value),
-      );
+      reviewStorage(session).setItem(reviewKey(key), JSON.stringify(value));
     } catch {
       /* The demonstration works without storage. */
     }
@@ -96,6 +110,7 @@ function useStored<T>(key: string, initial: T, session = false) {
   return [value, set] as const;
 }
 const Context = createContext<null | {
+  v3: boolean;
   kit: Kit;
   setKit: (v: Kit) => void;
   profile: Profile;
@@ -113,7 +128,8 @@ const Context = createContext<null | {
 }>(null);
 const useApp = () => useContext(Context)!;
 function PLink({ to, ...props }: LinkProps) {
-  const { kit } = useApp();
+  const { kit, v3 } = useApp();
+  if (v3) return <JourneyLink to={to} {...props} />;
   let target = typeof to === "string" ? to : "/";
   if (target.startsWith("/")) {
     const [path, query = ""] = target.split("?");
@@ -157,15 +173,23 @@ function Intro({
       <div>
         {eyebrow && <Label>{eyebrow}</Label>}
         <h1>{title}</h1>
-        <p>{description}</p>
+        {description && <p>{description}</p>}
       </div>
       {action}
     </div>
   );
 }
 function Breadcrumb({ items }: { items: { label: string; to?: string }[] }) {
+  const { v3 } = useApp();
   return (
     <nav className="p-crumbs" aria-label="Breadcrumb">
+      {v3 && (
+        <ReturnLink
+          omit={
+            items[0].to?.startsWith("/find-care") ? "/find-care" : undefined
+          }
+        />
+      )}
       <PLink to="/">Home</PLink>
       {items.map((i, n) => (
         <span key={n}>
@@ -221,32 +245,36 @@ function Modal({
     </dialog>
   );
 }
-export function V2App() {
+export function V2App({ v3 = false }: { v3?: boolean }) {
+  const prefix = v3 ? "/v3" : "/v2";
+  const stored = (key: string) => (v3 ? "v3:" + key : key);
   const location = useLocation(),
     navigate = useNavigate();
-  const membershipPage = /^\/v2\/membership\/?$/.test(location.pathname);
+  const currentPath = location.pathname.replace(/\/$/, "");
+  const membershipPage = currentPath === prefix + "/membership";
   const explicit = new URLSearchParams(location.search).get("kit");
   const [remembered, setRemembered] = useState<Kit>(() => {
     try {
-      const v = localStorage.getItem("panacea-appearance");
+      if (v3) return "coast";
+      const v = reviewStorage().getItem(reviewKey("panacea-appearance"));
       return isKit(v) ? v : "coast";
     } catch {
       return "coast";
     }
   });
-  const kit = isKit(explicit) ? explicit : remembered;
+  const kit = v3 ? "coast" : isKit(explicit) ? explicit : remembered;
   const [profile, setProfile] = useStored<Profile>(
-    "panacea-sample-profile",
+    stored("panacea-sample-profile"),
     initialProfile,
     true,
   );
   const [stackIds, setStackIds] = useStored<string[]>(
-    "panacea-wellness-stack",
+    stored("panacea-wellness-stack"),
     initialStack,
     true,
   );
   const [stackNotes, setStackNotes] = useStored<Record<string, string>>(
-    "panacea-stack-notes",
+    stored("panacea-stack-notes"),
     {},
     true,
   );
@@ -255,14 +283,14 @@ export function V2App() {
       prev.includes(id) ? prev.filter((v) => v !== id) : [...prev, id],
     );
   }
-  const [saved, setSaved] = useStored<string[]>("panacea-saved", []);
+  const [saved, setSaved] = useStored<string[]>(stored("panacea-saved"), []);
   const [reports, setReports] = useStored<Report[]>(
-    "panacea-sample-reports",
+    stored("panacea-sample-reports"),
     [],
     true,
   );
   const [draft, setDraft] = useStored<Report | null>(
-    "panacea-import-draft",
+    stored("panacea-import-draft"),
     null,
     true,
   );
@@ -271,16 +299,36 @@ export function V2App() {
     [notice, setNotice] = useState("");
   useEffect(() => {
     try {
-      localStorage.setItem("panacea-appearance", kit);
+      if (!v3) reviewStorage().setItem(reviewKey("panacea-appearance"), kit);
     } catch {}
-  }, [kit]);
+  }, [kit, v3]);
+  const lastPath = useRef(location.pathname);
   useEffect(() => {
     setMenu(false);
+    if (v3) {
+      const meta = v3Metadata(location.pathname);
+      document.title = meta.title + " — Panacea";
+      document
+        .querySelector('meta[name="description"]')
+        ?.setAttribute("content", meta.description);
+      if (location.hash)
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      else {
+        window.scrollTo(0, 0);
+        if (
+          lastPath.current !== location.pathname &&
+          !document.querySelector("dialog[open]")
+        )
+          document.getElementById("p-main")?.focus({ preventScroll: true });
+      }
+      lastPath.current = location.pathname;
+      return;
+    }
     window.scrollTo(0, 0);
     const title =
       location.pathname.split("/").filter(Boolean).at(-1) || "Welcome";
     document.title = `${v2GroupTitles[location.pathname.replace(/\/$/, "")] || (title === "v2" ? "More life. More you." : title.replaceAll("-", " "))} — Panacea`;
-  }, [location.pathname]);
+  }, [location.pathname, v3]);
   function setKit(value: Kit) {
     setRemembered(value);
     const p = new URLSearchParams(location.search);
@@ -298,6 +346,7 @@ export function V2App() {
     setNotice(exists ? "Removed from saved items." : "Added to saved items.");
   }
   const value = {
+    v3,
     stackIds,
     toggleStack,
     stackNotes,
@@ -370,106 +419,153 @@ export function V2App() {
   ));
   return (
     <Context.Provider value={value}>
-      <div className="panacea-v2" data-kit={kit}>
+      <div
+        className={v3 ? "panacea-v2 panacea-v3" : "panacea-v2"}
+        data-kit={kit}
+      >
         <a className="p-skip" href="#p-main">
           Skip to content
         </a>
-        {!membershipPage && (
-          <div className="p-announcement">
-            A little more understanding. A life full of possibility.
-          </div>
+        {v3 ? (
+          <Header />
+        ) : (
+          <>
+            {!membershipPage && (
+              <div className="p-announcement">
+                A little more understanding. A life full of possibility.
+              </div>
+            )}
+            <header className="p-header">
+              <div className="p-header-inner">
+                <PLink to="/" className="p-wordmark" aria-label="Panacea home">
+                  panacea
+                </PLink>
+                <nav className="p-desktop-nav" aria-label="Main navigation">
+                  {navLinks}
+                </nav>
+                <div className="p-header-tools">
+                  <button
+                    className="p-style-button"
+                    aria-haspopup="dialog"
+                    aria-label="Style"
+                    onClick={() => setStyleOpen(true)}
+                  >
+                    <span className="p-style-swatch" /> <span>Style</span>
+                    <ChevronDown size={12} />
+                  </button>
+                  <VersionSwitch />
+                  <button
+                    className="p-icon-button p-menu"
+                    ref={menuButton}
+                    aria-expanded={menu}
+                    aria-controls="p-mobile-nav"
+                    aria-label="Navigation menu"
+                    onClick={() => setMenu(!menu)}
+                  >
+                    {menu ? <X /> : <Menu />}
+                  </button>
+                  <PLink className="p-button p-membership" to="/membership">
+                    <span className="p-membership-full">Become a Member</span>
+                    <span className="p-membership-short">Join</span>
+                  </PLink>
+                </div>
+              </div>
+              {menu && (
+                <nav
+                  id="p-mobile-nav"
+                  className="p-mobile-nav"
+                  aria-label="Mobile navigation"
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                      setMenu(false);
+                      menuButton.current?.focus();
+                    }
+                  }}
+                >
+                  {navLinks}
+                </nav>
+              )}
+            </header>
+          </>
         )}
-        <header className="p-header">
-          <div className="p-header-inner">
-            <PLink to="/" className="p-wordmark" aria-label="Panacea home">
-              panacea
-            </PLink>
-            <nav className="p-desktop-nav" aria-label="Main navigation">
-              {navLinks}
-            </nav>
-            <div className="p-header-tools">
-              <button
-                className="p-style-button"
-                aria-haspopup="dialog"
-                aria-label="Style"
-                onClick={() => setStyleOpen(true)}
-              >
-                <span className="p-style-swatch" /> <span>Style</span>
-                <ChevronDown size={12} />
-              </button>
-              <VersionSwitch />
-              <button
-                className="p-icon-button p-menu"
-                ref={menuButton}
-                aria-expanded={menu}
-                aria-controls="p-mobile-nav"
-                aria-label="Navigation menu"
-                onClick={() => setMenu(!menu)}
-              >
-                {menu ? <X /> : <Menu />}
-              </button>
-              <PLink className="p-button p-membership" to="/membership">
-                <span className="p-membership-full">Become a Member</span>
-                <span className="p-membership-short">Join</span>
-              </PLink>
-            </div>
-          </div>
-          {menu && (
-            <nav
-              id="p-mobile-nav"
-              className="p-mobile-nav"
-              aria-label="Mobile navigation"
-              onKeyDown={(e) => {
-                if (e.key === "Escape") {
-                  setMenu(false);
-                  menuButton.current?.focus();
-                }
-              }}
-            >
-              {navLinks}
-            </nav>
-          )}
-        </header>
         <div className="sr-only" role="status">
           {notice}
         </div>
-        <main id="p-main">
+        <main id="p-main" tabIndex={v3 ? -1 : undefined}>
           <Routes>
-            <Route path="/v2" element={<Home />} />
-            <Route path="/v2/membership" element={<Membership kit={kit} />} />
-            <Route path="/v2/stack" element={<StackPage />} />
-            <Route path="/v2/learn" element={<Knowledge />} />
-            <Route path="/v2/learn/glossary" element={<Glossary />} />
-            <Route path="/v2/learn/:slug" element={<Guide />} />
-            <Route path="/v2/my-health" element={<Health />} />
-            <Route path="/v2/my-health/profile" element={<ProfilePage />} />
-            <Route path="/v2/my-health/import" element={<ImportPage />} />
-            <Route path="/v2/my-health/:type" element={<Results />} />
-            <Route path="/v2/find-care" element={<Care />} />
-            <Route path="/v2/find-care/:id" element={<CareDetail />} />
-            <Route path="/v2/resources" element={<Resources />} />
-            <Route path="/v2/resources/testing" element={<TestingIndex />} />
-            <Route path="/v2/resources/movement" element={<MovementIndex />} />
+            <Route path={prefix} element={v3 ? <IntentHome /> : <Home />} />
+            {v3 && <Route path="/v3/saved" element={<Saved items={saved} />} />}
             <Route
-              path="/v2/resources/movement/:id"
+              path={prefix + "/membership"}
+              element={<Membership kit={kit} v3={v3} />}
+            />
+            <Route path={prefix + "/stack"} element={<StackPage />} />
+            <Route path={prefix + "/learn"} element={<Knowledge />} />
+            <Route path={prefix + "/learn/glossary"} element={<Glossary />} />
+            <Route path={prefix + "/learn/:slug"} element={<Guide />} />
+            <Route
+              path={prefix + "/my-health"}
+              element={
+                v3 ? (
+                  <ResultsStart
+                    name={profile.name || "Jo Ann"}
+                    reports={reports}
+                    reset={() => {
+                      setReports([]);
+                      setProfile(initialProfile);
+                      setDraft(null);
+                    }}
+                  />
+                ) : (
+                  <Health />
+                )
+              }
+            />
+            <Route
+              path={prefix + "/my-health/profile"}
+              element={<ProfilePage />}
+            />
+            <Route
+              path={prefix + "/my-health/import"}
+              element={<ImportPage />}
+            />
+            <Route path={prefix + "/my-health/:type"} element={<Results />} />
+            <Route path={prefix + "/find-care"} element={<Care />} />
+            <Route path={prefix + "/find-care/:id"} element={<CareDetail />} />
+            <Route path={prefix + "/resources"} element={<Resources />} />
+            <Route
+              path={prefix + "/resources/testing"}
+              element={<TestingIndex />}
+            />
+            <Route
+              path={prefix + "/resources/movement"}
+              element={<MovementIndex />}
+            />
+            <Route
+              path={prefix + "/resources/movement/:id"}
               element={<MovementDetail />}
             />
             <Route
-              path="/v2/resources/supplements"
+              path={prefix + "/resources/supplements"}
               element={<SupplementIndex />}
             />
             <Route
-              path="/v2/resources/supplements/:id"
+              path={prefix + "/resources/supplements/:id"}
               element={<SupplementDetail />}
             />
-            <Route path="/v2/resources/food" element={<FoodIndex />} />
-            <Route path="/v2/resources/food/:id" element={<FoodDetail />} />
-            <Route path="/v2/compare" element={<Compare />} />
+            <Route path={prefix + "/resources/food"} element={<FoodIndex />} />
+            <Route
+              path={prefix + "/resources/food/:id"}
+              element={<FoodDetail />}
+            />
+            {!v3 && <Route path="/v2/compare" element={<Compare />} />}
             <Route path="*" element={<Missing />} />
           </Routes>
         </main>
-        {/^\/v2\/?$/.test(location.pathname) && <Partners />}
-        {membershipPage ? (
+        {currentPath === prefix && <Partners />}
+        {v3 ? (
+          <Footer />
+        ) : membershipPage ? (
           <footer className="mem-footer">
             <div className="p-container">
               <span>© 2026 Panacea · For the life you want to live.</span>
@@ -504,8 +600,8 @@ export function V2App() {
             <div>
               <Label>A thoughtful beginning</Label>
               <p>
-                Education, health context, and everyday resources. Together in one
-                place.
+                Education, health context, and everyday resources. Together in
+                one place.
               </p>
               <PLink to="/compare">Explore the five styles</PLink>
             </div>
@@ -803,7 +899,7 @@ const measurementGuides = [
 ];
 function Knowledge() {
   const [p, setP] = useSearchParams(),
-    { saved } = useApp();
+    { saved, v3 } = useApp();
   const q = p.get("q") || "",
     topic = p.get("topic") || "All topics",
     format = p.get("format") || "All formats";
@@ -812,6 +908,9 @@ function Knowledge() {
     .replaceAll("dexa", "dxa")
     .replaceAll("ldl cholesterol", "ldl")
     .replaceAll("vo2", "vo₂");
+  const measureQuery = v3
+    ? normalized.replace(/vo₂\s*max/g, "vo₂").trim()
+    : normalized;
   const matching = articles.filter(
     (a) =>
       (topic === "All topics" || topicFor(a.slug) === topic) &&
@@ -826,10 +925,10 @@ function Knowledge() {
     (a) =>
       (topic === "All topics" || topic === a.topic) &&
       (format === "All formats" || format === "Measurement explainer") &&
-      !p.get("saved") &&
+      (!p.get("saved") || (v3 && saved.includes(a.slug))) &&
       `${a.title} ${a.topic} ${a.ids.join(" ")}`
         .toLowerCase()
-        .includes(normalized),
+        .includes(measureQuery),
   );
   function filter(k: string, v: string) {
     const next = new URLSearchParams(p);
@@ -893,12 +992,16 @@ function Knowledge() {
       </div>
       <div className="p-section-row p-results-count">
         <p>
-          {matching.length + mg.length} guides · Browse by subject, at your own
-          pace.
+          {matching.length + mg.length}{" "}
+          {v3
+            ? matching.length + mg.length === 1
+              ? "guide"
+              : "guides"
+            : "guides · Browse by subject, at your own pace."}
         </p>
         <button
           className="p-text-link"
-          onClick={() => setP({ kit: useKitValue(p) })}
+          onClick={() => setP(v3 ? {} : { kit: useKitValue(p) })}
         >
           Clear filters
         </button>
@@ -945,8 +1048,28 @@ function Knowledge() {
 function useKitValue(p: URLSearchParams) {
   return p.get("kit") || "coast";
 }
+function SaveGuide({ slug }: { slug: string }) {
+  const { saved, toggleSave } = useApp();
+  const active = saved.includes(slug);
+  return (
+    <button
+      className="v3-save"
+      aria-pressed={active}
+      onClick={() => toggleSave(slug)}
+    >
+      <Bookmark
+        size={17}
+        fill={active ? "currentColor" : "none"}
+        aria-hidden="true"
+      />
+      {active ? "Saved" : "Save guide"}
+    </button>
+  );
+}
+
 function Guide() {
   const { slug } = useParams();
+  const { v3 } = useApp();
   const a = articles.find((a) => a.slug === slug),
     mg = measurementGuides.find((v) => v.slug === slug);
   if (mg) return <MeasurementGuide guide={mg} />;
@@ -966,6 +1089,7 @@ function Guide() {
         ]}
       />
       <div className="p-guide-title">
+        {v3 && <SaveGuide slug={a.slug} />}
         <Label>
           {topicFor(a.slug)} · {a.minutes} minute read
         </Label>
@@ -1070,41 +1194,78 @@ function Guide() {
               kind={a.slug === "numeri-narrant" ? "dexa" : "blood-tests"}
             />
           )}
-          <div className="p-next">
-            <Label>A useful next step</Label>
-            <h3>
-              {a.slug === "numeri-narrant"
-                ? "See what a sample DXA report contains"
-                : a.slug === "inter-omnia"
-                  ? "Put a blood result in context"
-                  : "Continue with a related question"}
-            </h3>
-            <ButtonLink
-              to={
-                a.slug === "numeri-narrant"
-                  ? "/my-health/dexa"
+          {v3 ? (
+            <ArticleNext slug={a.slug} />
+          ) : (
+            <div className="p-next">
+              <Label>A useful next step</Label>
+              <h3>
+                {a.slug === "numeri-narrant"
+                  ? "See what a sample DXA report contains"
                   : a.slug === "inter-omnia"
-                    ? "/my-health/blood-tests"
-                    : "/learn?topic=" + encodeURIComponent(topicFor(a.slug))
-              }
-            >
-              {a.slug === "numeri-narrant"
-                ? "View sample DXA results"
-                : a.slug === "inter-omnia"
-                  ? "View sample blood biomarkers"
-                  : "Explore " + topicFor(a.slug).toLowerCase()}
-            </ButtonLink>
-          </div>
+                    ? "Put a blood result in context"
+                    : "Continue with a related question"}
+              </h3>
+              <ButtonLink
+                to={
+                  a.slug === "numeri-narrant"
+                    ? "/my-health/dexa"
+                    : a.slug === "inter-omnia"
+                      ? "/my-health/blood-tests"
+                      : "/learn?topic=" + encodeURIComponent(topicFor(a.slug))
+                }
+              >
+                {a.slug === "numeri-narrant"
+                  ? "View sample DXA results"
+                  : a.slug === "inter-omnia"
+                    ? "View sample blood biomarkers"
+                    : "Explore " + topicFor(a.slug).toLowerCase()}
+              </ButtonLink>
+            </div>
+          )}
         </article>
       </div>
     </div>
   );
 }
+function ArticleNext({ slug }: { slug: string }) {
+  const origin = useReportOrigin();
+  const next: Record<string, [string, string]> = {
+    "parva-initia": ["Read the VO₂ guide", "/learn/vo2-peak"],
+    "numeri-narrant": ["View sample DEXA results", "/my-health/dexa"],
+    "inter-omnia": ["View sample blood results", "/my-health/blood-tests"],
+    "ars-vivendi": ["Explore a sample report", "/my-health"],
+    "quotidie-bene": ["Explore local food options", "/resources/food"],
+    "novum-iter": [
+      "Find a primary care practice",
+      "/find-care?type=Primary+care",
+    ],
+    "vita-per-annos": ["Explore Your Pillars of Health", "/stack"],
+    "quietis-spatium": ["Read about evening routines", "/learn/tempus-leniter"],
+    "tempus-leniter": [
+      "Prepare for a conversation about sleep",
+      "/learn/novum-iter",
+    ],
+  };
+  const [label, to] = next[slug] || [
+    "Explore local movement options",
+    "/resources/movement",
+  ];
+  return (
+    <div className="p-next">
+      <Label>Next step</Label>
+      {origin ? <ReturnLink /> : <ButtonLink to={to}>{label}</ButtonLink>}
+    </div>
+  );
+}
+
 function MeasurementGuide({
   guide: g,
 }: {
   guide: (typeof measurementGuides)[number];
 }) {
+  const { v3 } = useApp();
+  const origin = useReportOrigin();
   const list = measures.filter((m) => g.ids.includes(m.id));
   return (
     <div className="p-container p-page">
@@ -1112,6 +1273,7 @@ function MeasurementGuide({
         items={[{ label: "Health Library", to: "/learn" }, { label: g.topic }]}
       />
       <div className="p-guide-title">
+        {v3 && <SaveGuide slug={g.slug} />}
         <Label>Measurement explainer</Label>
         <h1>{g.title}</h1>
         <p>
@@ -1195,18 +1357,30 @@ function MeasurementGuide({
             </p>
           </section>
           <AssessmentLink kind={list[0].kind} />
-          <div className="p-next">
-            <Label>See it in context</Label>
-            <h3>See the full report.</h3>
-            <ButtonLink
-              to={"/my-health/" + list[0].kind + "?metric=" + list[0].id}
-            >
-              View sample{" "}
-              {list[0].kind === "vo2-max"
-                ? "fitness results"
-                : "blood biomarkers"}
-            </ButtonLink>
-          </div>
+          {v3 && origin ? (
+            <div className="p-next">
+              <Label>Discuss the result</Label>
+              <h3>Bring your questions to a clinician.</h3>
+              <ButtonLink
+                to={"/find-care?type=Primary+care&assessment=" + list[0].kind}
+              >
+                Find primary care
+              </ButtonLink>
+            </div>
+          ) : (
+            <div className="p-next">
+              <Label>See it in context</Label>
+              <h3>See the full report.</h3>
+              <ButtonLink
+                to={"/my-health/" + list[0].kind + "?metric=" + list[0].id}
+              >
+                View sample{" "}
+                {list[0].kind === "vo2-max"
+                  ? "fitness results"
+                  : "blood biomarkers"}
+              </ButtonLink>
+            </div>
+          )}
         </article>
       </div>
     </div>
@@ -1401,6 +1575,7 @@ function Trend({
   measure: Measure;
   points: { date: string; value: number }[];
 }) {
+  const { v3 } = useApp();
   const lo = Math.min(...points.map((p) => p.value)),
     hi = Math.max(...points.map((p) => p.value)),
     pad = Math.max((hi - lo) * 0.5, Math.abs(hi) * 0.04, 0.1);
@@ -1415,7 +1590,9 @@ function Trend({
         <h3>
           {points.length === 1
             ? "Imported measurement"
-            : "Your measurements over time"}
+            : v3
+              ? "Sample measurements over time"
+              : "Your measurements over time"}
         </h3>
         <span className="p-small">{m.unit}</span>
       </div>
@@ -1496,24 +1673,45 @@ function Trend({
 }
 function Results() {
   const { type } = useParams(),
-    { profile, reports } = useApp();
+    { profile, reports, v3 } = useApp();
+  const { state } = useLocation();
   const [p, setP] = useSearchParams();
   const [explain, setExplain] = useState(false);
   if (!["blood-tests", "dexa", "vo2-max"].includes(type || ""))
     return <Missing />;
   const kind = type as Kind;
+  // A sample import can share a date with the built-in example. Keep the
+  // two histories distinct so a file can never replace a membership example.
+  const showImport = v3 && p.get("imported") === "1";
   const dateList = Array.from(
     new Set([
-      ...dates,
-      ...reports.filter((r) => r.type === kind).map((r) => r.date),
+      ...(showImport ? [] : dates),
+      ...reports
+        .filter((r) => r.type === kind && (!v3 || showImport))
+        .map((r) => r.date),
     ]),
   ).sort();
+  if (
+    !dateList.length ||
+    (showImport && p.has("date") && !dateList.includes(p.get("date")!))
+  )
+    return (
+      <div className="p-container p-page p-empty">
+        <h1>This imported sample is unavailable.</h1>
+        <p>Imported files stay in the tab where you opened them.</p>
+        <ButtonLink to="/my-health/import">Import a sample report</ButtonLink>
+        <ButtonLink to="/my-health" secondary>
+          Explore sample results
+        </ButtonLink>
+      </div>
+    );
   const date = dateList.includes(p.get("date") || "")
     ? p.get("date")!
     : dateList.at(-1)!;
-  const imported = reports
-    .filter((r) => r.type === kind && r.date === date)
-    .at(-1);
+  const imported =
+    v3 && !showImport
+      ? undefined
+      : reports.filter((r) => r.type === kind && r.date === date).at(-1);
   const all = measures.filter(
     (m) =>
       m.kind === kind &&
@@ -1532,40 +1730,52 @@ function Results() {
   const points = imported
     ? [{ date, value: val }]
     : dates.map((date, i) => ({ date, value: m.values[i] }));
-  const age = ageAt(profile.birthdate, date);
+  const age = v3 && imported ? null : ageAt(profile.birthdate, date);
   const clinical = glucoseContext(m.id, val);
   const peer = illustrativePeer(m.id, age, profile.sex, !!imported);
   const delta = peer ? val - peer.median : 0;
   const sinceFirst = val - points[0].value;
+  const guide =
+    kind === "dexa"
+      ? "numeri-narrant"
+      : measurementGuides.find((g) => g.ids.includes(m.id))?.slug;
+  const previous = !imported && di > 0 ? points[di - 1] : null;
+  const sampleName = profile.name || "Jo Ann";
   function update(key: string, value: string) {
     const next = new URLSearchParams(p);
     next.set(key, value);
-    setP(next, { preventScrollReset: true });
+    setP(next, { preventScrollReset: true, state: v3 ? state : undefined });
   }
   return (
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Your Biomarkers", to: "/my-health" },
-          { label: biomarkerLabels[kind] },
+          { label: v3 ? "Results" : "Your Biomarkers", to: "/my-health" },
+          { label: v3 ? reportNames[kind] : biomarkerLabels[kind] },
         ]}
       />
-      <SampleNote />
+      {!v3 && <SampleNote />}
       <Intro
         eyebrow={
-          kind === "blood-tests"
-            ? "Your sample blood-test report"
-            : kind === "dexa"
-              ? "Your sample imaging report"
-              : "Your sample exercise-test report"
+          v3
+            ? imported
+              ? "Imported sample · " + source
+              : "Fictional sample · " + sampleName
+            : kind === "blood-tests"
+              ? "Your sample blood-test report"
+              : kind === "dexa"
+                ? "Your sample imaging report"
+                : "Your sample exercise-test report"
         }
-        title={biomarkerLabels[kind]}
+        title={v3 ? reportNames[kind] + " results" : biomarkerLabels[kind]}
         description={
-          kind === "blood-tests"
-            ? "A clear view of what was measured, with interpretation kept in context."
-            : kind === "dexa"
-              ? "Body composition and site-specific bone density answer different questions."
-              : "Measured oxygen consumption, with the test method kept in view."
+          v3
+            ? ""
+            : kind === "blood-tests"
+              ? "A clear view of what was measured, with interpretation kept in context."
+              : kind === "dexa"
+                ? "Body composition and site-specific bone density answer different questions."
+                : "Measured oxygen consumption, with the test method kept in view."
         }
         action={
           <label className="p-field">
@@ -1584,6 +1794,21 @@ function Results() {
           </label>
         }
       />
+      {v3 && all.length > 1 && (
+        <label className="p-field v3-mobile-measure">
+          Measurement
+          <select
+            value={m.id}
+            onChange={(e) => update("metric", e.target.value)}
+          >
+            {all.map((row) => (
+              <option value={row.id} key={row.id}>
+                {row.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <div className="p-report-layout">
         <aside className="p-measure-list">
           <Label>Measurements</Label>
@@ -1616,7 +1841,11 @@ function Results() {
             <div className="p-section-row">
               <Label>{m.group}</Label>
               <span className="p-tag">
-                {imported ? "Imported demo data" : "Recorded result"}
+                {imported
+                  ? "Imported demo data"
+                  : v3
+                    ? displayDate(date)
+                    : "Recorded result"}
               </span>
             </div>
             <h2>{m.name}</h2>
@@ -1624,14 +1853,35 @@ function Results() {
               {val.toFixed(precision)}
               <small>{m.unit}</small>
             </div>
+            {v3 && previous && (
+              <p className="v3-prior">
+                Previously{" "}
+                <strong>
+                  {previous.value.toFixed(precision)} {m.unit}
+                </strong>{" "}
+                on {displayDate(previous.date)}
+              </p>
+            )}
             <p>{m.definition}</p>
-            <AssessmentLink kind={kind} compact />
+            {v3 && guide && (
+              <PLink className="v3-read p-text-link" to={"/learn/" + guide}>
+                {kind === "dexa"
+                  ? "Read the DEXA guide"
+                  : kind === "vo2-max"
+                    ? "Read the VO₂ guide"
+                    : m.group === "Lipids"
+                      ? "Read the LDL guide"
+                      : "Read the blood sugar guide"}
+              </PLink>
+            )}
+            {!v3 && <AssessmentLink kind={kind} compact />}
             <button
               className="p-text-link p-explain"
               onClick={() => setExplain(true)}
             >
               What does this mean?
             </button>
+            {v3 && <Trend measure={{ ...m, precision }} points={points} />}
             <div className="p-result-provenance">
               <span>
                 {displayDate(date)} · Age at measurement:{" "}
@@ -1640,7 +1890,8 @@ function Results() {
               <span>Source: {source}</span>
               <span>Method: {method}</span>
             </div>
-            <Trend measure={{ ...m, precision }} points={points} />
+            {!v3 && <Trend measure={{ ...m, precision }} points={points} />}
+            {v3 && <AssessmentLink kind={kind} compact />}
             {imported && (
               <p className="p-small">
                 The imported result is shown separately. Method comparability to
@@ -1679,7 +1930,9 @@ function Results() {
               <Label>Illustrative peer comparison</Label>
               <h3>
                 {peer
-                  ? "Your number, in company."
+                  ? v3
+                    ? "How the sample compares"
+                    : "Your number, in company."
                   : "Choose a compatible comparison."}
               </h3>
               {peer ? (
@@ -1690,7 +1943,7 @@ function Results() {
                   </p>
                   <div className="p-peer-stats">
                     <div>
-                      <span>Your result</span>
+                      <span>{v3 ? "Sample result" : "Your result"}</span>
                       <strong>
                         {val.toFixed(precision)} <small>{m.unit}</small>
                       </strong>
@@ -1711,11 +1964,19 @@ function Results() {
                   <p>
                     Invented middle 50% of peers: {peer.band[0]}–{peer.band[1]}{" "}
                     {m.unit}.{" "}
-                    {val < peer.band[0]
-                      ? "Your result sits below this illustrative band."
-                      : val > peer.band[1]
-                        ? "Your result sits above this illustrative band."
-                        : "Your result sits within this illustrative band."}{" "}
+                    {v3
+                      ? "The sample sits " +
+                        (val < peer.band[0]
+                          ? "below"
+                          : val > peer.band[1]
+                            ? "above"
+                            : "within") +
+                        " this illustrative band."
+                      : val < peer.band[0]
+                        ? "Your result sits below this illustrative band."
+                        : val > peer.band[1]
+                          ? "Your result sits above this illustrative band."
+                          : "Your result sits within this illustrative band."}{" "}
                     Higher or lower does not automatically mean healthier.
                   </p>
                 </>
@@ -1730,8 +1991,14 @@ function Results() {
             </article>
           </section>
           <section className="p-personal-context">
-            <Label>Your personal context</Label>
-            <h3>What this means for you, {profile.name}.</h3>
+            <Label>{v3 ? "Sample context" : "Your personal context"}</Label>
+            <h3>
+              {v3
+                ? imported
+                  ? "About this imported sample"
+                  : "What this means for " + sampleName
+                : "What this means for you, " + profile.name + "."}
+            </h3>
             {peer && (
               <div className="p-personal-story">
                 <p className="p-small">
@@ -1740,53 +2007,72 @@ function Results() {
                   </strong>
                 </p>
                 <p>
-                  At {age}, with a goal to “{profile.goals},” your result is one
-                  part of a bigger story.{" "}
+                  {v3 ? (
+                    sampleName + "’s goal is to “" + profile.goals + ".” "
+                  ) : (
+                    <>
+                      At {age}, with a goal to “{profile.goals},” your result is
+                      one part of a bigger story.{" "}
+                    </>
+                  )}
                   {Math.abs(sinceFirst) < 0.00001
                     ? "This is the first measurement in the displayed sample history."
-                    : `Compared with ${displayDate(points[0].date)}, your ${m.name} is ${Math.abs(sinceFirst).toFixed(m.precision ?? 0)} ${m.unit} ${sinceFirst > 0 ? "higher" : "lower"}.`}
+                    : `Compared with ${displayDate(points[0].date)}, ${v3 ? "the sample" : "your"} ${m.name} is ${Math.abs(sinceFirst).toFixed(m.precision ?? 0)} ${m.unit} ${sinceFirst > 0 ? "higher" : "lower"}.`}
                 </p>
-                <p>{peer.meaning}</p>
+                {v3 ? (
+                  <div>
+                    <strong>Example feedback for {sampleName}</strong>
+                    <p>“{peer.meaning}”</p>
+                  </div>
+                ) : (
+                  <p>{peer.meaning}</p>
+                )}
                 <div className="p-personal-facts">
                   <div>
-                    <strong>Your movement</strong>
+                    <strong>{v3 ? "Movement" : "Your movement"}</strong>
                     <p>{profile.activity}</p>
                   </div>
                   <div>
-                    <strong>Your recovery</strong>
+                    <strong>{v3 ? "Recovery" : "Your recovery"}</strong>
                     <p>{profile.sleep}</p>
                   </div>
                 </div>
                 <p className="p-small">
                   Self-described ancestry: {profile.ancestry || "not entered"}.
                   The invented comparison is matched on age and sex only.
-                  Ancestry does not adjust your result or set a health target
-                  here.
+                  Ancestry does not adjust {v3 ? "the sample" : "your result"}{" "}
+                  or set a health target here.
                 </p>
               </div>
             )}
             <p>{m.limits}</p>
-            {kind === "dexa" && ["tscore", "zscore", "bmd"].includes(m.id) && (
-              <p>
-                Reported menopause context: {profile.menopause.toLowerCase()}.{" "}
-                {profile.menopause === "Postmenopausal"
-                  ? "ISCD generally prefers T-scores in postmenopausal women. This demo still leaves diagnosis to a clinician."
-                  : "A diagnostic T-score classification is not applied. Z-scores are generally preferred before menopause; applicability requires the clinical context."}
-              </p>
+            {(!v3 || !imported) &&
+              kind === "dexa" &&
+              ["tscore", "zscore", "bmd"].includes(m.id) && (
+                <p>
+                  Reported menopause context: {profile.menopause.toLowerCase()}.{" "}
+                  {profile.menopause === "Postmenopausal"
+                    ? "ISCD generally prefers T-scores in postmenopausal women. This demo still leaves diagnosis to a clinician."
+                    : "A diagnostic T-score classification is not applied. Z-scores are generally preferred before menopause; applicability requires the clinical context."}
+                </p>
+              )}
+            {(!v3 || !imported) && (
+              <>
+                <p>
+                  {profile.medicines === "Unknown"
+                    ? "Medicine and supplement history is unknown."
+                    : `Reported medicines and supplements: ${profile.medicines}. Review their relevance with a clinician.`}{" "}
+                  {profile.family === "Unknown"
+                    ? "Relevant family history is also unknown."
+                    : ""}
+                </p>
+                <p className="p-small">
+                  Age at this measurement: {age ?? "unknown"}. Profile details
+                  inform these explanations; they do not alter the recorded
+                  value or create an adjusted threshold.
+                </p>
+              </>
             )}
-            <p>
-              {profile.medicines === "Unknown"
-                ? "Medicine and supplement history is unknown."
-                : `Reported medicines and supplements: ${profile.medicines}. Review their relevance with a clinician.`}{" "}
-              {profile.family === "Unknown"
-                ? "Relevant family history is also unknown."
-                : ""}
-            </p>
-            <p className="p-small">
-              Age at this measurement: {age ?? "unknown"}. Profile details
-              inform these explanations; they do not alter the recorded value or
-              create an adjusted threshold.
-            </p>
             <div className="p-question">
               <strong>A question to bring</strong>
               <p>
@@ -1800,16 +2086,18 @@ function Results() {
               <PLink
                 className="p-text-link"
                 to={
-                  kind === "vo2-max"
-                    ? "/learn/vo2-peak"
-                    : kind === "dexa"
-                      ? "/learn/numeri-narrant"
-                      : m.group === "Glucose regulation"
-                        ? "/learn/a1c-and-glucose"
-                        : "/learn/ldl-cholesterol"
+                  v3
+                    ? "/my-health/profile"
+                    : kind === "vo2-max"
+                      ? "/learn/vo2-peak"
+                      : kind === "dexa"
+                        ? "/learn/numeri-narrant"
+                        : m.group === "Glucose regulation"
+                          ? "/learn/a1c-and-glucose"
+                          : "/learn/ldl-cholesterol"
                 }
               >
-                Read the related explainer
+                {v3 ? "View sample profile" : "Read the related explainer"}
               </PLink>
               <PLink
                 className="p-text-link"
@@ -1817,7 +2105,8 @@ function Results() {
                   "/find-care?type=" +
                   encodeURIComponent(
                     kind === "vo2-max" ? "Physical therapy" : "Primary care",
-                  )
+                  ) +
+                  (v3 ? "&assessment=" + kind : "")
                 }
               >
                 Find relevant care
@@ -1832,7 +2121,7 @@ function Results() {
           <p>{m.definition}</p>
           <h3>Keep in mind</h3>
           <p>{m.limits}</p>
-          <h3>About your reference</h3>
+          <h3>{v3 ? "About the reference" : "About your reference"}</h3>
           <p>
             {clinical ||
               "No report-specific reference interval is available here. An in-range value cannot guarantee good health, and an out-of-range result does not alone establish a diagnosis."}
@@ -1855,7 +2144,7 @@ function Results() {
   );
 }
 function ProfilePage() {
-  const { profile, setProfile } = useApp();
+  const { profile, setProfile, v3 } = useApp();
   const [status, setStatus] = useState("");
   function field(
     key: keyof Profile,
@@ -1892,14 +2181,18 @@ function ProfilePage() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Your Biomarkers", to: "/my-health" },
-          { label: "Your profile" },
+          { label: v3 ? "Results" : "Your Biomarkers", to: "/my-health" },
+          { label: v3 ? "Sample profile" : "Your profile" },
         ]}
       />
       <Intro
-        eyebrow="Your profile"
-        title="A little about Jo Ann."
-        description="The routines, goals and everyday details that make health personal. Your edits stay in this browser tab."
+        eyebrow={v3 ? "Fictional profile" : "Your profile"}
+        title={v3 ? "Sample profile" : "A little about Jo Ann."}
+        description={
+          v3
+            ? "Use fictional details only. Edits stay in this browser tab."
+            : "The routines, goals and everyday details that make health personal. Your edits stay in this browser tab."
+        }
       />
       <section className="p-surface p-member-story">
         <div>
@@ -2027,7 +2320,11 @@ function ProfilePage() {
           </div>
         </details>
         <details className="p-surface">
-          <summary>Your everyday life & discovery preferences</summary>
+          <summary>
+            {v3
+              ? "Sample routines and preferences"
+              : "Your everyday life & discovery preferences"}
+          </summary>
           <div className="p-form-grid">
             {field(
               "diet",
@@ -2058,7 +2355,7 @@ function ProfilePage() {
             Save profile
           </button>
           <ButtonLink secondary to="/my-health">
-            Return to Your Biomarkers
+            {v3 ? "Return to results" : "Return to Your Biomarkers"}
           </ButtonLink>
           <span role="status">{status}</span>
         </div>
@@ -2067,11 +2364,19 @@ function ProfilePage() {
   );
 }
 function ImportPage() {
-  const { draft, setDraft, reports, setReports, kit } = useApp();
+  const { draft, setDraft, reports, setReports, kit, v3 } = useApp();
   const [error, setError] = useState(""),
     [filename, setFilename] = useState(""),
     [kind, setKind] = useState<Kind>("blood-tests");
   const navigate = useNavigate();
+  const reviewHeading = useRef<HTMLHeadingElement>(null);
+  const showReview = v3 && !!draft;
+  useEffect(() => {
+    if (showReview && reviewHeading.current) {
+      reviewHeading.current.focus({ preventScroll: true });
+      reviewHeading.current.scrollIntoView({ block: "start" });
+    }
+  }, [showReview]);
   const errors = draft ? reportErrors(draft) : [];
   async function readFile(file: File | undefined) {
     setError("");
@@ -2109,7 +2414,9 @@ function ImportPage() {
       ]);
       setDraft(null);
       navigate(
-        `/v2/my-health/${verified.type}?date=${verified.date}&kit=${kit}`,
+        v3
+          ? importedReportPath(verified)
+          : `/v2/my-health/${verified.type}?date=${verified.date}&kit=${kit}`,
       );
     } catch (e) {
       setError((e as Error).message);
@@ -2119,14 +2426,18 @@ function ImportPage() {
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Your Biomarkers", to: "/my-health" },
+          { label: v3 ? "Results" : "Your Biomarkers", to: "/my-health" },
           { label: "Import report" },
         ]}
       />
       <Intro
-        eyebrow="Bring the details together"
-        title="A report, reviewed by you."
-        description="Choose a structured report, review its measurements, then add it to your dashboard."
+        eyebrow={v3 ? "Sample data only" : "Bring the details together"}
+        title={v3 ? "Import a sample report" : "A report, reviewed by you."}
+        description={
+          v3
+            ? "Use a supplied example or choose a sample JSON file. Review each measurement before adding it to this tab."
+            : "Choose a structured report, review its measurements, then add it to your dashboard."
+        }
       />
       <div className="p-import-layout">
         <div>
@@ -2134,8 +2445,8 @@ function ImportPage() {
             <Upload size={30} strokeWidth={1.3} />
             <h2>Choose a report</h2>
             <p>
-              JSON reports, up to 1 MB. Blood work, body composition, and fitness
-              results are supported.
+              JSON reports, up to 1 MB. Blood work, body composition, and
+              fitness results are supported.
             </p>
             <label className="p-button p-file-input">
               Choose JSON file
@@ -2163,11 +2474,13 @@ function ImportPage() {
                 value={kind}
                 onChange={(e) => setKind(e.target.value as Kind)}
               >
-                {Object.entries(biomarkerLabels).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
+                {Object.entries(v3 ? reportNames : biomarkerLabels).map(
+                  ([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ),
+                )}
               </select>
             </label>
             <div className="p-actions">
@@ -2234,7 +2547,9 @@ function ImportPage() {
           ) : (
             <section className="p-surface p-import-review">
               <Label>Review recognized fields</Label>
-              <h2>{biomarkerLabels[draft.type]}</h2>
+              <h2 ref={reviewHeading} tabIndex={v3 ? -1 : undefined}>
+                {v3 ? reportNames[draft.type] : biomarkerLabels[draft.type]}
+              </h2>
               <p className="p-small">
                 The selected file’s own values appear below. Confirm units
                 against the original; changing a unit label does not convert a
@@ -2390,7 +2705,8 @@ function ImportPage() {
           {reports.map((r, i) => (
             <div className="p-section-row p-imported-record" key={i}>
               <p>
-                {biomarkerLabels[r.type]} · {displayDate(r.date)} · {r.source}
+                {v3 ? reportNames[r.type] : biomarkerLabels[r.type]} ·{" "}
+                {displayDate(r.date)} · {r.source}
               </p>
               <button
                 className="p-text-link"
@@ -2405,8 +2721,81 @@ function ImportPage() {
     </div>
   );
 }
+function DirectoryHeader({ testing = false }: { testing?: boolean }) {
+  const { search } = useLocation();
+  const clinicians = (
+    <>
+      <UserRound size={18} aria-hidden="true" /> Clinicians
+    </>
+  );
+  const locations = (
+    <>
+      <MapPin size={18} aria-hidden="true" /> Testing locations
+    </>
+  );
+  return (
+    <>
+      <Breadcrumb
+        items={[{ label: testing ? "Testing locations" : "Find care" }]}
+      />
+      <div className="v3-directory-intro">
+        <Label>Sample directory · Burlington &amp; South Burlington, VT</Label>
+        <h1>{testing ? "Testing locations" : "Find care"}</h1>
+        <p>
+          {testing
+            ? "Compare test methods, visit length and sample fees."
+            : "Compare practices and clinicians, or switch to testing locations for blood work, VO₂ max and DEXA."}
+        </p>
+      </div>
+      <nav className="v3-directory-nav" aria-label="Directory">
+        {testing ? (
+          <PLink to={"/find-care" + search}>{clinicians}</PLink>
+        ) : (
+          <span aria-current="page">{clinicians}</span>
+        )}
+        {testing ? (
+          <span aria-current="page">{locations}</span>
+        ) : (
+          <PLink to={"/resources/testing" + search}>{locations}</PLink>
+        )}
+      </nav>
+    </>
+  );
+}
+function DirectoryFilters({
+  label,
+  options,
+  selected,
+  choose,
+}: {
+  label: string;
+  options: Record<string, string>;
+  selected: string;
+  choose: (value: string) => void;
+}) {
+  return (
+    <div
+      className="p-topic-chips v3-directory-options"
+      role="group"
+      aria-label={label}
+    >
+      {Object.entries(options).map(([value, name]) => (
+        <button
+          key={value}
+          aria-pressed={selected === value}
+          onClick={() => {
+            if (selected !== value) choose(value);
+          }}
+        >
+          {name}
+        </button>
+      ))}
+    </div>
+  );
+}
 function Care() {
-  const { saved, profile } = useApp();
+  const { saved, profile, v3 } = useApp();
+  const { state } = useLocation();
   const [p, setP] = useSearchParams();
   const type = p.get("type") || "All types",
     place = p.get("place") || "All locations",
@@ -2416,7 +2805,11 @@ function Care() {
   function filter(k: string, v: string) {
     const n = new URLSearchParams(p);
     n.set(k, v);
-    setP(n, { replace: true, preventScrollReset: true });
+    setP(n, {
+      replace: true,
+      preventScrollReset: true,
+      state: v3 ? state : undefined,
+    });
   }
   const records = providerRecords.filter(
     (r) =>
@@ -2427,103 +2820,164 @@ function Care() {
       (insurance === "Any insurance status" || r.network === insurance) &&
       (!p.get("saved") || saved.includes("care:" + r.id)),
   );
-  return (
-    <div className="p-container p-page">
-      <Breadcrumb items={[{ label: "Care Directory" }]} />
-      <Intro
-        eyebrow="Care Directory · Vermont"
-        title="Good care starts with a good fit."
-        description="Compare the practical details. Keep a shortlist. Know what to ask before taking the next step."
-      />
-      <div className="p-directory-callout">
-        <MapPin size={22} />
-        <p>
-          Care around Burlington and South Burlington, Vermont. Your profile
-          location: {profile.location || "not provided"}. Compare specialties,
-          approach and the practical details that make a good fit.
-        </p>
-      </div>
-      <PLink
-        className="p-text-link p-testing-directory-link"
-        to="/resources/testing"
-      >
-        Looking for a test? Explore local VO₂, DXA, and blood-work services
-      </PLink>
-      <div className="p-directory-layout">
-        <aside className="p-filter-panel">
-          <div className="p-section-row">
-            <h2>Find your fit</h2>
-            <SlidersHorizontal size={20} />
-          </div>
-          {[
-            {
-              key: "type",
-              label: "Type of care",
-              value: type,
-              options: ["All types", "Primary care", "Physical therapy"],
-            },
-            {
-              key: "place",
-              label: "Location",
-              value: place,
-              options: ["All locations", "Burlington", "South Burlington"],
-            },
-            {
-              key: "format",
-              label: "Visit format",
-              value: format,
-              options: ["Any visit format", "In person", "video"],
-            },
-            {
-              key: "patients",
-              label: "New patients",
-              value: patients,
-              options: [
-                "Any new-patient status",
-                "Accepting inquiries",
-                "Not accepting new patients",
-                "Unknown",
-              ],
-            },
-            {
-              key: "insurance",
-              label: "Insurance information",
-              value: insurance,
-              options: ["Any insurance status", "Unknown", "Not verified"],
-            },
-          ].map((f) => (
-            <label className="p-field" key={f.key}>
-              {f.label}
-              <select
-                aria-label={f.label}
-                value={f.value}
-                onChange={(e) => filter(f.key, e.target.value)}
-              >
-                {f.options.map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
-            </label>
-          ))}
-          <label className="p-checkbox">
-            <input
-              type="checkbox"
-              checked={!!p.get("saved")}
-              onChange={(e) => filter("saved", e.target.checked ? "1" : "")}
-            />
-            My saved shortlist (
-            {saved.filter((v) => v.startsWith("care:")).length})
+  const filters = (
+    <aside className="p-filter-panel">
+      {!v3 && (
+        <div className="p-section-row">
+          <h2>Find your fit</h2>
+          <SlidersHorizontal size={20} />
+        </div>
+      )}
+      {[
+        {
+          key: "type",
+          label: "Type of care",
+          value: type,
+          options: ["All types", "Primary care", "Physical therapy"],
+        },
+        {
+          key: "place",
+          label: "Location",
+          value: place,
+          options: ["All locations", "Burlington", "South Burlington"],
+        },
+        {
+          key: "format",
+          label: "Visit format",
+          value: format,
+          options: ["Any visit format", "In person", "video"],
+        },
+        {
+          key: "patients",
+          label: "New patients",
+          value: patients,
+          options: [
+            "Any new-patient status",
+            "Accepting inquiries",
+            "Not accepting new patients",
+            "Unknown",
+          ],
+        },
+        {
+          key: "insurance",
+          label: "Insurance information",
+          value: insurance,
+          options: ["Any insurance status", "Unknown", "Not verified"],
+        },
+      ]
+        .filter((f) => !v3 || f.key !== "type")
+        .map((f) => (
+          <label className="p-field" key={f.key}>
+            {f.label}
+            <select
+              aria-label={f.label}
+              value={f.value}
+              onChange={(e) => filter(f.key, e.target.value)}
+            >
+              {f.options.map((v) => (
+                <option key={v}>{v}</option>
+              ))}
+            </select>
           </label>
-          <button
-            className="p-text-link"
-            onClick={() => setP({ kit: useKitValue(p) })}
+        ))}
+      <label className="p-checkbox">
+        <input
+          type="checkbox"
+          checked={!!p.get("saved")}
+          onChange={(e) => filter("saved", e.target.checked ? "1" : "")}
+        />
+        My saved shortlist ({saved.filter((v) => v.startsWith("care:")).length})
+      </label>
+      <button
+        className="p-text-link"
+        onClick={() => {
+          if (!v3) return setP({ kit: useKitValue(p) });
+          const next = new URLSearchParams(p);
+          for (const key of [
+            "type",
+            "place",
+            "format",
+            "patients",
+            "insurance",
+            "saved",
+          ])
+            next.delete(key);
+          setP(next, { state });
+        }}
+      >
+        Clear filters
+      </button>
+    </aside>
+  );
+  const activeFilters = [
+    place !== "All locations",
+    format !== "Any visit format",
+    patients !== "Any new-patient status",
+    insurance !== "Any insurance status",
+    !!p.get("saved"),
+  ].filter(Boolean).length;
+  return (
+    <div
+      className={v3 ? "p-container p-page v3-directory" : "p-container p-page"}
+    >
+      {v3 ? (
+        <>
+          <DirectoryHeader />
+          <DirectoryFilters
+            label="Type of care"
+            selected={type}
+            options={{
+              "All types": "All care",
+              "Primary care": "Primary care",
+              "Physical therapy": "Physical therapy",
+            }}
+            choose={(value) => filter("type", value)}
+          />
+        </>
+      ) : (
+        <>
+          <Breadcrumb items={[{ label: "Care Directory" }]} />
+          <Intro
+            eyebrow="Care Directory · Vermont"
+            title="Good care starts with a good fit."
+            description="Compare the practical details. Keep a shortlist. Know what to ask before taking the next step."
+          />
+          <div className="p-directory-callout">
+            <MapPin size={22} />
+            <p>
+              Care around Burlington and South Burlington, Vermont. Your profile
+              location: {profile.location || "not provided"}. Compare
+              specialties, approach and the practical details that make a good
+              fit.
+            </p>
+          </div>
+          <PLink
+            className="p-text-link p-testing-directory-link"
+            to="/resources/testing"
           >
-            Clear filters
-          </button>
-        </aside>
+            Looking for a test? Explore local VO₂, DXA, and blood-work services
+          </PLink>
+        </>
+      )}
+      <div className="p-directory-layout">
+        {v3 ? (
+          <details className="v3-directory-more">
+            <summary>
+              <SlidersHorizontal size={17} aria-hidden="true" />
+              More filters{activeFilters > 0 && " (" + activeFilters + ")"}
+              <ChevronDown size={16} aria-hidden="true" />
+            </summary>
+            {filters}
+          </details>
+        ) : (
+          filters
+        )}
         <div>
           <div className="p-results-count">
-            <p>{records.length} care options</p>
+            <p role={v3 ? "status" : undefined}>
+              {records.length}{" "}
+              {v3 && records.length === 1 ? "care option" : "care options"}
+            </p>
           </div>
           <div className="p-directory-cards">
             {records.map((r) => (
@@ -2549,7 +3003,9 @@ function ProviderCard({
 }: {
   record: (typeof providerRecords)[number];
 }) {
-  const { saved, toggleSave } = useApp();
+  const { saved, toggleSave, v3 } = useApp();
+  const { search } = useLocation();
+  const details = "/find-care/" + r.id + (v3 ? search : "");
   return (
     <article className="p-surface p-provider-card">
       <div className="p-provider-top">
@@ -2559,7 +3015,7 @@ function ProviderCard({
         <div>
           <Label>{r.type}</Label>
           <h2>
-            <PLink to={"/find-care/" + r.id}>{r.name}</PLink>
+            <PLink to={details}>{r.name}</PLink>
           </h2>
           <p>
             {r.role} · {r.place}, VT
@@ -2585,7 +3041,7 @@ function ProviderCard({
         <span>New patients: {r.patients.toLowerCase()}</span>
         <span>Plan network: {r.network.toLowerCase()}</span>
       </div>
-      <PLink className="p-text-link" to={"/find-care/" + r.id}>
+      <PLink className="p-text-link" to={details}>
         View {r.role.includes("practice") ? "practice" : "professional"} details
       </PLink>
     </article>
@@ -2594,18 +3050,22 @@ function ProviderCard({
 function CareDetail() {
   const { id } = useParams(),
     r = providerRecords.find((r) => r.id === id),
-    { profile, saved, toggleSave } = useApp();
+    { profile, saved, toggleSave, v3 } = useApp();
+  const { search } = useLocation();
   if (!r) return <Missing />;
   return (
     <div className="p-container p-page">
       <Breadcrumb
         items={[
-          { label: "Care Directory", to: "/find-care" },
+          {
+            label: v3 ? "Find care" : "Care Directory",
+            to: "/find-care" + (v3 ? search : ""),
+          },
           { label: r.name },
         ]}
       />
       <Intro
-        eyebrow={r.role}
+        eyebrow={v3 ? "Sample listing · " + r.role : r.role}
         title={r.name}
         description={r.description}
         action={
@@ -2620,8 +3080,17 @@ function CareDetail() {
           </button>
         }
       />
-      <div className="p-stack-profile-action">
+      <div
+        className={
+          v3 ? "p-stack-profile-action p-actions" : "p-stack-profile-action"
+        }
+      >
         <StackButton id={"care:" + r.id} />
+        {v3 && (
+          <PLink className="p-text-link" to={"/resources/testing" + search}>
+            Testing locations
+          </PLink>
+        )}
       </div>
       <div className="p-profile-facts">
         <span>
@@ -2720,9 +3189,10 @@ function CareDetail() {
             <Label>Plan details matter</Label>
             <h2>Insurance: {r.network.toLowerCase()}</h2>
             <p>
-              {profile.insurance
-                ? `Your entered plan: ${profile.insurance}.`
-                : "Add your exact plan and network to your profile to keep them close at hand."}{" "}
+              {!v3 &&
+                (profile.insurance
+                  ? `Your entered plan: ${profile.insurance}. `
+                  : "Add your exact plan and network to your profile to keep them close at hand. ")}
               An insurer name alone does not establish participation in a
               particular network.
             </p>
@@ -2748,9 +3218,15 @@ function CareDetail() {
               <li>Bring your medicine list and any outside reports.</li>
               <li>Ask what a membership includes if the practice uses one.</li>
             </ul>
-            <PLink className="p-text-link" to="/find-care?saved=1">
-              Review your saved shortlist
-            </PLink>
+            {v3 && !saved.some((id) => id.startsWith("care:")) ? (
+              <PLink className="p-text-link" to={"/find-care" + search}>
+                Compare other care options
+              </PLink>
+            ) : (
+              <PLink className="p-text-link" to="/find-care?saved=1">
+                Review your saved shortlist
+              </PLink>
+            )}
           </div>
         </aside>
       </div>
@@ -2764,6 +3240,7 @@ function AssessmentLink({
   kind: Kind;
   compact?: boolean;
 }) {
+  const { v3 } = useApp();
   const offer = testingTypes[kind];
   return (
     <aside
@@ -2778,7 +3255,12 @@ function AssessmentLink({
           className="p-text-link"
           to={"/resources/testing?assessment=" + kind}
         >
-          Find local {kind === "blood-tests" ? "blood work" : offer.name}{" "}
+          Find local{" "}
+          {kind === "blood-tests"
+            ? "blood work"
+            : v3 && kind === "dexa"
+              ? "DEXA scans"
+              : offer.name}{" "}
           <span aria-hidden="true">→</span>
         </PLink>
       </div>
@@ -2787,57 +3269,83 @@ function AssessmentLink({
 }
 function TestingIndex() {
   const [p, setP] = useSearchParams();
-  const { profile } = useApp();
+  const { profile, v3 } = useApp();
+  const { state } = useLocation();
   const selection = p.get("assessment") || "all";
-  const selected = selection in testingTypes ? (selection as Kind) : "all";
+  const selected = Object.hasOwn(testingTypes, selection)
+    ? (selection as Kind)
+    : "all";
   const visible = testingResources.filter(
     (r) => selected === "all" || r.type === selected,
   );
+  function selectTest(value: string) {
+    const next = new URLSearchParams(p);
+    next.set("assessment", value);
+    setP(next, { preventScrollReset: true, state: v3 ? state : undefined });
+  }
   return (
-    <div className="p-container p-page">
-      <Breadcrumb
-        items={[
-          { label: "Healthy Living Resources", to: "/resources" },
-          { label: "Local Health Testing" },
-        ]}
-      />
-      <Intro
-        eyebrow="A fresh measurement, a clearer conversation"
-        title="Health testing, close to home."
-        description="Find a place for your next assessment. Compare what is measured, how the visit works, and the questions to ask before you book."
-      />
-      <div className="p-directory-callout">
-        <MapPin size={22} />
-        <p>
-          Burlington & South Burlington, Vermont · Your profile:{" "}
-          {profile.location || "location not entered"}. This preview uses a
-          fixed local directory.
-        </p>
-      </div>
-      <label className="p-field p-testing-filter">
-        Assessment type
-        <select
-          aria-label="Assessment type"
-          value={selected}
-          onChange={(e) => {
-            const n = new URLSearchParams(p);
-            n.set("assessment", e.target.value);
-            setP(n, { preventScrollReset: true });
-          }}
-        >
-          <option value="all">All assessments</option>
-          {Object.entries(testingTypes).map(([key, t]) => (
-            <option key={key} value={key}>
-              {t.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <p className="p-small">
+    <div
+      className={v3 ? "p-container p-page v3-directory" : "p-container p-page"}
+    >
+      {v3 ? (
+        <>
+          <DirectoryHeader testing />
+          <DirectoryFilters
+            label="Assessment type"
+            selected={selected}
+            options={{
+              all: "All tests",
+              "blood-tests": "Blood work",
+              "vo2-max": "VO₂ max",
+              dexa: "DEXA",
+            }}
+            choose={selectTest}
+          />
+        </>
+      ) : (
+        <>
+          <Breadcrumb
+            items={[
+              { label: "Healthy Living Resources", to: "/resources" },
+              { label: "Local Health Testing" },
+            ]}
+          />
+          <Intro
+            eyebrow="A fresh measurement, a clearer conversation"
+            title="Health testing, close to home."
+            description="Find a place for your next assessment. Compare what is measured, how the visit works, and the questions to ask before you book."
+          />
+          <div className="p-directory-callout">
+            <MapPin size={22} />
+            <p>
+              Burlington & South Burlington, Vermont · Your profile:{" "}
+              {profile.location || "location not entered"}. This preview uses a
+              fixed local directory.
+            </p>
+          </div>
+          <label className="p-field p-testing-filter">
+            Assessment type
+            <select
+              aria-label="Assessment type"
+              value={selected}
+              onChange={(e) => selectTest(e.target.value)}
+            >
+              <option value="all">All assessments</option>
+              {Object.entries(testingTypes).map(([key, t]) => (
+                <option key={key} value={key}>
+                  {t.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </>
+      )}
+      <p className="p-small" role={v3 ? "status" : undefined}>
         {visible.length}{" "}
-        {visible.length === 1 ? "local option" : "local options"} · Preview fees
-        below; confirm current pricing, suitability, and availability before a
-        visit.
+        {visible.length === 1 ? "local option" : "local options"} ·{" "}
+        {v3
+          ? "Sample listings only. No appointments are booked here."
+          : "Preview fees below; confirm current pricing, suitability, and availability before a visit."}
       </p>
       <div className="p-testing-cards">
         {visible.map((r) => (
@@ -2886,14 +3394,32 @@ function TestingIndex() {
                 </p>
               </details>
               <div className="p-actions">
-                <PLink className="p-text-link" to={"/my-health/" + r.type}>
-                  Review your current report
+                <PLink
+                  className="p-text-link"
+                  to={
+                    "/my-health/" + r.type + (v3 ? "?date=" + dates.at(-1) : "")
+                  }
+                >
+                  {v3
+                    ? "View a sample " +
+                      (r.type === "vo2-max"
+                        ? "VO₂ max"
+                        : r.type === "dexa"
+                          ? "DEXA"
+                          : "blood") +
+                      " report"
+                    : "Review your current report"}
                 </PLink>
                 <PLink
                   className="p-text-link"
-                  to="/find-care?type=Primary%20care"
+                  to={
+                    "/find-care?type=Primary%20care" +
+                    (v3 ? "&assessment=" + r.type : "")
+                  }
                 >
-                  Discuss timing with a care provider
+                  {v3
+                    ? "Find primary care"
+                    : "Discuss timing with a care provider"}
                 </PLink>
               </div>
             </div>
@@ -3157,7 +3683,7 @@ function SupplementDetail() {
   );
 }
 function FoodIndex() {
-  const { profile } = useApp(),
+  const { profile, v3 } = useApp(),
     [p, setP] = useSearchParams();
   const location = p.get("place") || "All locations",
     delivery = p.get("delivery") || "Any pickup / delivery",
@@ -3228,9 +3754,9 @@ function FoodIndex() {
       </div>
       {profile.allergies && (
         <div className="p-note">
-          Your allergy note: {profile.allergies}. Review each kitchen’s
-          ingredient and preparation details, and confirm cross-contact before
-          choosing.
+          {v3 ? "Sample allergy note" : "Your allergy note"}:{" "}
+          {profile.allergies}. Review each kitchen’s ingredient and preparation
+          details, and confirm cross-contact before choosing.
         </div>
       )}
       <div className="p-card-grid">
@@ -3274,8 +3800,9 @@ function FoodIndex() {
         </div>
       )}
       <p className="p-note">
-        Your profile location: {profile.location || "not provided"}. Currently
-        exploring Burlington and South Burlington.
+        {v3 ? "Sample profile location" : "Your profile location"}:{" "}
+        {profile.location || "not provided"}. Currently exploring Burlington and
+        South Burlington.
       </p>
     </div>
   );
@@ -3700,7 +4227,7 @@ function StackButton({ id }: { id: string }) {
   );
 }
 function StackPage() {
-  const { profile, stackIds, toggleStack, stackNotes, setStackNotes, kit } =
+  const { profile, stackIds, toggleStack, stackNotes, setStackNotes, kit, v3 } =
     useApp();
   const [params, setParams] = useSearchParams();
   const requested = params.get("view"),
@@ -3731,7 +4258,9 @@ function StackPage() {
     <div className="p-container p-page p-stack-page">
       <Breadcrumb items={[{ label: "Your Pillars of Health" }]} />
       <Intro
-        eyebrow="Your life, connected"
+        eyebrow={
+          v3 ? "Fictional example · " + profile.name : "Your life, connected"
+        }
         title="Your Pillars of Health"
         description="The people, places, food, and everyday practices that support the life you want to live. All together, with you at the center."
         action={
@@ -3792,7 +4321,9 @@ function StackPage() {
             </div>
             <h2>{profile.name}</h2>
             <p>{profile.goals}</p>
-            <PLink to="/my-health/profile">Your profile</PLink>
+            <PLink to="/my-health/profile">
+              {v3 ? "Sample profile" : "Your profile"}
+            </PLink>
           </div>
           {stackCategories.map((c, i) => {
             const Icon = stackIcons[c.id],
@@ -4001,7 +4532,9 @@ function StackPage() {
                           </div>
                           <button
                             className="p-icon-button"
-                            aria-label={"Remove " + r.name + " from your pillars"}
+                            aria-label={
+                              "Remove " + r.name + " from your pillars"
+                            }
                             onClick={() => toggleStack(r.id)}
                           >
                             <X size={17} />
@@ -4078,7 +4611,10 @@ function StackPage() {
         </div>
       </section>
       {curating && (
-        <Modal title="Choose what goes in your pillars" close={() => setCurating(false)}>
+        <Modal
+          title="Choose what goes in your pillars"
+          close={() => setCurating(false)}
+        >
           <p>
             Keep the people, places and references that belong in your everyday
             life. Add or remove a resource at any time.

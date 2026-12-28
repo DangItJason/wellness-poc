@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { metadataForPath } from "../src/metadata.ts";
+import { v3Metadata } from "../src/v3/metadata.ts";
 import { v2GroupTitles } from "../src/v2/labels.ts";
 import { BRAND } from "../src/config.ts";
 import { articles } from "../src/data/articles.ts";
@@ -55,6 +56,16 @@ const routes = [
   "primary-care",
   ...articles.map((a) => `learn/${a.slug}`),
 ];
+routes.push(
+  "compare-versions",
+  "v3/saved",
+  ...routes
+    .filter(
+      (path) =>
+        (path === "v2" || path.startsWith("v2/")) && path !== "v2/compare",
+    )
+    .map((path) => "v3" + path.slice(2)),
+);
 const html = await readFile("dist/index.html", "utf8");
 const escape = (value) =>
   value
@@ -64,19 +75,26 @@ const escape = (value) =>
     .replaceAll(">", "&gt;");
 function pageHtml(path) {
   const meta =
-    path === "/v2/membership"
-      ? metadataForPath("/membership")
-      : path.startsWith("/v2")
-        ? {
-            title:
-              path === "/v2"
-                ? "More life. More you."
-                : v2GroupTitles[path] ||
-                  "Healthy living, thoughtfully considered",
-            description:
-              "Education, personal health context, care discovery, and everyday healthy living resources. Explore Panacea V2.",
-          }
-        : metadataForPath(path);
+    path === "/compare-versions"
+      ? {
+          title: "Compare versions",
+          description: "Review the Panacea V2 and V3 journeys side by side.",
+        }
+      : path.startsWith("/v3")
+        ? v3Metadata(path)
+        : path === "/v2/membership"
+          ? metadataForPath("/membership")
+          : path.startsWith("/v2")
+            ? {
+                title:
+                  path === "/v2"
+                    ? "More life. More you."
+                    : v2GroupTitles[path] ||
+                      "Healthy living, thoughtfully considered",
+                description:
+                  "Education, personal health context, care discovery, and everyday healthy living resources. Explore Panacea V2.",
+              }
+            : metadataForPath(path);
   return html
     .replace(
       /<title>.*?<\/title>/s,

@@ -10,9 +10,13 @@ V2: https://dangitjason.com/wellness-poc/v2/?kit=coast
 
 Appearance comparison: https://dangitjason.com/wellness-poc/v2/compare/?kit=coast
 
+## Local V3 review
+
+Open `/compare-versions/` for the live side-by-side comparison, or `/v3/` for the standalone Coast experience. See [the review notes](docs/v3/review.md) for the six homepage walkthroughs, storage boundaries, build steps and test coverage.
+
 ## Membership
 
-Both versions open the shared annual offer at `/membership` and `/v2/membership`. Two blood panels and year-round care directory access form the base. VO₂ max and DEXA are independent add-ons with two tests each. Edit the illustrative annual rates in `src/MembershipCheckout.tsx`. Each marker dialog in `src/Membership.tsx` links to the full sample report and compares the last two fictional readings. The searchable panel menu uses `src/membership-panels.ts`.
+The shared annual offer opens at `/membership`, `/v2/membership` and `/v3/membership`. Two blood panels and year-round care directory access form the base. VO₂ max and DEXA are independent add-ons with two tests each. Edit the illustrative annual rates in `src/MembershipCheckout.tsx`. Each marker dialog in `src/Membership.tsx` links to the full sample report and compares the last two fictional readings. The searchable panel menu uses `src/membership-panels.ts`.
 
 Checkout is a local demonstration using a fixed test card. Form entries live in component memory and clear on close. No payment, enrollment, or scheduling service is connected. Use fictional information only. The Quest Diagnostics logo in `public/images/quest.jpg` comes from the [Quest Diagnostics site header](https://s7d6.scene7.com/is/image/questdiagnostics/Quest-Diagnostics-RGB-gradient?$corp-header-logo$).
 

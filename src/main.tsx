@@ -19,8 +19,20 @@ import { V2App } from "./v2/App";
 import { useLocation } from "react-router-dom";
 import "./versions.css";
 import { Membership } from "./Membership";
+import { CompareVersions } from "./CompareVersions";
+import { reviewKey, reviewStorage } from "./review";
+import "./v3/directory.css";
+
 function VersionedApp() {
   const { pathname } = useLocation();
+  if (/^\/compare-versions\/?$/.test(pathname))
+    return window.self === window.top ? (
+      <CompareVersions />
+    ) : (
+      <p>Open the comparison in its own tab.</p>
+    );
+  if (pathname === "/v3" || pathname.startsWith("/v3/"))
+    return <V2App key="v3" v3 />;
   return pathname === "/v2" || pathname.startsWith("/v2/") ? (
     <V2App />
   ) : (
@@ -31,7 +43,7 @@ function App() {
   const [saved, setSaved] = useState<string[]>(() => {
     try {
       const value = JSON.parse(
-        localStorage.getItem("brand-reading-list") || "[]",
+        reviewStorage().getItem(reviewKey("brand-reading-list")) || "[]",
       );
       return Array.isArray(value)
         ? value.filter((v: unknown) => typeof v === "string")
@@ -43,7 +55,10 @@ function App() {
   const [announcement, setAnnouncement] = useState("");
   useEffect(() => {
     try {
-      localStorage.setItem("brand-reading-list", JSON.stringify(saved));
+      reviewStorage().setItem(
+        reviewKey("brand-reading-list"),
+        JSON.stringify(saved),
+      );
     } catch {
       /* Browsing remains available if storage is blocked. */
     }

@@ -14,7 +14,7 @@ export const addOns = [
 ] as const;
 
 export type Test = "blood-tests" | (typeof addOns)[number]["id"];
-export type Stage = "markers" | "details" | "payment" | "complete";
+export type Stage = "markers" | "plan" | "details" | "payment" | "complete";
 
 const fields = [
   ["name", "Full name", "text"],
@@ -28,11 +28,13 @@ const fields = [
 
 export function MembershipCheckout({
   initial,
+  v3,
   stage,
   change,
   close,
 }: {
   initial: Test;
+  v3: boolean;
   stage: Stage;
   change: (value: Stage) => void;
   close: () => void;
@@ -43,7 +45,8 @@ export function MembershipCheckout({
   const [details, setDetails] = useState<Record<string, string>>({});
   const extras = addOns.filter((a) => selected.includes(a.id));
   const total = extras.reduce((sum, a) => sum + a.price, annualPrice);
-  const choosing = stage === "details";
+  const choosing = stage === (v3 ? "plan" : "details");
+  const enteringDetails = stage === "details";
   const done = stage === "complete";
 
   return (
@@ -94,7 +97,11 @@ export function MembershipCheckout({
           <strong>${total}</strong>
         </div>
       </div>
-      {done ? (
+      {stage === "plan" ? (
+        <button className="p-button mem-next" onClick={() => change("details")}>
+          Continue to details <ArrowRight size={16} />
+        </button>
+      ) : done ? (
         <button className="p-button mem-next" onClick={close}>
           Done <Check size={16} />
         </button>
@@ -104,11 +111,11 @@ export function MembershipCheckout({
           autoComplete="off"
           onSubmit={(event) => {
             event.preventDefault();
-            if (!choosing) setDetails({});
-            change(choosing ? "payment" : "complete");
+            if (!enteringDetails) setDetails({});
+            change(enteringDetails ? "payment" : "complete");
           }}
         >
-          {choosing ? (
+          {enteringDetails ? (
             <fieldset className="mem-fields">
               <legend>Your details</legend>
               {fields.map(([key, label, type]) => (
@@ -174,7 +181,7 @@ export function MembershipCheckout({
             </>
           )}
           <button className="p-button mem-next" type="submit">
-            {choosing ? "Continue to payment" : "Complete test checkout"}{" "}
+            {enteringDetails ? "Continue to payment" : "Complete test checkout"}{" "}
             <ArrowRight size={17} />
           </button>
         </form>

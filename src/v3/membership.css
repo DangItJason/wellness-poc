@@ -1,0 +1,21 @@
+.mem-v3 .mem-offer small {
+  max-width: 19em;
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.mem-v3 .mem-action {
+  flex-shrink: 0;
+}
+
+@media (max-width: 740px) {
+  .mem-v3 .mem-offer small {
+    font-size: 12px;
+  }
+
+  .mem-v3 .mem-controls {
+    bottom: 114px;
+  }
+}
