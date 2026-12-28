@@ -58,13 +58,13 @@ for (const width of [390, 1280]) {
       main.getByText("Membership preview", { exact: true }),
     ).toBeVisible();
     await expect(main.getByRole("term")).toHaveText([
-      "Whole body,",
-      "Direct Primary Care Access",
+      "Whole body",
+      "Direct Primary Care",
       "$400",
     ]);
     await expect(main.getByRole("definition")).toHaveText([
-      "tested 2x per year.",
-      "Via our directory",
+      "Tested 2x per year.",
+      "Year round access",
       "Per year",
     ]);
     await expect(main).not.toContainText("160+");

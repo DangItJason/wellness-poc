@@ -54,12 +54,12 @@ function Opening() {
       </div>
       <dl className="v3-facts">
         <div>
-          <dt>Whole body,</dt>
-          <dd>tested 2x per year.</dd>
+          <dt>Whole body</dt>
+          <dd>Tested 2x per year.</dd>
         </div>
         <div>
-          <dt>Direct Primary Care Access</dt>
-          <dd>Via our directory</dd>
+          <dt>Direct Primary Care</dt>
+          <dd>Year round access</dd>
         </div>
         <div>
           <dt>${annualPrice}</dt>

@@ -799,6 +799,11 @@ body:has(.panacea-v3 dialog[open]) {
     padding-left: 2.5vw;
   }
 }
+@media (max-width: 340px) {
+  .v3-facts {
+    width: 94%;
+  }
+}
 @media (max-height: 680px) and (max-width: 899px) {
   .v3-intro {
     min-height: 86svh;
