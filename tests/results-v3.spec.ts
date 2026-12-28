@@ -159,7 +159,7 @@ for (const width of [320, 390, 768, 1280, 1440]) {
         if (!path) {
           await page.evaluate(() => document.fonts.ready);
           await expect(
-            main(page).getByRole("link", { name: "Explore membership" }),
+            main(page).getByRole("link", { name: "Become a member" }),
           ).toBeInViewport({ ratio: 1 });
         }
         if (path === "my-health/import")

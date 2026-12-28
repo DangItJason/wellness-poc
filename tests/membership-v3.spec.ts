@@ -6,7 +6,7 @@ test("V3 shows the $650 blood and DEXA total before asking for details", async (
   await page.goto("/v3/");
   await page
     .getByRole("main")
-    .getByRole("link", { name: "Explore membership", exact: true })
+    .getByRole("link", { name: "Become a member", exact: true })
     .click();
   await expect(page).toHaveURL(/\/v3\/membership\/?(\?|$)/);
   const offer = page.locator(".mem-offer");

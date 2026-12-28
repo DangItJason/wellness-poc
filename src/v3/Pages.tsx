@@ -93,7 +93,7 @@ export function Header() {
           <Links items={primary} />
         </nav>
         <Link className="v3-pill" to="/v3/membership">
-          Membership
+          Become a member
         </Link>
         <div
           ref={panel}

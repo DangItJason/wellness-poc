@@ -51,6 +51,9 @@ body:has(.panacea-v3 dialog[open]) {
   margin: -0.16em auto 0 0;
   font-weight: 380;
 }
+.v3-header .v3-pill {
+  white-space: nowrap;
+}
 .v3-primary {
   display: flex;
   gap: clamp(26px, 3.15vw, 55px);
@@ -626,6 +629,10 @@ body:has(.panacea-v3 dialog[open]) {
   }
   .v3-facts > div {
     padding-inline: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-wrap: balance;
   }
   .v3-facts > div + div {
     border-color: var(--p-line);
@@ -709,6 +716,13 @@ body:has(.panacea-v3 dialog[open]) {
   .v3-facts > div + div {
     padding-left: 3.5vw;
   }
+  .v3-facts {
+    gap: 3.5vw;
+  }
+  .v3-facts > div:first-child,
+  .v3-facts > div:last-child {
+    flex-shrink: 0;
+  }
   .v3-tests {
     padding-top: 58px;
   }
@@ -760,13 +774,20 @@ body:has(.panacea-v3 dialog[open]) {
     padding-block: 5px;
   }
 }
-@media (max-width: 370px) {
+@media (max-width: 380px) {
   .v3-bar {
     padding-inline: 10px 1px;
     gap: 0;
   }
+  .v3-header .p-wordmark {
+    font-size: 7.2vw;
+  }
   .v3-header .v3-pill {
-    padding-inline: 11px;
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  .v3-facts {
+    gap: 2.5vw;
   }
   .v3-facts dt {
     font-size: 12px;
@@ -792,6 +813,7 @@ body:has(.panacea-v3 dialog[open]) {
     margin-bottom: 20px;
   }
   .v3-facts {
-    padding-block: 16px;
+    padding-block: 10px;
+    line-height: 1.35;
   }
 }

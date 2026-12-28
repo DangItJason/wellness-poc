@@ -49,17 +49,17 @@ function Opening() {
           <span>direct primary care doctors.</span>
         </p>
         <Link id="explore-membership" to="/v3/membership" className="v3-pill">
-          Explore membership
+          Become a member
         </Link>
       </div>
       <dl className="v3-facts">
         <div>
-          <dt>2 blood panels</dt>
-          <dd>Every year</dd>
+          <dt>Whole body,</dt>
+          <dd>tested 2x per year.</dd>
         </div>
         <div>
-          <dt>Doctor directory</dt>
-          <dd>Year-round access</dd>
+          <dt>Direct Primary Care Access</dt>
+          <dd>Via our directory</dd>
         </div>
         <div>
           <dt>${annualPrice}</dt>

@@ -1,6 +1,24 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("V3 banner and hero both lead to membership with Become a member", async ({
+  page,
+}) => {
+  for (const area of [
+    page.getByRole("banner"),
+    page.getByRole("region", { name: "More life. More you." }),
+  ]) {
+    await page.goto("/v3/");
+    const link = area.getByRole("link", {
+      name: "Become a member",
+      exact: true,
+    });
+    await expect(link).toHaveText("Become a member");
+    await link.click();
+    await expect(page).toHaveURL(/\/v3\/membership\/?$/);
+  }
+});
+
 test("V3 homepage and sharing dialog meet automated WCAG A and AA checks", async ({
   page,
 }) => {
@@ -39,6 +57,16 @@ for (const width of [390, 1280]) {
     await expect(
       main.getByText("Membership preview", { exact: true }),
     ).toBeVisible();
+    await expect(main.getByRole("term")).toHaveText([
+      "Whole body,",
+      "Direct Primary Care Access",
+      "$400",
+    ]);
+    await expect(main.getByRole("definition")).toHaveText([
+      "tested 2x per year.",
+      "Via our directory",
+      "Per year",
+    ]);
     await expect(main).not.toContainText("160+");
     await expect(
       page.getByRole("img", { name: "Quest Diagnostics" }),

@@ -8,7 +8,7 @@ Start each task at `/v3/`. On a phone, open **Menu** for the two section links a
 
 | Task | What to try | What to check |
 | --- | --- | --- |
-| Price the membership | Explore membership → Build my plan → DEXA | The $400 offer covers two blood panels and directory access. Both add-ons start unchecked. DEXA alone brings the total to $650. Adding VO₂ max brings it to $900. Each $250 annual add-on covers two appointments. |
+| Price the membership | Become a member → Build my plan → DEXA | The $400 offer covers two blood panels and directory access. Both add-ons start unchecked. DEXA alone brings the total to $650. Adding VO₂ max brings it to $900. Each $250 annual add-on covers two appointments. |
 | Explore the tests | What we test → ApoB → browser Back → See all tests | ApoB opens its included panel entry. Back returns focus to ApoB at the same position. All tests opens a blank search with the full menu expanded. Search for TSH to see the clinician-requested group. |
 | Follow a change | See how a change in LDL looks → Read the LDL guide → Back twice | Jo Ann’s fictional LDL was 126 mg/dL on June 3 and 118 mg/dL on December 3, 2026. Back returns to the guide link, then to the homepage example. The report also links directly back to What we test. |
 | Choose a practice | Find a doctor → Find a primary care doctor → Mira Chen, MD → Preview sharing | The directory starts on Primary care. The preview starts with Birch Family Practice. Change the recipient, expand Choose results and deselect LDL. Both LDL readings disappear. Cancel returns focus to the trigger. |

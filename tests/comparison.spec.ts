@@ -143,7 +143,7 @@ test("phone switch keeps both positions and state without squeezing either page"
   await expect(right.locator("h1")).toContainText("More life.");
   await right
     .getByRole("main")
-    .getByRole("link", { name: "Explore membership", exact: true })
+    .getByRole("link", { name: "Become a member", exact: true })
     .click();
   await expect(right.locator("h1")).not.toContainText("More life.");
   await toggle.getByRole("button", { name: "V2" }).press("Enter");
